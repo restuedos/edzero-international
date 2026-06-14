@@ -1,0 +1,7 @@
+{
+  "content-manager.components.LeftMenu.collection-types": "Collection Types",
+  "content-manager.components.LeftMenu.single-types": "Single Types",
+  "content-manager.pages.ListView.header-subtitle": "{number, plural, =0 {# entries} one {# entry} other {# entries}} found",
+  "containers.list.displayedFields": "Displayed fields",
+  "components.ViewSettings.tooltip": "View settings"
+}
