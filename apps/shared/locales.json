@@ -1,0 +1,23 @@
+{
+  "defaultLocale": "id",
+  "locales": [
+    {
+      "code": "ja",
+      "uiLabel": "JP",
+      "name": "Japanese (ja)",
+      "dateFormat": "ja-JP"
+    },
+    {
+      "code": "en",
+      "uiLabel": "EN",
+      "name": "English (en)",
+      "dateFormat": "en-US"
+    },
+    {
+      "code": "id",
+      "uiLabel": "ID",
+      "name": "Indonesian (id)",
+      "dateFormat": "id-ID"
+    }
+  ]
+}

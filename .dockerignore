@@ -1,0 +1,13 @@
+**/node_modules
+**/.next
+**/.git
+**/.cache
+**/.tmp
+**/.strapi
+**/dist
+**/build
+**/.env
+**/.env.*
+!**/.env.example
+**/coverage
+LPK IJEF CORP

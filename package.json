@@ -1,0 +1,31 @@
+{
+  "name": "ijefcorp",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/frontend",
+    "apps/cms"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=frontend",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "dev:cms": "npm run develop --workspace=cms",
+    "dev:all": "concurrently \"npm run dev:cms\" \"npm run dev\"",
+    "build": "npm run build --workspace=frontend && npm run build --workspace=cms",
+    "seed": "npm run seed --workspace=cms",
+    "start": "npm run start --workspace=frontend",
+    "docker:init": "./docker-helper.sh init --local",
+    "docker:up": "./docker-helper.sh up --local",
+    "docker:down": "./docker-helper.sh down --local",
+    "docker:build": "./docker-helper.sh up --local --build",
+    "docker:logs": "./docker-helper.sh logs --local -f",
+    "docker:dev": "./docker-helper.sh dev",
+    "docker:dev:logs": "IJEF_DOCKER_STACK=local docker compose --env-file infra/.env.local -f infra/docker-compose.local.yml -f infra/docker-compose.local.override.yml logs -f cms",
+    "docker:prod:up": "./docker-helper.sh up --prod --build",
+    "docker:prod:down": "./docker-helper.sh down --prod",
+    "docker:certs": "./docker-helper.sh certs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

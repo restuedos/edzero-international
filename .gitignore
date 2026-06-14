@@ -1,0 +1,25 @@
+node_modules
+.next
+dist
+build
+.cache
+.tmp
+.env
+.env.local
+.env.prod
+.env.*.local
+!**/.env.*.example
+infra/.env
+infra/.env.local
+infra/.env.prod
+infra/certbot/conf/**
+!infra/certbot/conf/.gitkeep
+infra/certbot/www/**
+!infra/certbot/www/.gitkeep
+infra/docker/certs/*.pem
+*.log
+.DS_Store
+coverage
+.strapi
+public/uploads
+LPK IJEF CORP/
