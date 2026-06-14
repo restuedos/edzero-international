@@ -1,0 +1,16 @@
+# CMS development override: autoReload via strapi develop.
+# Used with docker-compose.local.yml via docker-helper / npm run docker:dev
+services:
+  cms:
+    build:
+      context: ..
+      dockerfile: apps/cms/Dockerfile.dev
+    environment:
+      NODE_ENV: development
+    volumes:
+      - ../apps/cms/config:/app/apps/cms/config
+      - ../apps/cms/src:/app/apps/cms/src
+      - ../apps/cms/database:/app/apps/cms/database
+      - ../apps/cms/public:/app/apps/cms/public
+      - ../apps/shared:/app/apps/shared
+      - cms_uploads:/app/apps/cms/public/uploads
