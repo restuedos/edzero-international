@@ -1,0 +1,50 @@
+import type { Core } from '@strapi/strapi';
+import { ensureLocales } from './bootstrap/locales';
+
+type SeedSummary = Record<string, unknown>;
+
+type SeedersModule = {
+  runSeeders: (strapi: Core.Strapi) => Promise<SeedSummary>;
+  logSeedSummary: (summary: SeedSummary) => void;
+};
+
+function loadSeeders(): SeedersModule {
+  // Seeders live beside migrations in database/seeders (plain JS, not compiled to dist).
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  return require('../../database/seeders');
+}
+
+function shouldRunSeeds() {
+  return process.env.SEED_DATA !== 'false';
+}
+
+export default {
+  register() {},
+
+  async bootstrap({ strapi }: { strapi: Core.Strapi }) {
+    try {
+      await ensureLocales(strapi);
+    } catch (error) {
+      strapi.log.warn('[i18n] Could not initialize locales.');
+      strapi.log.warn(error);
+    }
+
+    if (!shouldRunSeeds()) {
+      return;
+    }
+
+    const { runSeeders, logSeedSummary } = loadSeeders();
+
+    try {
+      const summary = await runSeeders(strapi);
+      if (process.env.NODE_ENV !== 'production') {
+        logSeedSummary(summary);
+      } else {
+        strapi.log.info('Database seed completed successfully.');
+      }
+    } catch (error) {
+      strapi.log.warn('Database seed failed — CMS will continue starting.');
+      strapi.log.warn(error);
+    }
+  },
+};
