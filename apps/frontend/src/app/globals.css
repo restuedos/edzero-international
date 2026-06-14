@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --muted: #f8fafc;
+  --muted-foreground: #64748b;
+  --border: #e2e8f0;
+  --primary: #dc2626;
+  --primary-foreground: #ffffff;
+  --secondary: #0f172a;
+  --secondary-foreground: #f8fafc;
+  --accent: #991b1b;
+  --accent-foreground: #ffffff;
+  --ring: #dc2626;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-plus-jakarta);
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.5rem;
+}
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  a {
+    @apply text-inherit no-underline;
+  }
+
+  ::selection {
+    @apply bg-primary/15 text-foreground;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply py-20 sm:py-24;
+  }
+
+  .section-muted {
+    @apply bg-muted/40 py-20 sm:py-24;
+  }
+
+  .section-dark {
+    @apply bg-secondary text-secondary-foreground;
+  }
+
+  .font-display {
+    font-family: var(--font-plus-jakarta), var(--font-inter), system-ui, sans-serif;
+  }
+
+  .page-hero {
+    @apply relative overflow-hidden bg-secondary py-20 text-secondary-foreground sm:py-24;
+  }
+
+  .page-hero::before {
+    content: "";
+    @apply pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(220,38,38,0.28),transparent_55%)];
+  }
+
+  .page-hero::after {
+    content: "";
+    @apply pointer-events-none absolute -left-24 bottom-0 h-48 w-48 rounded-full bg-primary/10 blur-3xl;
+  }
+
+  .card-elevated {
+    @apply rounded-3xl border border-border bg-card p-8 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg;
+  }
+
+  .card-interactive {
+    @apply rounded-3xl border border-border bg-card p-8 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/20 hover:shadow-lg;
+  }
+
+  .eyebrow {
+    @apply text-sm font-semibold uppercase tracking-[0.2em] text-primary;
+  }
+
+  .eyebrow-inverse {
+    @apply text-sm font-semibold uppercase tracking-[0.2em] text-red-300;
+  }
+
+  .brand-gradient {
+    @apply bg-gradient-to-br from-secondary via-secondary to-accent;
+  }
+
+  .text-gradient-brand {
+    @apply bg-gradient-to-r from-white via-white to-red-200 bg-clip-text text-transparent;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.65s ease both;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@layer utilities {
+  .animate-marquee {
+    animation: marquee linear infinite;
+  }
+
+  .animate-marquee-reverse {
+    animation: marquee-reverse linear infinite;
+  }
+}

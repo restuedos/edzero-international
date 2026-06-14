@@ -1,0 +1,78 @@
+import Image from "next/image";
+import Link from "next/link";
+import { draftMode } from "next/headers";
+import { notFound } from "next/navigation";
+import { Badge } from "@/components/ui/badge";
+import { Container } from "@/components/ui/container";
+import { getArticleBySlug } from "@/lib/api/articles";
+import { resolveMediaUrl } from "@/lib/api/client";
+import { getDateLocale, getRequestLocale } from "@/lib/i18n/get-locale";
+import { getMessages } from "@/lib/i18n/messages";
+
+interface NewsDetailPageProps {
+  slug: string;
+}
+
+export async function NewsDetailPage({ slug }: NewsDetailPageProps) {
+  const locale = await getRequestLocale();
+  const t = getMessages(locale);
+  const { isEnabled: isDraftMode } = await draftMode();
+  const article = await getArticleBySlug(slug);
+
+  if (!article) {
+    notFound();
+  }
+
+  const thumbUrl = resolveMediaUrl(article.thumbnail);
+
+  return (
+    <section className="py-20">
+      <Container className="max-w-4xl">
+        <div className="flex flex-col gap-4">
+          {isDraftMode ? (
+            <p className="text-sm font-semibold text-muted-foreground">← {t.common.backToNews}</p>
+          ) : (
+            <Link href="/news" className="text-sm font-semibold text-primary hover:underline">
+              ← {t.common.backToNews}
+            </Link>
+          )}
+          {article.category ? <Badge>{article.category}</Badge> : null}
+        </div>
+        <h1 className="mt-6 text-4xl font-bold tracking-tight">{article.title}</h1>
+        {thumbUrl ? (
+          <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-[2rem] border border-border">
+            <Image
+              src={thumbUrl}
+              alt={article.thumbnail?.alternativeText || article.title}
+              fill
+              className="object-cover"
+              sizes="(max-width: 896px) 100vw, 896px"
+              priority
+            />
+          </div>
+        ) : null}
+        <div className="mt-4 flex gap-4 text-sm text-muted-foreground">
+          <span>{article.author || t.common.editorial}</span>
+          {article.publishedAt ? (
+            <time dateTime={article.publishedAt}>
+              {new Date(article.publishedAt).toLocaleDateString(getDateLocale(locale), {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              })}
+            </time>
+          ) : null}
+        </div>
+        {article.excerpt ? (
+          <p className="mt-6 text-lg leading-8 text-muted-foreground">{article.excerpt}</p>
+        ) : null}
+        {article.content ? (
+          <div
+            className="prose prose-neutral mt-10 max-w-none"
+            dangerouslySetInnerHTML={{ __html: article.content }}
+          />
+        ) : null}
+      </Container>
+    </section>
+  );
+}

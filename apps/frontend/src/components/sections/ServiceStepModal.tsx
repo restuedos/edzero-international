@@ -1,0 +1,85 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, type LucideIcon } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { useI18n } from "@/components/i18n/I18nProvider";
+
+export interface ServiceStep {
+  step: string;
+  label: string;
+  title: string;
+  description: string;
+  detailTitle?: string;
+  detailBody?: string;
+  imageUrl: string;
+  icon: LucideIcon;
+}
+
+interface ServiceStepModalProps {
+  step: ServiceStep | null;
+  onClose: () => void;
+}
+
+export function ServiceStepModal({ step, onClose }: ServiceStepModalProps) {
+  const { t } = useI18n();
+
+  return (
+    <Dialog open={Boolean(step)} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="max-w-3xl gap-0 overflow-hidden p-0 [&>button]:right-5 [&>button]:top-5 [&>button]:z-20 [&>button]:rounded-full [&>button]:border [&>button]:border-border [&>button]:bg-background [&>button]:p-2 [&>button]:shadow-sm">
+        {step ? (
+          <div
+            className={
+              step.imageUrl
+                ? "grid sm:grid-cols-[minmax(0,0.9fr)_1.1fr]"
+                : "grid"
+            }
+          >
+            {step.imageUrl ? (
+              <div className="relative min-h-[220px] bg-muted sm:min-h-full">
+                <div className="absolute left-0 top-0 z-10 h-full w-3 bg-primary sm:w-4" />
+                <Image
+                  src={step.imageUrl}
+                  alt={step.title}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 640px) 100vw, 360px"
+                />
+              </div>
+            ) : null}
+
+            <div className="flex flex-col p-6 pr-14 pt-8 sm:p-8 sm:pr-16 sm:pt-10">
+              <div className="inline-flex items-center gap-2 rounded-full bg-secondary px-4 py-2 text-sm font-semibold text-white">
+                <step.icon className="h-4 w-4 text-red-300" />
+                {step.title}
+              </div>
+
+              <DialogTitle className="mt-6 text-left text-2xl font-bold">
+                {step.detailTitle ?? step.title}
+              </DialogTitle>
+              <DialogDescription className="mt-4 text-left text-base leading-8 text-muted-foreground">
+                {step.detailBody ?? step.description}
+              </DialogDescription>
+
+              <Link
+                href="/services"
+                className="group mt-8 inline-flex items-center gap-2 self-end text-sm font-semibold text-primary"
+              >
+                {t.common.learnMore}
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
+              </Link>
+            </div>
+          </div>
+        ) : null}
+      </DialogContent>
+    </Dialog>
+  );
+}
