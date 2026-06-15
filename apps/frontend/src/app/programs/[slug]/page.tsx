@@ -1,14 +1,26 @@
-"use client";
+import { ProgramDetailPage } from "@/features/programs/ProgramDetailPage";
+import { getProgramBySlug } from "@/lib/api/programs";
+import { getRequestLocale } from "@/lib/i18n/get-locale";
+import { getMessages } from "@/lib/i18n/messages";
+import { createPageMetadata } from "@/lib/seo/metadata";
 
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+interface PageProps {
+  params: Promise<{ slug: string }>;
+}
 
-export default function ProgramDetailRedirectPage() {
-  const router = useRouter();
+export async function generateMetadata({ params }: PageProps) {
+  const { slug } = await params;
+  const program = await getProgramBySlug(slug);
+  const t = getMessages(await getRequestLocale());
 
-  useEffect(() => {
-    router.replace("/#program");
-  }, [router]);
+  return createPageMetadata({
+    title: program?.title || t.nav.program,
+    description: program?.excerpt || undefined,
+    path: `/programs/${slug}`,
+  });
+}
 
-  return null;
+export default async function Page({ params }: PageProps) {
+  const { slug } = await params;
+  return <ProgramDetailPage slug={slug} />;
 }

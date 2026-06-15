@@ -1,14 +1,5 @@
-"use client";
+import { redirect } from "next/navigation";
 
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
-
-export default function ProgramsRedirectPage() {
-  const router = useRouter();
-
-  useEffect(() => {
-    router.replace("/#program");
-  }, [router]);
-
-  return null;
+export default function ProgramsPage() {
+  redirect("/#program");
 }

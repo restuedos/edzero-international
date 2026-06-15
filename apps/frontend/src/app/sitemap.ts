@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
 import { getArticles } from "@/lib/api/articles";
+import { getPrograms } from "@/lib/api/programs";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const articles = await getArticles();
+  const [articles, programs] = await Promise.all([getArticles(), getPrograms()]);
 
   const staticRoutes = ["", "/about", "/services", "/partners", "/news", "/contact"].map((path) => ({
     url: `${siteUrl}${path}`,
@@ -20,5 +21,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...articleRoutes];
+  const programRoutes = programs.map((program) => ({
+    url: `${siteUrl}/programs/${program.slug}`,
+    lastModified: program.publishedAt ? new Date(program.publishedAt) : new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  return [...staticRoutes, ...articleRoutes, ...programRoutes];
 }
