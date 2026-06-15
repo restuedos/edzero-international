@@ -4,7 +4,7 @@ import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
-import { getArticleBySlug } from "@/lib/api/articles";
+import { getArticleBySlug, formatArticleLocaleFallback } from "@/lib/api/articles";
 import { resolveMediaUrl } from "@/lib/api/client";
 import { getCategoryLabel } from "@/lib/i18n/article-categories";
 import { getDateLocale, getRequestLocale } from "@/lib/i18n/get-locale";
@@ -43,6 +43,11 @@ export async function NewsDetailPage({ slug }: NewsDetailPageProps) {
             <Badge>{getCategoryLabel(locale, article.category)}</Badge>
           ) : null}
         </div>
+        {article.contentLocale ? (
+          <p className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+            {formatArticleLocaleFallback(t.news.localeFallback, article.contentLocale)}
+          </p>
+        ) : null}
         <h1 className="mt-6 text-4xl font-bold tracking-tight">{article.title}</h1>
         {thumbUrl ? (
           <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-[2rem] border border-border">

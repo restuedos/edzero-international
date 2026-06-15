@@ -156,6 +156,7 @@ export type Messages = {
     searchPlaceholder: string;
     categoryLabel: string;
     allCategories: string;
+    localeFallback: string;
     categoryLabels: Record<
       "blog" | "pengumuman" | "program" | "kegiatan" | "tips",
       string
@@ -460,6 +461,8 @@ export const idMessages: Messages = {
     searchPlaceholder: "Cari berita...",
     categoryLabel: "Kategori",
     allCategories: "Semua",
+    localeFallback:
+      "Artikel ini belum tersedia dalam bahasa pilihan Anda. Menampilkan versi {language}.",
     categoryLabels: {
       blog: "Blog",
       pengumuman: "Pengumuman",
@@ -820,6 +823,8 @@ export const enMessages: Messages = {
     searchPlaceholder: "Search news...",
     categoryLabel: "Category",
     allCategories: "All",
+    localeFallback:
+      "This article is not available in your selected language. Showing the {language} version.",
     categoryLabels: {
       blog: "Blog",
       pengumuman: "Announcements",
@@ -1178,6 +1183,8 @@ export const jaMessages: Messages = {
     searchPlaceholder: "ニュースを検索...",
     categoryLabel: "カテゴリー",
     allCategories: "すべて",
+    localeFallback:
+      "この記事は選択した言語では利用できません。{language}版を表示しています。",
     categoryLabels: {
       blog: "ブログ",
       pengumuman: "お知らせ",

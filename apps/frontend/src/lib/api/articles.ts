@@ -1,10 +1,13 @@
+import "server-only";
+
 import { draftMode } from "next/headers";
-import { getFallbackArticles } from "@/lib/i18n/fallbacks";
+import { getRequestLocale } from "@/lib/i18n/get-locale";
+import { getArticleLocaleFallbackOrder, getLocaleUiLabel } from "@/lib/i18n/config";
 import {
   isArticleCategory,
   normalizeCategorySlug,
 } from "@/lib/i18n/article-categories";
-import { getRequestLocale } from "@/lib/i18n/get-locale";
+import { getFallbackArticles } from "@/lib/i18n/fallbacks";
 import type { Article, ArticleItem, StrapiResponse } from "@/types";
 import { normalizeStrapiItem, normalizeStrapiList } from "./client";
 import { strapiFetch } from "./strapi-fetch";
@@ -13,6 +16,11 @@ type ArticleFilters = {
   category?: string;
   featured?: boolean;
   search?: string;
+};
+
+export type ArticleResult = ArticleItem & {
+  /** Set when the article is shown in a locale other than the user's selection. */
+  contentLocale?: string;
 };
 
 function applyArticleFilters(articles: ArticleItem[], filters?: ArticleFilters): ArticleItem[] {
@@ -95,6 +103,7 @@ async function fetchArticleBySlug(
   slug: string,
   status: "draft" | "published",
   authenticated: boolean,
+  locale: string,
 ) {
   const response = await strapiFetch<StrapiResponse<Array<Record<string, unknown>>>>("/articles", {
     params: {
@@ -102,6 +111,7 @@ async function fetchArticleBySlug(
       populate: "*",
     },
     status,
+    locale,
     authenticated,
     tags: status === "draft" ? [] : ["articles", `article-${slug}`],
     revalidate: status === "draft" ? false : 60,
@@ -111,19 +121,40 @@ async function fetchArticleBySlug(
   return item ? normalizeArticleRecord(item) : null;
 }
 
-export async function getArticleBySlug(slug: string) {
+async function findArticleAcrossLocales(
+  slug: string,
+  status: "draft" | "published",
+  authenticated: boolean,
+  requestedLocale: string,
+): Promise<ArticleResult | null> {
+  for (const locale of getArticleLocaleFallbackOrder(requestedLocale)) {
+    const article = await fetchArticleBySlug(slug, status, authenticated, locale);
+    if (!article) {
+      continue;
+    }
+
+    return {
+      ...article,
+      contentLocale: locale !== requestedLocale ? locale : undefined,
+    };
+  }
+
+  return null;
+}
+
+export async function getArticleBySlug(slug: string): Promise<ArticleResult | null> {
   const locale = await getRequestLocale();
   const { isEnabled: isDraftMode } = await draftMode();
   const hasApiToken = Boolean(process.env.STRAPI_API_TOKEN?.trim());
 
   if (isDraftMode && hasApiToken) {
-    const draftArticle = await fetchArticleBySlug(slug, "draft", true);
+    const draftArticle = await findArticleAcrossLocales(slug, "draft", true, locale);
     if (draftArticle) {
       return draftArticle;
     }
   }
 
-  const publishedArticle = await fetchArticleBySlug(slug, "published", false);
+  const publishedArticle = await findArticleAcrossLocales(slug, "published", false, locale);
   if (publishedArticle) {
     return publishedArticle;
   }
@@ -132,5 +163,10 @@ export async function getArticleBySlug(slug: string) {
     return null;
   }
 
-  return getFallbackArticles(locale).find((article) => article.slug === slug) ?? null;
+  const fallback = getFallbackArticles(locale).find((article) => article.slug === slug);
+  return fallback ?? null;
+}
+
+export function formatArticleLocaleFallback(message: string, contentLocale: string): string {
+  return message.replace("{language}", getLocaleUiLabel(contentLocale));
 }
