@@ -1,4 +1,5 @@
 import DOMPurify from "isomorphic-dompurify";
+import { getStrapiBaseUrl } from "@/lib/api/strapi-utils";
 
 const RICH_TEXT_ALLOWED_TAGS = [
   "p",
@@ -46,13 +47,80 @@ const RICH_TEXT_ALLOWED_ATTR = [
   "target",
   "rel",
   "class",
-  "style",
   "colspan",
   "rowspan",
   "width",
   "height",
   "loading",
 ];
+
+let sanitizerHooksRegistered = false;
+let allowedMediaHosts: Set<string> | null = null;
+
+function collectAllowedMediaHosts(): Set<string> {
+  const hosts = new Set<string>(["localhost", "127.0.0.1"]);
+
+  const addFromUrl = (value?: string | null) => {
+    if (!value?.trim()) {
+      return;
+    }
+
+    try {
+      hosts.add(new URL(value).hostname);
+    } catch {
+      // ignore invalid URLs
+    }
+  };
+
+  addFromUrl(process.env.NEXT_PUBLIC_MEDIA_URL);
+  addFromUrl(process.env.NEXT_PUBLIC_STRAPI_URL);
+  addFromUrl(getStrapiBaseUrl());
+
+  return hosts;
+}
+
+function getAllowedMediaHosts() {
+  if (!allowedMediaHosts) {
+    allowedMediaHosts = collectAllowedMediaHosts();
+  }
+
+  return allowedMediaHosts;
+}
+
+function isAllowedMediaSrc(src: string) {
+  if (src.startsWith("/") && !src.startsWith("//")) {
+    return src.startsWith("/uploads/");
+  }
+
+  try {
+    const url = new URL(src);
+    return getAllowedMediaHosts().has(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
+function ensureSanitizerHooks() {
+  if (sanitizerHooksRegistered) {
+    return;
+  }
+
+  DOMPurify.addHook("afterSanitizeAttributes", (node) => {
+    if (node.tagName === "A" && node.getAttribute("target") === "_blank") {
+      node.setAttribute("rel", "noopener noreferrer");
+    }
+
+    if (node.tagName === "IMG") {
+      const src = node.getAttribute("src");
+
+      if (src && !isAllowedMediaSrc(src)) {
+        node.removeAttribute("src");
+      }
+    }
+  });
+
+  sanitizerHooksRegistered = true;
+}
 
 const GOOGLE_MAPS_HOSTS = new Set([
   "www.google.com",
@@ -78,6 +146,8 @@ export function sanitizeRichTextHtml(html: string): string {
   if (!html.trim()) {
     return "";
   }
+
+  ensureSanitizerHooks();
 
   return DOMPurify.sanitize(html, {
     ALLOWED_TAGS: RICH_TEXT_ALLOWED_TAGS,
