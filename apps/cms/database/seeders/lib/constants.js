@@ -23,7 +23,7 @@ const PUBLIC_CONTENT_TYPES = [
 /** Admin-only in CMS; submissions go through authenticated Next.js server action. */
 const CONTACT_INQUIRY_SUBJECT = 'api::contact-inquiries.contact-inquiry';
 
-const PUBLIC_CREATE_ONLY_TYPES: string[] = [];
+const PUBLIC_CREATE_ONLY_TYPES = [];
 
 const IJEF_CONTENT_SUBJECTS = [...PUBLIC_CONTENT_TYPES, CONTACT_INQUIRY_SUBJECT];
 

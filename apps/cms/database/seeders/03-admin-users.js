@@ -26,6 +26,11 @@ module.exports = {
     }
 
     const userService = strapi.admin.services.user;
+
+    if (await userService.exists()) {
+      return result;
+    }
+
     const roleService = strapi.admin.services.role;
 
     for (const seed of adminUserSeeds) {

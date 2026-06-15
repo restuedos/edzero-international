@@ -1,4 +1,5 @@
 import type { Core } from '@strapi/strapi';
+import { ensureSeededAdminUsers } from './bootstrap/admin-users';
 import { ensureLocales } from './bootstrap/locales';
 
 type SeedSummary = Record<string, unknown>;
@@ -27,6 +28,13 @@ export default {
     } catch (error) {
       strapi.log.warn('[i18n] Could not initialize locales.');
       strapi.log.warn(error);
+    }
+
+    try {
+      await ensureSeededAdminUsers(strapi);
+    } catch (error) {
+      strapi.log.error('Admin user seed failed — CMS cannot start without an admin when SEED_ADMIN_USERS=true.');
+      throw error;
     }
 
     if (!shouldRunSeeds()) {
