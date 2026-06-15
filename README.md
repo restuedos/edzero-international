@@ -9,14 +9,14 @@ Platform website company profile dan headless CMS untuk **LPK IJEF CORP** — le
 ## Daftar Isi
 
 1. [Tentang Proyek](#tentang-proyek)
-2. [Struktur Folder](#struktur-folder)
-3. [Tech Stack](#tech-stack)
-4. [Prasyarat](#prasyarat)
-5. [Quick Start](#quick-start)
-6. [Environment Variables](#environment-variables)
-7. [Perintah & Script](#perintah--script)
-8. [Development Lokal](#development-lokal)
-9. [Docker](#docker)
+2. [How to Run — Local](#how-to-run--local)
+3. [How to Run — Production](#how-to-run--production)
+4. [Struktur Folder](#struktur-folder)
+5. [Tech Stack](#tech-stack)
+6. [Prasyarat](#prasyarat)
+7. [Environment Variables](#environment-variables)
+8. [Perintah & Script](#perintah--script)
+9. [Development Lokal (tanpa Docker penuh)](#development-lokal-tanpa-docker-penuh)
 10. [Database Migration & Seeder](#database-migration--seeder)
 11. [CMS — Panduan Singkat](#cms--panduan-singkat)
 12. [URL & Port Default](#url--port-default)
@@ -43,12 +43,200 @@ Proyek ini adalah **Phase 1** dari roadmap digital IJEF CORP, mencakup:
 | Program | `/programs`, `/programs/[slug]` |
 | Layanan | `/services` |
 | Mitra | `/partners` |
-| Berita | `/news`, `/news/[slug]` |
+| Berita / Blog | `/news`, `/news/[slug]`, `/blog` |
 | Kontak | `/contact` |
 
 ### Content Types (Strapi)
 
-Programs · Articles · Teams · Partners · Testimonials · Banners · Gallery · Global Settings
+Programs · Articles · Teams · Partners · Testimonials · Banners · Gallery · Home Highlights · Service Steps · Stats · **Contact Inquiries** · Global Settings
+
+---
+
+## How to Run — Local
+
+Stack lokal memakai **Docker Compose** + **nginx** + **mkcert** dengan domain `*.ijefcorp.test`.
+
+### 1. Prasyarat
+
+| Tool | Catatan |
+|------|---------|
+| Docker & Docker Compose | Wajib untuk stack penuh |
+| Node.js 20+ & npm | Untuk `npm install` / seed manual |
+| [mkcert](https://github.com/FiloSottile/mkcert) | Opsional; script fallback ke OpenSSL jika tidak ada |
+
+### 2. Setup sekali
+
+```bash
+cd ijef-corp
+
+# Dependensi monorepo (lockfile root)
+npm install
+
+# Environment Docker lokal
+cp infra/.env.local.example infra/.env.local
+# Edit secret: POSTGRES_PASSWORD, APP_KEYS, MINIO_*, SEED_* , PREVIEW_SECRET, dll.
+
+# TLS dev + folder certbot
+./docker-helper.sh init --local
+
+# Hosts (sudo)
+sudo tee -a /etc/hosts <<'EOF'
+127.0.0.1 ijefcorp.test www.ijefcorp.test cms.ijefcorp.test s3.ijefcorp.test minio.ijefcorp.test pgadmin.ijefcorp.test
+EOF
+
+# Trust sertifikat mkcert di browser (jika memakai mkcert)
+# mkcert -install
+```
+
+### 3. Jalankan stack
+
+```bash
+# Build image + start semua service
+./docker-helper.sh up -d --build --local
+
+# Atau via npm
+npm run docker:build
+```
+
+Tunggu hingga `ijef-postgres` dan `ijef-minio` **healthy**, lalu CMS & frontend siap.
+
+### 4. URL lokal
+
+| Layanan | URL |
+|---------|-----|
+| Website | https://ijefcorp.test |
+| Strapi Admin | https://cms.ijefcorp.test/admin |
+| Strapi API | https://cms.ijefcorp.test/api |
+| MinIO / S3 | https://s3.ijefcorp.test |
+| MinIO Console | https://minio.ijefcorp.test |
+| pgAdmin | https://pgadmin.ijefcorp.test |
+
+Login admin default (dari seeder, sesuaikan di `infra/.env.local`):
+
+| Role | Email contoh |
+|------|----------------|
+| Super Admin | `superadmin@ijefcorp.id` |
+| Content Admin | `admin@ijefcorp.id` |
+| Developer | `developer@ijefcorp.id` |
+
+### 5. Perintah operasional lokal
+
+```bash
+./docker-helper.sh logs --local          # semua log
+./docker-helper.sh logs --local cms      # log CMS saja
+./docker-helper.sh down --local          # stop stack
+./docker-helper.sh seed --local            # jalankan seeder manual
+./docker-helper.sh dev --local             # CMS autoReload (Content-Type Builder)
+./docker-helper.sh up -d --build --local frontend   # rebuild frontend saja
+./docker-helper.sh certs --local           # regenerate TLS mkcert
+./docker-helper.sh reset-pgadmin --local   # reset login pgAdmin
+```
+
+### 6. Preview artikel (lokal)
+
+1. Set `PREVIEW_SECRET` **sama** di `infra/.env.local` (CMS + frontend via Compose).
+2. Buat **API Token** di Strapi → Settings → API Tokens → isi `STRAPI_API_TOKEN` di `infra/.env.local`.
+3. Rebuild frontend: `./docker-helper.sh up -d --build --local frontend`.
+4. Di admin: **Content Manager → Articles** → simpan → **Open preview**.
+
+Banner pratinjau mengikuti **bahasa frontend** (locale dokumen / switcher JP | EN | ID), bukan bahasa UI Strapi.
+
+### 7. Coding tanpa rebuild Docker (opsional)
+
+```bash
+# Hanya database di Docker
+docker compose --env-file infra/.env.local -f infra/docker-compose.local.yml up -d postgres minio
+
+cp apps/cms/.env.example apps/cms/.env
+cp apps/frontend/.env.example apps/frontend/.env.local
+# Sesuaikan DATABASE_HOST=127.0.0.1, AWS_ENDPOINT=http://127.0.0.1:9000, STRAPI_API_URL=http://localhost:1337
+
+npm run dev:all
+# Website → http://localhost:3000 | CMS → http://localhost:1337/admin
+```
+
+---
+
+## How to Run — Production
+
+Stack produksi memakai `infra/docker-compose.yml` + **nginx** + **Let's Encrypt (certbot)**.
+
+### 1. Prasyarat server
+
+| Item | Rekomendasi |
+|------|-------------|
+| OS | Ubuntu 24.04 LTS |
+| RAM | 8 GB+ |
+| Port | 80 dan 443 terbuka ke internet |
+| DNS | A/AAAA record ke server untuk domain produksi |
+
+### 2. Setup environment
+
+```bash
+cd ijef-corp
+npm install
+
+cp infra/.env.prod.example infra/.env.prod
+```
+
+Edit `infra/.env.prod` — **wajib** diganti sebelum deploy:
+
+| Variabel | Contoh produksi |
+|----------|-----------------|
+| `POSTGRES_PASSWORD` | password kuat |
+| `APP_KEYS`, `JWT_SECRET`, `ADMIN_JWT_SECRET`, dll. | `openssl rand -base64 32` |
+| `MINIO_ROOT_USER` / `MINIO_ROOT_PASSWORD` | kredensial kuat |
+| `NEXT_PUBLIC_SITE_URL` | `https://ijefcorp.id` |
+| `FRONTEND_URL` | `https://ijefcorp.id` |
+| `STRAPI_PUBLIC_URL` | `https://cms.ijefcorp.id` |
+| `AWS_PUBLIC_URL` | `https://s3.ijefcorp.id` |
+| `AWS_BUCKET` | `ijefcorp` |
+| `PREVIEW_SECRET` | string acak panjang |
+| `STRAPI_API_TOKEN` | token API Strapi (preview draft) |
+| `SEED_*` | set `SEED_DATA=false` setelah bootstrap pertama |
+
+### 3. Deploy pertama
+
+```bash
+# Pastikan DNS sudah mengarah ke server
+./docker-helper.sh init --prod
+
+# Build & start stack
+./docker-helper.sh up -d --build --prod
+
+# Sertifikat TLS (sekali, nginx harus sudah jalan & port 80 reachable)
+./docker-helper.sh certbot-init --prod
+```
+
+### 4. URL produksi
+
+| Layanan | URL |
+|---------|-----|
+| Website | https://ijefcorp.id |
+| Strapi Admin | https://cms.ijefcorp.id/admin |
+| Media (S3) | https://s3.ijefcorp.id |
+
+Bucket MinIO dibuat otomatis oleh entrypoint (`AWS_BUCKET`). Pastikan `AWS_PUBLIC_URL` dan `AWS_BUCKET` konsisten.
+
+### 5. Operasional produksi
+
+```bash
+./docker-helper.sh logs --prod
+./docker-helper.sh up -d --build --prod frontend   # deploy ulang frontend
+./docker-helper.sh up -d --build --prod cms        # deploy ulang CMS
+./docker-helper.sh certbot-renew --prod            # perpanjang TLS (cron)
+./docker-helper.sh seed --prod                     # seed manual jika perlu
+./docker-helper.sh down --prod
+```
+
+### 6. Checklist setelah deploy
+
+- [ ] Login Strapi admin & ganti password seeder
+- [ ] Upload / publish konten
+- [ ] Uji formulir kontak → **Contact Inquiries** di CMS
+- [ ] Uji preview artikel draft
+- [ ] Cek gambar media memuat dari `s3.ijefcorp.id`
+- [ ] Set `SEED_DATA=false` untuk restart berikutnya (opsional)
 
 ---
 
@@ -106,52 +294,8 @@ ijefcorp/
 |------|-------|
 | Node.js | 20+ |
 | npm | 10+ |
-| Docker & Docker Compose | Opsional (untuk stack penuh) |
-| PostgreSQL | Opsional (jika CMS dijalankan tanpa Docker) |
-
----
-
-## Quick Start
-
-### Opsi A — Development lokal (disarankan untuk coding)
-
-```bash
-# 1. Masuk ke folder proyek
-cd ijefcorp
-
-# 2. Install semua dependensi (monorepo workspaces)
-npm install
-
-# 3. Siapkan file environment
-cp infra/.env.local.example infra/.env.local
-cp apps/frontend/.env.example apps/frontend/.env.local
-cp apps/cms/.env.example apps/cms/.env
-
-# 4. Jalankan PostgreSQL via Docker
-docker compose --env-file infra/.env.local -f infra/docker-compose.local.yml up -d postgres
-
-# 5. Jalankan CMS + Frontend bersamaan
-npm run dev:all
-```
-
-Buka:
-- Website → http://localhost:3000
-- Strapi Admin → http://localhost:1337/admin
-
-### Opsi B — Semua service via Docker
-
-```bash
-cd ijefcorp
-npm install
-cp infra/.env.local.example infra/.env.local
-./docker-helper.sh init --local
-npm run docker:build
-```
-
-Buka (setelah `./docker-helper.sh init --local` + entri `/etc/hosts`):
-- Website → https://ijef.test
-- Strapi Admin → https://cms.ijef.test/admin
-- MinIO Console → https://minio.ijef.test
+| Docker & Docker Compose | Wajib untuk stack penuh (lihat [How to Run — Local](#how-to-run--local)) |
+| PostgreSQL / MinIO | Opsional jika hanya `npm run dev:all` di host |
 
 ---
 
@@ -161,26 +305,26 @@ Proyek memakai **3 file environment** terpisah:
 
 | File | Digunakan untuk |
 |------|-----------------|
-| `infra/.env.local` | Docker Compose lokal (nginx + mkcert, `ijef.test`) |
+| `infra/.env.local` | Docker Compose lokal (nginx + mkcert, `ijefcorp.test`) |
 | `infra/.env.prod` | Docker Compose produksi (nginx + certbot) |
 | `apps/cms/.env` | Strapi saat `npm run dev:cms` di host |
 | `apps/frontend/.env.local` | Next.js saat `npm run dev` di host |
 
 Template: `infra/.env.local.example`, `infra/.env.prod.example`
 
-### Setup awal
+### Setup awal (ringkas)
 
 ```bash
 cp infra/.env.local.example infra/.env.local
 cp apps/cms/.env.example apps/cms/.env
 cp apps/frontend/.env.example apps/frontend/.env.local
-./docker-helper.sh init --local   # mkcert untuk ijef.test
+./docker-helper.sh init --local
 ```
 
 Hosts lokal (`/etc/hosts`):
 
 ```
-127.0.0.1 ijef.test www.ijef.test cms.ijef.test s3.ijef.test minio.ijef.test
+127.0.0.1 ijefcorp.test www.ijefcorp.test cms.ijefcorp.test s3.ijefcorp.test minio.ijefcorp.test pgadmin.ijefcorp.test
 ```
 
 ### Generate secret Strapi
@@ -303,13 +447,13 @@ Setelah `docker:dev`, perubahan di `apps/cms/config` dan `apps/cms/src` otomatis
 
 ---
 
-## Development Lokal
+## Development Lokal (tanpa Docker penuh)
 
-### Alur kerja harian
+### Alur kerja harian (host dev)
 
 ```bash
-# Terminal 1 — pastikan DB jalan
-docker compose --env-file infra/.env.local -f infra/docker-compose.local.yml up -d postgres
+# Terminal 1 — DB + MinIO di Docker
+docker compose --env-file infra/.env.local -f infra/docker-compose.local.yml up -d postgres minio
 
 # Terminal 2 — CMS + Frontend
 npm run dev:all
@@ -318,14 +462,9 @@ npm run dev:all
 ### Build production (tanpa Docker)
 
 ```bash
-# Build keduanya
 npm run build
-
-# Jalankan CMS production
-cd apps/cms && npm run start
-
-# Jalankan frontend production (terminal terpisah)
-npm run start
+cd apps/cms && npm run start    # terminal 1
+npm run start                   # terminal 2 (root)
 ```
 
 ### Lint frontend
@@ -336,20 +475,19 @@ npm run lint --workspace=frontend
 
 ---
 
-## Docker
+## Docker (referensi)
 
 ### Services
 
 | Service | Container | Akses (lokal) | Keterangan |
 |---------|-----------|---------------|------------|
 | `nginx` | `ijef-nginx` | 80 / 443 | Reverse proxy + TLS (mkcert / certbot) |
-| `frontend` | `ijef-frontend` | https://ijef.test | Next.js (internal 3000) |
-| `cms` | `ijef-cms` | https://cms.ijef.test | Strapi (internal 1337) |
+| `frontend` | `ijef-frontend` | https://ijefcorp.test | Next.js (internal 3000) |
+| `cms` | `ijef-cms` | https://cms.ijefcorp.test | Strapi (internal 1337) |
 | `postgres` | `ijef-postgres` | 5432 (forward) | PostgreSQL |
 | `minio` | `ijef-minio` | s3 / minio subdomain | S3 + console via nginx |
+| `pgadmin` | `ijef-pgadmin` | https://pgadmin.ijefcorp.test | Hanya stack lokal |
 | `certbot` | `ijef-certbot` | — | Hanya stack produksi |
-
-Port nginx: `APP_PORT` / `APP_TLS_PORT` di `infra/.env.local` atau `infra/.env.prod`.
 
 ### Variabel penting (`infra/.env.local` / `.env.prod`)
 
@@ -359,17 +497,15 @@ Port nginx: `APP_PORT` / `APP_TLS_PORT` di `infra/.env.local` atau `infra/.env.p
 | `MINIO_ROOT_USER`, `MINIO_ROOT_PASSWORD` | Kredensial MinIO |
 | `APP_KEYS`, `JWT_SECRET`, `ADMIN_JWT_SECRET`, dll. | Secret Strapi |
 | `SEED_DATA` | Auto-seed saat CMS start (`true` / `false`) |
-| `STRAPI_PUBLIC_URL` | URL CMS untuk browser (`https://cms.ijef.test`) |
+| `STRAPI_PUBLIC_URL` | URL CMS untuk browser (`https://cms.ijefcorp.test`) |
 | `STRAPI_INTERNAL_URL` | URL CMS dari container frontend (`http://cms:1337`) |
-| `NEXT_PUBLIC_SITE_URL` | URL publik website (`https://ijef.test`) |
-| `AWS_PUBLIC_URL` | URL publik MinIO (`https://s3.ijef.test`) |
+| `STRAPI_API_TOKEN` | Token API untuk preview draft di frontend |
+| `PREVIEW_SECRET` | Secret bersama CMS ↔ frontend (preview) |
+| `NEXT_PUBLIC_SITE_URL` | URL publik website (`https://ijefcorp.test`) |
+| `AWS_PUBLIC_URL` | URL publik MinIO (`https://s3.ijefcorp.test`) |
 | `AWS_BUCKET` | Nama bucket MinIO (`ijefcorp`) |
 
-### Setup MinIO (sekali)
-
-1. Buka https://minio.ijef.test (atau port forward 9001)
-2. Login dengan `MINIO_ROOT_USER` / `MINIO_ROOT_PASSWORD` dari `infra/.env.local`
-3. Buat bucket bernama `ijefcorp` (sesuai `AWS_BUCKET`)
+Bucket MinIO dibuat otomatis saat container start (`infra/docker/minio/entrypoint.sh`).
 
 ---
 
@@ -439,6 +575,7 @@ npm run seed
 | Testimonials | Testimoni peserta & mitra |
 | Banners | Hero homepage |
 | Gallery | Foto kegiatan |
+| Contact Inquiries | Pesan formulir kontak (status: Baru / Dibaca / Ditanggapi) |
 | Global Settings | Info perusahaan & sosial media |
 
 **Tips:**
@@ -447,26 +584,49 @@ npm run seed
 - Atur **displayOrder** untuk urutan tampilan
 - Role **Content Admin** & **Developer** dibuat otomatis oleh seeder
 
-### Preview artikel
+### Preview artikel (Strapi Live Preview)
 
-Preview memungkinkan editor melihat artikel (draft maupun published) di frontend sebelum/go-live, langsung dari Strapi admin.
+Preview memungkinkan editor melihat artikel (draft maupun published) di frontend sebelum go-live.
 
 **Setup (sekali):**
 
-1. Set `PREVIEW_SECRET` yang sama di CMS dan frontend (`infra/.env.local`, `apps/cms/.env`, `apps/frontend/.env.local`)
-2. Buat **API Token** di Strapi → Settings → API Tokens (tipe **Full access**)
-3. Isi token ke `STRAPI_API_TOKEN` di `infra/.env.local` dan `apps/frontend/.env.local`
+1. Set `PREVIEW_SECRET` yang sama di CMS dan frontend (`infra/.env.local` atau `infra/.env.prod`).
+2. Buat **API Token** di Strapi → Settings → API Tokens (Full access atau Custom dengan `find` pada **Article**).
+3. Isi `STRAPI_API_TOKEN` di env infra, lalu rebuild frontend:
+   ```bash
+   ./docker-helper.sh up -d --build --local frontend
+   ```
+4. Jika preview draft kosong, buat token baru — token salah/expired → Strapi **401**.
 
 **Cara pakai:**
 
-1. Buka **Content Manager → Articles** → pilih artikel
-2. Simpan perubahan terlebih dahulu
-3. Klik **Open preview** di panel kanan
-4. Pratinjau draft tampil di `/news/[slug]` dengan banner kuning; versi published bisa dipilih dari tab preview Strapi
+1. Buka **Content Manager → Articles** → pilih artikel & locale (ID / EN / JP).
+2. **Simpan** perubahan.
+3. Klik **Open preview** di panel kanan.
+4. Draft tampil di `/news/[slug]` dengan banner kuning; tab Draft / Published di panel Strapi.
+
+**Catatan:**
+
+- Banner pratinjau mengikuti **bahasa frontend** (locale dokumen), bukan bahasa UI admin Strapi.
+- Setelah mengubah `AWS_*` atau rebuild frontend, pastikan gambar media memuat dari `https://s3.ijefcorp.test` (lokal).
 
 ---
 
 ## URL & Port Default
+
+### Docker lokal (`ijefcorp.test`)
+
+| Layanan | URL |
+|---------|-----|
+| Website | https://ijefcorp.test |
+| Strapi Admin | https://cms.ijefcorp.test/admin |
+| Strapi API | https://cms.ijefcorp.test/api |
+| MinIO / S3 | https://s3.ijefcorp.test |
+| MinIO Console | https://minio.ijefcorp.test |
+| pgAdmin | https://pgadmin.ijefcorp.test |
+| PostgreSQL | `localhost:5432` (forward) |
+
+### Host dev (`npm run dev:all`)
 
 | Layanan | URL |
 |---------|-----|
@@ -475,7 +635,6 @@ Preview memungkinkan editor melihat artikel (draft maupun published) di frontend
 | Strapi API | http://localhost:1337/api |
 | MinIO API | http://localhost:9000 |
 | MinIO Console | http://localhost:9001 |
-| PostgreSQL | `localhost:5432` |
 
 ---
 
@@ -511,6 +670,16 @@ docker compose --env-file infra/.env.local -f infra/docker-compose.local.yml up 
 ```
 
 Untuk dev lokal, pastikan `DATABASE_HOST=127.0.0.1` di `apps/cms/.env`.
+
+### Gambar media tidak muncul / icon rusak
+
+- Pastikan `AWS_PUBLIC_URL` dan `AWS_BUCKET` konsisten di `infra/.env.local`.
+- File harus bisa diakses: `curl -kI https://s3.ijefcorp.test/<bucket>/<file>`.
+- Setelah mengubah env media, **rebuild frontend** (hostname gambar di-bake saat build Docker):
+  ```bash
+  ./docker-helper.sh up -d --build --local frontend
+  ```
+- Artikel seeder default **tanpa thumbnail** — upload manual di CMS.
 
 ### Frontend menampilkan data kosong / fallback
 
