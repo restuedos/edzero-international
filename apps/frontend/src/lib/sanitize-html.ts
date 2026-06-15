@@ -46,6 +46,7 @@ const RICH_TEXT_ALLOWED_ATTR = [
   "target",
   "rel",
   "class",
+  "style",
   "colspan",
   "rowspan",
   "width",
