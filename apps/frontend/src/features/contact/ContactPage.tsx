@@ -2,12 +2,16 @@ import { ContactForm } from "@/features/contact/ContactForm";
 import { getGlobalSettings } from "@/lib/api/settings";
 import { getRequestLocale } from "@/lib/i18n/get-locale";
 import { getMessages } from "@/lib/i18n/messages";
+import { sanitizeGoogleMapsEmbed } from "@/lib/sanitize-html";
 import { Container } from "@/components/ui/container";
 
 export async function ContactPage() {
   const locale = await getRequestLocale();
   const t = getMessages(locale);
   const settings = await getGlobalSettings();
+  const mapsEmbed = settings.googleMapsEmbed
+    ? sanitizeGoogleMapsEmbed(settings.googleMapsEmbed)
+    : "";
 
   return (
     <section className="section-padding">
@@ -30,11 +34,11 @@ export async function ContactPage() {
           {settings.whatsapp ? <p>{t.footer.whatsapp}: {settings.whatsapp}</p> : null}
         </div>
 
-        {settings.googleMapsEmbed ? (
+        {mapsEmbed ? (
           <div className="mt-10 overflow-hidden rounded-[2rem] border border-border">
             <div
               className="aspect-[16/10] w-full [&>iframe]:h-full [&>iframe]:w-full"
-              dangerouslySetInnerHTML={{ __html: settings.googleMapsEmbed }}
+              dangerouslySetInnerHTML={{ __html: mapsEmbed }}
             />
           </div>
         ) : null}

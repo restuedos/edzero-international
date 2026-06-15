@@ -9,6 +9,7 @@ import { resolveMediaUrl } from "@/lib/api/client";
 import { getCategoryLabel } from "@/lib/i18n/article-categories";
 import { getDateLocale, getRequestLocale } from "@/lib/i18n/get-locale";
 import { getMessages } from "@/lib/i18n/messages";
+import { sanitizeRichTextHtml } from "@/lib/sanitize-html";
 
 interface NewsDetailPageProps {
   slug: string;
@@ -25,6 +26,7 @@ export async function NewsDetailPage({ slug }: NewsDetailPageProps) {
   }
 
   const thumbUrl = resolveMediaUrl(article.thumbnail);
+  const sanitizedContent = article.content ? sanitizeRichTextHtml(article.content) : "";
 
   return (
     <section className="py-20">
@@ -69,10 +71,10 @@ export async function NewsDetailPage({ slug }: NewsDetailPageProps) {
         {article.excerpt ? (
           <p className="mt-6 text-lg leading-8 text-muted-foreground">{article.excerpt}</p>
         ) : null}
-        {article.content ? (
+        {sanitizedContent ? (
           <div
             className="prose prose-neutral mt-10 max-w-none"
-            dangerouslySetInnerHTML={{ __html: article.content }}
+            dangerouslySetInnerHTML={{ __html: sanitizedContent }}
           />
         ) : null}
       </Container>

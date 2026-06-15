@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/components/i18n/I18nProvider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -13,10 +12,10 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { useAnimatedDialog } from "@/hooks/useAnimatedDialog";
 import { resolveMediaUrl } from "@/lib/api/client";
+import { sanitizeRichTextHtml } from "@/lib/sanitize-html";
 import type { ProgramItem } from "@/types";
-
-const DIALOG_EXIT_MS = 350;
 
 interface ProgramDetailModalProps {
   program: ProgramItem | null;
@@ -25,48 +24,16 @@ interface ProgramDetailModalProps {
 
 export function ProgramDetailModal({ program, onClose }: ProgramDetailModalProps) {
   const { t } = useI18n();
-  const [open, setOpen] = useState(false);
-  const [activeProgram, setActiveProgram] = useState<ProgramItem | null>(null);
-  const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    if (program) {
-      if (exitTimerRef.current) {
-        clearTimeout(exitTimerRef.current);
-        exitTimerRef.current = null;
-      }
-      setActiveProgram(program);
-      setOpen(true);
-    }
-  }, [program]);
-
-  useEffect(() => {
-    return () => {
-      if (exitTimerRef.current) {
-        clearTimeout(exitTimerRef.current);
-      }
-    };
-  }, []);
-
-  const handleOpenChange = (nextOpen: boolean) => {
-    if (nextOpen) {
-      setOpen(true);
-      return;
-    }
-
-    setOpen(false);
-    onClose();
-    exitTimerRef.current = setTimeout(() => {
-      setActiveProgram(null);
-      exitTimerRef.current = null;
-    }, DIALOG_EXIT_MS);
-  };
+  const { open, activeItem: activeProgram, handleOpenChange } = useAnimatedDialog(program, onClose);
 
   if (!activeProgram) {
     return null;
   }
 
   const imageUrl = resolveMediaUrl(activeProgram.coverImage ?? activeProgram.thumbnail);
+  const sanitizedContent = activeProgram.content
+    ? sanitizeRichTextHtml(activeProgram.content)
+    : "";
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
@@ -93,8 +60,8 @@ export function ProgramDetailModal({ program, onClose }: ProgramDetailModalProps
         </DialogHeader>
 
         <div className="prose prose-neutral max-w-none text-sm leading-7 text-muted-foreground">
-          {activeProgram.content ? (
-            <div dangerouslySetInnerHTML={{ __html: activeProgram.content }} />
+          {sanitizedContent ? (
+            <div dangerouslySetInnerHTML={{ __html: sanitizedContent }} />
           ) : (
             <p>
               {t.program.noContent} {activeProgram.title}.
