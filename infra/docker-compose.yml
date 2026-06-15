@@ -96,6 +96,12 @@ services:
     build:
       context: ..
       dockerfile: apps/frontend/Dockerfile
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
+        NEXT_PUBLIC_STRAPI_URL: ${STRAPI_PUBLIC_URL}
+        NEXT_PUBLIC_MEDIA_URL: ${AWS_PUBLIC_URL}
+        STRAPI_ADMIN_URL: ${STRAPI_PUBLIC_URL}
+        NEXT_IMAGE_UNOPTIMIZED: "false"
     container_name: ijef-frontend
     restart: unless-stopped
     env_file:

@@ -1,11 +1,21 @@
 import type { StrapiMedia } from "@/types";
 import { getStrapiBaseUrl } from "./strapi-utils";
 
+function resolvePublicMediaOrigin() {
+  const publicUrl = process.env.NEXT_PUBLIC_MEDIA_URL?.trim();
+  if (!publicUrl) return "http://localhost:9000";
+  return publicUrl.replace(/\/$/, "");
+}
+
 export function getMediaUrl(url?: string | null) {
   if (!url) return null;
   const STRAPI_URL = getStrapiBaseUrl();
+  const mediaOrigin = resolvePublicMediaOrigin();
+
   if (url.startsWith("http")) {
-    return url.replace(/^https?:\/\/minio:9000\//, "http://localhost:9000/");
+    return url
+      .replace(/^https?:\/\/minio:9000\//, `${mediaOrigin}/`)
+      .replace(/^https?:\/\/minio\//, `${mediaOrigin}/`);
   }
   return `${STRAPI_URL}${url}`;
 }

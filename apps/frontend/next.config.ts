@@ -9,9 +9,29 @@ const strapiUrl =
   process.env.STRAPI_API_URL ||
   "http://localhost:1337";
 const strapiOrigin = new URL(strapiUrl).origin;
-const strapiHostname = new URL(strapiUrl).hostname;
 const mediaUrl = process.env.NEXT_PUBLIC_MEDIA_URL || process.env.AWS_PUBLIC_URL || "";
-const mediaHostname = mediaUrl ? new URL(mediaUrl).hostname : "";
+
+function hostnamesFromEnv(...values: Array<string | undefined>) {
+  const hostnames = new Set<string>();
+
+  for (const value of values) {
+    if (!value?.trim()) continue;
+
+    try {
+      hostnames.add(new URL(value).hostname);
+    } catch {
+      // ignore invalid URL env values
+    }
+  }
+
+  return hostnames;
+}
+
+function remotePattern(hostname: string, protocol: "http" | "https" = "https") {
+  return { protocol, hostname };
+}
+
+const imageHostnames = hostnamesFromEnv(strapiUrl, mediaUrl, "https://cms.ijefcorp.test", "https://s3.ijefcorp.test", "https://cms.ijefcorp.id", "https://s3.ijefcorp.id");
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -20,43 +40,18 @@ const nextConfig: NextConfig = {
     root: projectRoot,
   },
   images: {
+    // Local Docker uses mkcert; Node in the container cannot verify that CA for `/_next/image`.
+    unoptimized: process.env.NEXT_IMAGE_UNOPTIMIZED === "true",
     remotePatterns: [
-      {
-        protocol: "http",
-        hostname: strapiHostname,
-      },
-      {
-        protocol: "https",
-        hostname: strapiHostname,
-      },
-      ...(mediaHostname
-        ? [
-            { protocol: "http" as const, hostname: mediaHostname },
-            { protocol: "https" as const, hostname: mediaHostname },
-          ]
-        : []),
-      {
-        protocol: "http",
-        hostname: "localhost",
-      },
-      {
-        protocol: "http",
-        hostname: "localhost",
-        port: "9000",
-      },
-      {
-        protocol: "http",
-        hostname: "127.0.0.1",
-        port: "9000",
-      },
-      {
-        protocol: "https",
-        hostname: "*.r2.cloudflarestorage.com",
-      },
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
+      ...Array.from(imageHostnames).flatMap((hostname) => [
+        remotePattern(hostname, "https"),
+        remotePattern(hostname, "http"),
+      ]),
+      remotePattern("localhost", "http"),
+      { protocol: "http", hostname: "localhost", port: "9000" },
+      { protocol: "http", hostname: "127.0.0.1", port: "9000" },
+      remotePattern("*.r2.cloudflarestorage.com", "https"),
+      remotePattern("images.unsplash.com", "https"),
     ],
   },
   async headers() {
