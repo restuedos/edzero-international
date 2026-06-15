@@ -1,6 +1,5 @@
 import { getFallbackPrograms } from "@/lib/i18n/fallbacks";
 import { getRequestLocale } from "@/lib/i18n/get-locale";
-import { fallbackPrograms } from "@/lib/data/fallback";
 import type { Program, StrapiResponse } from "@/types";
 import { normalizeStrapiItem, normalizeStrapiList } from "./client";
 import { strapiFetch } from "./strapi-fetch";
@@ -29,7 +28,7 @@ export async function getPrograms(filters?: { category?: string; featured?: bool
 
   const items = normalizeStrapiList<Program>(response?.data);
   const fallbacks = getFallbackPrograms(locale);
-  return items.length ? items : fallbacks.length ? fallbacks : fallbackPrograms;
+  return items.length ? items : fallbacks;
 }
 
 export async function getProgramBySlug(slug: string) {

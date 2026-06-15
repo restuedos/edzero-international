@@ -1,37 +1,11 @@
 import type {
   ArticleItem,
   BannerItem,
-  GlobalSettings,
   PartnerItem,
   ProgramItem,
   TeamItem,
   TestimonialItem,
 } from "@/types";
-
-export const fallbackSettings: GlobalSettings = {
-  companyName: "LPK IJEF CORP",
-  companyDescription:
-    "Lembaga resmi pelatihan bahasa & budaya Jepang sekaligus pengiriman tenaga kerja, mahasiswa, dan profesional ke Jepang. Bridging Indonesia to Japan – Training • Study • Career.",
-  serviceLineupDescription:
-    "Solusi terintegrasi dari pelatihan bahasa hingga penempatan kerja di Jepang.",
-  visionText:
-    "Menjadi lembaga pelatihan & pengiriman tenaga kerja profesional terbaik di Indonesia yang diakui secara global.",
-  missionItems: [
-    { text: "Pelatihan bahasa & budaya Jepang berstandar internasional" },
-    { text: "Akses pendidikan & karier global" },
-    { text: "Mitra strategis pemerintah & perusahaan Jepang" },
-    { text: "Pendampingan jangka panjang bagi alumni" },
-  ],
-  whyIjefDescription:
-    "Legalitas resmi, program unik, dan pendampingan menyeluruh dari seleksi hingga alumni di Jepang.",
-  joinUsTitle: "Gabung bersama IJEF",
-  joinUsSubtitle: "Wujudkan karier global Anda bersama ribuan alumni IJEF di Jepang.",
-  address:
-    "Jl. Raya Padalarang Cisarua KM 2.5 No.5, Kampung Babakan Cinta RT.002 RW.004 Pasirhalang, Cisarua, Bandung Barat, Jawa Barat 40551",
-  phone: "+62 821-2998-5660",
-  email: "info@ijefcorp.com",
-  whatsapp: "+6282129985660",
-};
 
 export const fallbackBanners: BannerItem[] = [
   {

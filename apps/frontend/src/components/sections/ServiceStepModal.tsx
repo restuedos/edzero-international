@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, type LucideIcon } from "lucide-react";
 import {
   Dialog,
@@ -11,8 +10,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useI18n } from "@/components/i18n/I18nProvider";
-
-const DIALOG_EXIT_MS = 350;
+import { useAnimatedDialog } from "@/hooks/useAnimatedDialog";
 
 export interface ServiceStep {
   step: string;
@@ -32,42 +30,7 @@ interface ServiceStepModalProps {
 
 export function ServiceStepModal({ step, onClose }: ServiceStepModalProps) {
   const { t } = useI18n();
-  const [open, setOpen] = useState(false);
-  const [activeStep, setActiveStep] = useState<ServiceStep | null>(null);
-  const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    if (step) {
-      if (exitTimerRef.current) {
-        clearTimeout(exitTimerRef.current);
-        exitTimerRef.current = null;
-      }
-      setActiveStep(step);
-      setOpen(true);
-    }
-  }, [step]);
-
-  useEffect(() => {
-    return () => {
-      if (exitTimerRef.current) {
-        clearTimeout(exitTimerRef.current);
-      }
-    };
-  }, []);
-
-  const handleOpenChange = (nextOpen: boolean) => {
-    if (nextOpen) {
-      setOpen(true);
-      return;
-    }
-
-    setOpen(false);
-    onClose();
-    exitTimerRef.current = setTimeout(() => {
-      setActiveStep(null);
-      exitTimerRef.current = null;
-    }, DIALOG_EXIT_MS);
-  };
+  const { open, activeItem: activeStep, handleOpenChange } = useAnimatedDialog(step, onClose);
 
   if (!activeStep) {
     return null;
