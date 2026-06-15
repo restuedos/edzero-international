@@ -2,6 +2,8 @@ import { useEffect, useLayoutEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { useAuth } from '@strapi/admin/strapi-admin';
 
+import { CtbUiLocaleSync } from './content-type-builder/CtbUiLocaleSync';
+
 const DEFAULT_ADMIN_LOCALE = 'id';
 const ADMIN_LANGUAGE_STORAGE_KEY = 'strapi-admin-language';
 const PLUGIN_ID = 'ijef-locale';
@@ -50,5 +52,9 @@ export function AdminLocaleInitializer({
     document.documentElement.setAttribute('lang', locale);
   }, [dispatch, user]);
 
-  return null;
+  return (
+    <>
+      <CtbUiLocaleSync />
+    </>
+  );
 }

@@ -89,6 +89,48 @@ function loadJson(filePath) {
   return fs.existsSync(filePath) ? JSON.parse(fs.readFileSync(filePath, 'utf8')) : {};
 }
 
+function buildCtbLabels(uiLabels, localeKey) {
+  const labels = {};
+
+  for (const [uid, translation] of Object.entries(uiLabels.uids ?? {})) {
+    if (translation?.[localeKey]) {
+      labels[uid] = translation[localeKey];
+    }
+  }
+
+  for (const [uid, translation] of Object.entries(uiLabels.ctb?.components ?? {})) {
+    if (translation?.[localeKey]) {
+      labels[uid] = translation[localeKey];
+    }
+  }
+
+  for (const [category, translation] of Object.entries(uiLabels.ctb?.componentCategories ?? {})) {
+    if (!translation?.[localeKey]) {
+      continue;
+    }
+    labels[category] = translation[localeKey];
+    labels[category.charAt(0).toUpperCase() + category.slice(1)] = translation[localeKey];
+  }
+
+  return labels;
+}
+
+function buildEnumerationLabels(uiLabels, localeKey) {
+  const labels = {};
+
+  for (const enumeration of uiLabels.enumerations ?? []) {
+    for (const [value, translations] of Object.entries(enumeration.values ?? {})) {
+      if (!translations?.[localeKey]) {
+        continue;
+      }
+      labels[`ijef.enumeration.${enumeration.uid}.${enumeration.attribute}.${value}`] =
+        translations[localeKey];
+    }
+  }
+
+  return labels;
+}
+
 function buildContentTypeLabels(uiLabels, localeKey) {
   const labels = {};
 
@@ -138,6 +180,99 @@ ${lines.join('\n')}
   console.log(`Generated ${Object.keys(merged).length} keys -> ${outPath}`);
 }
 
+/**
+ * Satu istilah untuk alur draf & terbit di seluruh admin.
+ * - Terbitkan: aksi (tombol, izin, dialog)
+ * - Diterbitkan: status (badge, tab, filter, kolom)
+ * - Batalkan terbit: aksi tarik dari terbit
+ * - Draf: status draft
+ */
+const PUBLICATION_VOCABULARY_ID = {
+  'app.utils.publish': 'Terbitkan',
+  'app.utils.published': 'Diterbitkan',
+  'app.utils.unpublish': 'Batalkan terbit',
+  'app.utils.already-published': 'Sudah diterbitkan',
+  'app.utils.ready-to-publish': 'Siap diterbitkan',
+  'app.utils.ready-to-publish-changes': 'Siap diterbitkan (perubahan)',
+  'app.utils.ready-to-unpublish-changes': 'Siap dibatalkan terbit',
+  'content-manager.actions.unpublish.dialog.body': 'Apakah Anda yakin ingin membatalkan terbit entri ini?',
+  'content-manager.actions.unpublish.dialog.option.keep-draft': 'Batalkan terbit dan simpan draf terakhir',
+  'content-manager.actions.unpublish.dialog.option.replace-draft': 'Batalkan terbit dan ganti draf terakhir',
+  'content-manager.actions.unpublish.error': 'Terjadi kesalahan saat membatalkan terbit dokumen.',
+  'content-manager.bulk-publish.already-published': 'Sudah diterbitkan',
+  'content-manager.bulk-publish.modified': 'Siap diterbitkan (perubahan)',
+  'content-manager.bulk-publish.waiting-for-action': 'Menunggu tindakan',
+  'content-manager.bulk-unpublish.already-unpublished': 'Belum diterbitkan',
+  'content-manager.components.Select.draft-info-title': 'Draf',
+  'content-manager.components.Select.publish-info-title': 'Diterbitkan',
+  'content-manager.containers.Edit.information.draftVersion': 'versi draf',
+  'content-manager.containers.Edit.information.publishedVersion': 'versi diterbitkan',
+  'content-manager.containers.edit.information.last-draft.label': 'Diperbarui',
+  'content-manager.containers.edit.information.last-published.label': 'Diterbitkan',
+  'content-manager.containers.edit.tabs.draft': 'Draf',
+  'content-manager.containers.edit.tabs.published': 'Diterbitkan',
+  'content-manager.containers.List.draft': 'Draf',
+  'content-manager.containers.List.published': 'Diterbitkan',
+  'content-manager.containers.List.modified': 'Diubah',
+  'content-manager.containers.List.statusFilter.draft': 'Draf (belum diterbitkan)',
+  'content-manager.containers.List.statusFilter.published': 'Diterbitkan (semua)',
+  'content-manager.containers.List.statusFilter.publishedModified': 'Diterbitkan (diubah)',
+  'content-manager.containers.List.statusFilter.publishedUnmodified': 'Diterbitkan (belum diubah)',
+  'content-manager.containers.list.selectedEntriesModal.title': 'Terbitkan entri',
+  'content-manager.popUpWarning.bodyMessage.contentType.publish.all':
+    'Apakah Anda yakin ingin menerbitkan entri ini?',
+  'content-manager.popUpWarning.bodyMessage.contentType.unpublish.all':
+    'Apakah Anda yakin ingin membatalkan terbit entri ini?',
+  'content-manager.popUpWarning.warning.has-draft-relations.message':
+    'Entri ini terkait dengan {count, plural, one {# entri draf} other {# entri draf}}. Menerbitkannya dapat menyebabkan tautan rusak di aplikasi Anda.',
+  'content-manager.popUpwarning.warning.has-draft-relations.button-confirm': 'Ya, terbitkan',
+  'content-manager.popUpWarning.warning.publish-question': 'Apakah Anda tetap ingin menerbitkannya?',
+  'content-manager.popUpWarning.warning.unpublish':
+    'Jika Anda tidak menerbitkan konten ini, konten akan otomatis menjadi draf.',
+  'content-manager.popUpWarning.warning.unpublish-question':
+    'Apakah Anda yakin tidak ingin menerbitkannya?',
+  'content-manager.relation.publicationState.draft': 'Draf',
+  'content-manager.relation.publicationState.published': 'Diterbitkan',
+  'content-manager.success.record.publish': 'Berhasil diterbitkan',
+  'content-manager.success.record.publishing': 'Menerbitkan...',
+  'content-manager.success.record.unpublish': 'Terbit dibatalkan',
+  'content-manager.success.records.publish': 'Berhasil diterbitkan.',
+  'content-manager.success.records.unpublish': 'Terbit berhasil dibatalkan.',
+  'content-manager.listView.validation.errors.message':
+    'Pastikan semua bidang valid sebelum menerbitkan (bidang wajib, batas karakter, dll.).',
+  'content-manager.widget.last-published.title': 'Entri terakhir diterbitkan',
+  'content-manager.widget.last-published.no-data': 'Belum ada entri diterbitkan',
+  'content-type-builder.popUpWarning.draft-publish.message':
+    'Jika Anda menonaktifkan draf & terbit, draf Anda akan dihapus.',
+  'i18n.CMEditViewBulkLocale.draft-relation-warning':
+    'Beberapa lokal terkait dengan entri draf. Menerbitkannya dapat menyebabkan tautan rusak di aplikasi Anda.',
+  'i18n.CMEditViewBulkLocale.publication-status': 'Status terbit',
+  'i18n.CMEditViewBulkLocale.publish-title': 'Terbitkan beberapa lokal',
+  'i18n.CMEditViewBulkLocale.unpublish-title': 'Batalkan terbit beberapa lokal',
+  'i18n.Settings.list.actions.publishAdditionalInfos':
+    'Ini akan menerbitkan versi lokal aktif <em>(dari Internasionalisasi)</em>',
+  'i18n.Settings.list.actions.unpublishAdditionalInfos':
+    'Ini akan membatalkan terbit versi lokal aktif <em>(dari Internasionalisasi)</em>',
+  'Settings.roles.form.permissions.publish': 'Terbitkan',
+  'Settings.webhooks.event.publish-tooltip':
+    'Acara ini hanya ada untuk konten dengan sistem draf & terbit diaktifkan',
+  'tours.contentManager.Publish.title': 'Terbitkan',
+  'tours.overview.contentManager.label': 'Buat dan terbitkan konten',
+};
+
+const CTB_VOCABULARY_ID = {
+  'content-type-builder.plugin.name': 'Pembuat Tipe Konten',
+  'global.plugins.content-type-builder': 'Pembuat Tipe Konten',
+  'content-type-builder.search.placeholder': 'Cari',
+  'Content Type Builder': 'Pembuat Tipe Konten',
+};
+
+const CTB_VOCABULARY_EN = {
+  'content-type-builder.plugin.name': 'Content-Type Builder',
+  'global.plugins.content-type-builder': 'Content-Type Builder',
+  'content-type-builder.search.placeholder': 'Search',
+};
+
 const BRANDING_ID = {
   'app.components.Select.placeholder': 'Pilih',
   'components.InputSelect.option.placeholder': '\u200B',
@@ -173,15 +308,22 @@ const uiLabels = loadJson(path.join(TRANSLATIONS_DIR, 'content-type-ui-labels.js
 const idMerged = applyBareContentManagerAliases({
   ...mergeOfficialLocale('id'),
   ...buildContentTypeLabels(uiLabels, 'id'),
+  ...buildEnumerationLabels(uiLabels, 'id'),
+  ...buildCtbLabels(uiLabels, 'id'),
   ...supplementalId,
   ...BRANDING_ID,
+  ...PUBLICATION_VOCABULARY_ID,
+  ...CTB_VOCABULARY_ID,
 });
 
 const enMerged = applyBareContentManagerAliases({
   ...mergeOfficialLocale('en'),
   ...buildContentTypeLabels(uiLabels, 'en'),
+  ...buildEnumerationLabels(uiLabels, 'en'),
+  ...buildCtbLabels(uiLabels, 'en'),
   ...supplementalEn,
   ...BRANDING_EN,
+  ...CTB_VOCABULARY_EN,
 });
 
 writeTranslationFile(path.join(TRANSLATIONS_DIR, 'id-custom.ts'), 'idCustomTranslations', idMerged);

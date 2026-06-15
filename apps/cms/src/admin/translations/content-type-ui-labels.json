@@ -1,4 +1,26 @@
 {
+  "uids": {
+    "api::articles.article": { "id": "Artikel", "en": "Article" },
+    "api::banners.banner": { "id": "Banner", "en": "Banner" },
+    "api::galleries.gallery": { "id": "Galeri", "en": "Gallery" },
+    "api::home-highlights.home-highlight": { "id": "Sorotan Beranda", "en": "Home Highlight" },
+    "api::partners.partner": { "id": "Mitra", "en": "Partner" },
+    "api::programs.program": { "id": "Program", "en": "Program" },
+    "api::service-steps.service-step": { "id": "Langkah Layanan", "en": "Service Step" },
+    "api::stats.stat": { "id": "Statistik", "en": "Stat" },
+    "api::teams.team": { "id": "Tim", "en": "Team" },
+    "api::testimonials.testimonial": { "id": "Testimoni", "en": "Testimonial" },
+    "api::global-setting.global-setting": { "id": "Pengaturan Global", "en": "Global Settings" },
+    "api::contact-inquiries.contact-inquiry": { "id": "Pesan Kontak", "en": "Contact Inquiry" }
+  },
+  "ctb": {
+    "componentCategories": {
+      "shared": { "id": "Bersama", "en": "Shared" }
+    },
+    "components": {
+      "shared.mission-item": { "id": "Item Misi", "en": "Mission Item" }
+    }
+  },
   "displayNames": {
     "Article": { "id": "Artikel", "en": "Article" },
     "Banner": { "id": "Banner", "en": "Banner" },
@@ -10,7 +32,8 @@
     "Service Step": { "id": "Langkah Layanan", "en": "Service Step" },
     "Stat": { "id": "Statistik", "en": "Stat" },
     "Team": { "id": "Tim", "en": "Team" },
-    "Testimonial": { "id": "Testimoni", "en": "Testimonial" }
+    "Testimonial": { "id": "Testimoni", "en": "Testimonial" },
+    "Contact Inquiry": { "id": "Pesan Kontak", "en": "Contact Inquiry" }
   },
   "fields": {
     "title": { "id": "Judul", "en": "Title" },
@@ -20,11 +43,10 @@
     "content": { "id": "Konten", "en": "Content" },
     "author": { "id": "Penulis", "en": "Author" },
     "category": { "id": "Kategori", "en": "Category" },
-    "categoryKey": { "id": "Kunci kategori", "en": "Category key" },
     "seoTitle": { "id": "Judul SEO", "en": "SEO title" },
     "seoDescription": { "id": "Deskripsi SEO", "en": "SEO description" },
     "isFeatured": { "id": "Unggulan", "en": "Featured" },
-    "publishedAt": { "id": "Diterbitkan", "en": "Published at" },
+    "publishedAt": { "id": "Tanggal terbit", "en": "Published at" },
     "buttonLabel": { "id": "Label tombol", "en": "Button label" },
     "buttonLink": { "id": "Tautan tombol", "en": "Button link" },
     "displayOrder": { "id": "Urutan tampil", "en": "Display order" },
@@ -64,10 +86,34 @@
     "department": { "id": "Departemen", "en": "Department" },
     "position": { "id": "Posisi", "en": "Position" },
     "photo": { "id": "Foto", "en": "Photo" },
-    "company": { "id": "Perusahaan", "en": "Company" }
+    "company": { "id": "Perusahaan", "en": "Company" },
+    "visitorLocale": { "id": "Bahasa pengunjung", "en": "Visitor locale" },
+    "status": { "id": "Status", "en": "Status" }
   },
+  "enumerations": [
+    {
+      "uid": "api::contact-inquiries.contact-inquiry",
+      "attribute": "status",
+      "values": {
+        "baru": { "id": "Baru", "en": "New" },
+        "dibaca": { "id": "Dibaca", "en": "Read" },
+        "ditanggapi": { "id": "Ditanggapi", "en": "Responded" }
+      }
+    },
+    {
+      "uid": "api::articles.article",
+      "attribute": "category",
+      "values": {
+        "berita": { "id": "Berita", "en": "News", "ja": "ニュース" },
+        "kegiatan": { "id": "Kegiatan", "en": "Events", "ja": "活動" },
+        "program": { "id": "Program", "en": "Programs", "ja": "プログラム" },
+        "tips": { "id": "Tips", "en": "Tips", "ja": "ヒント" },
+        "pengumuman": { "id": "Pengumuman", "en": "Announcements", "ja": "お知らせ" }
+      }
+    }
+  ],
   "contentTypes": [
-  { "uid": "api::articles.article", "attributes": ["title", "slug", "excerpt", "thumbnail", "content", "author", "category", "categoryKey", "seoTitle", "seoDescription", "isFeatured", "publishedAt"] },
+  { "uid": "api::articles.article", "attributes": ["title", "slug", "excerpt", "thumbnail", "content", "author", "category", "seoTitle", "seoDescription", "isFeatured", "publishedAt"] },
   { "uid": "api::banners.banner", "attributes": ["title", "subtitle", "buttonLabel", "buttonLink", "image", "displayOrder", "isActive"] },
   { "uid": "api::galleries.gallery", "attributes": ["title", "category", "image", "displayOrder"] },
   { "uid": "api::global-setting.global-setting", "attributes": ["companyName", "companyDescription", "address", "phone", "email", "whatsapp", "facebook", "instagram", "linkedin", "youtube", "googleMapsEmbed", "visionText", "missionItems", "whyIjefDescription", "serviceLineupDescription", "joinUsTitle", "joinUsSubtitle"] },
@@ -77,6 +123,7 @@
   { "uid": "api::service-steps.service-step", "attributes": ["key", "stepNumber", "title", "label", "description", "detailTitle", "detailBody", "image", "displayOrder"] },
   { "uid": "api::stats.stat", "attributes": ["key", "label", "value", "displayOrder"] },
   { "uid": "api::teams.team", "attributes": ["name", "position", "department", "country", "photo", "linkedin", "displayOrder"] },
-  { "uid": "api::testimonials.testimonial", "attributes": ["name", "company", "content", "photo", "displayOrder"] }
+  { "uid": "api::testimonials.testimonial", "attributes": ["name", "company", "content", "photo", "displayOrder"] },
+  { "uid": "api::contact-inquiries.contact-inquiry", "attributes": ["name", "email", "phone", "subject", "message", "visitorLocale", "status"] }
   ]
 }

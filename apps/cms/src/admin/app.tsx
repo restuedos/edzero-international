@@ -6,6 +6,12 @@ import {
   LIST_VIEW_INJECT_COLUMN_HOOK,
   replaceIdColumnWithRowNumberHook,
 } from './content-manager/list-view-row-number';
+import {
+  LIST_VIEW_INJECT_FILTERS_HOOK,
+  localizeContactInquiryStatusFiltersHook,
+} from './content-manager/contact-inquiry-status';
+import { localizeEnumerationColumnsHook } from './enumeration/list-view';
+import { MemoizedLocalizedEnumerationInput } from './enumeration/LocalizedEnumerationInput';
 import { enCustomTranslations } from './translations/en-custom';
 import { idCustomTranslations } from './translations/id-custom';
 import favicon from './extensions/favicon.png';
@@ -81,7 +87,14 @@ export default {
     });
   },
   bootstrap(app: StrapiApp) {
+    app.addFields({
+      type: 'enumeration',
+      Component: MemoizedLocalizedEnumerationInput,
+    });
+
     app.registerHook(LIST_VIEW_INJECT_COLUMN_HOOK, replaceIdColumnWithRowNumberHook);
+    app.registerHook(LIST_VIEW_INJECT_COLUMN_HOOK, localizeEnumerationColumnsHook);
+    app.registerHook(LIST_VIEW_INJECT_FILTERS_HOOK, localizeContactInquiryStatusFiltersHook);
 
     if (typeof window !== 'undefined') {
       window.localStorage.setItem('STRAPI_THEME', 'light');
