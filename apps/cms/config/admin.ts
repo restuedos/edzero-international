@@ -40,6 +40,7 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Admin => 
 
           const document = await strapi.documents(uid as never).findOne({
             documentId,
+            locale,
             fields: ['slug'],
           });
 
@@ -61,6 +62,10 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Admin => 
             secret: previewSecret,
             status,
           });
+
+          if (locale) {
+            urlSearchParams.set('locale', locale);
+          }
 
           return `${clientUrl}/api/preview?${urlSearchParams}`;
         },
