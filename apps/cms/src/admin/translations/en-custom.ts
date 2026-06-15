@@ -1295,7 +1295,7 @@ export const enCustomTranslations: Record<string, string> = {
   "i18n.Settings.permissions.read.denied.description": "In order to be able to read this, make sure to get in touch with the administrator of your system.",
   "i18n.Settings.permissions.read.denied.title": "You don't have the permissions to access this content.",
   "ijef.content-manager.list.row-number": "No",
-  "ijef.enumeration.api::articles.article.category.berita": "News",
+  "ijef.enumeration.api::articles.article.category.blog": "Blog",
   "ijef.enumeration.api::articles.article.category.kegiatan": "Events",
   "ijef.enumeration.api::articles.article.category.pengumuman": "Announcements",
   "ijef.enumeration.api::articles.article.category.program": "Programs",

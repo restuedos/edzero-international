@@ -66,7 +66,7 @@ module.exports = [
   {
     shared: {
       slug: 'kenapa-memilih-jepang',
-      category: 'berita',
+      category: 'blog',
       author: 'IJEF Editorial',
       isFeatured: true,
       publishedAt: now,

@@ -1119,7 +1119,7 @@ export const idCustomTranslations: Record<string, string> = {
   "i18n.Settings.permissions.read.denied.description": "Untuk dapat membaca ini, hubungi administrator sistem Anda.",
   "i18n.Settings.permissions.read.denied.title": "Anda tidak memiliki izin untuk mengakses konten ini.",
   "ijef.content-manager.list.row-number": "No",
-  "ijef.enumeration.api::articles.article.category.berita": "Berita",
+  "ijef.enumeration.api::articles.article.category.blog": "Blog",
   "ijef.enumeration.api::articles.article.category.kegiatan": "Kegiatan",
   "ijef.enumeration.api::articles.article.category.pengumuman": "Pengumuman",
   "ijef.enumeration.api::articles.article.category.program": "Program",

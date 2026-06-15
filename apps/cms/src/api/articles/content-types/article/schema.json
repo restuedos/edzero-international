@@ -72,7 +72,7 @@
     },
     "category": {
       "type": "enumeration",
-      "enum": ["berita", "kegiatan", "program", "tips", "pengumuman"],
+      "enum": ["blog", "pengumuman", "program", "kegiatan", "tips"],
       "required": true,
       "pluginOptions": {
         "i18n": {
