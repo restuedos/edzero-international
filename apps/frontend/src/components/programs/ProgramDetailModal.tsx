@@ -59,15 +59,16 @@ export function ProgramDetailModal({ program, onClose }: ProgramDetailModalProps
           ) : null}
         </DialogHeader>
 
-        <div className="prose prose-neutral max-w-none text-sm leading-7 text-muted-foreground">
-          {sanitizedContent ? (
-            <div dangerouslySetInnerHTML={{ __html: sanitizedContent }} />
-          ) : (
+        {sanitizedContent ? (
+          <div
+            className="cms-rich-text text-sm leading-7 text-muted-foreground"
+            dangerouslySetInnerHTML={{ __html: sanitizedContent }}
+          />
+        ) : (
             <p>
               {t.program.noContent} {activeProgram.title}.
             </p>
           )}
-        </div>
 
         <div className="flex flex-wrap gap-3 pt-2">
           <Button asChild>

@@ -73,7 +73,7 @@ export async function NewsDetailPage({ slug }: NewsDetailPageProps) {
         ) : null}
         {sanitizedContent ? (
           <div
-            className="prose prose-neutral mt-10 max-w-none"
+            className="cms-rich-text mt-10"
             dangerouslySetInnerHTML={{ __html: sanitizedContent }}
           />
         ) : null}
