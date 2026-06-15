@@ -1,4 +1,3 @@
-import { whyIjefPoints, whyJapanPoints } from "@/lib/data/fallback";
 import { getRequestLocale } from "@/lib/i18n/get-locale";
 import { getMessages } from "@/lib/i18n/messages";
 import type { HomeHighlight, HomeHighlightItem, StrapiResponse } from "@/types";
@@ -33,14 +32,7 @@ function getFallbackHighlights(locale: string, section: HomeHighlightSection): H
     );
   }
 
-  const points =
-    section === "Why Japan"
-      ? t.home.whyJapan.points.length
-        ? t.home.whyJapan.points
-        : whyJapanPoints
-      : t.home.whyIjef.points.length
-        ? t.home.whyIjef.points
-        : whyIjefPoints;
+  const points = section === "Why Japan" ? t.home.whyJapan.points : t.home.whyIjef.points;
 
   return points.map((content, index) =>
     toHighlightItem(

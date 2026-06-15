@@ -1,4 +1,3 @@
-import { statistics } from "@/lib/data/fallback";
 import { getRequestLocale } from "@/lib/i18n/get-locale";
 import { getMessages } from "@/lib/i18n/messages";
 import type { StatItem, StatItemRecord, StrapiResponse } from "@/types";
@@ -15,23 +14,8 @@ function toStatItem(item: StatItem, index: number): StatItemRecord {
 
 function getFallbackStats(locale: string): StatItemRecord[] {
   const t = getMessages(locale);
-  const items = t.home.stats.items;
 
-  if (items.length) {
-    return items.map((item, index) =>
-      toStatItem(
-        {
-          key: `stat-${index + 1}`,
-          value: item.value,
-          label: item.label,
-          displayOrder: index + 1,
-        },
-        index,
-      ),
-    );
-  }
-
-  return statistics.map((item, index) =>
+  return t.home.stats.items.map((item, index) =>
     toStatItem(
       {
         key: `stat-${index + 1}`,

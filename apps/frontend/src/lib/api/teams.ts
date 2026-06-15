@@ -1,9 +1,11 @@
-import { fallbackTeams } from "@/lib/data/fallback";
+import { getFallbackTeams } from "@/lib/i18n/fallbacks";
+import { getRequestLocale } from "@/lib/i18n/get-locale";
 import type { StrapiResponse, TeamMember } from "@/types";
 import { normalizeStrapiList } from "./client";
 import { strapiFetch } from "./strapi-fetch";
 
 export async function getTeams(filters?: { department?: string; country?: string }) {
+  const locale = await getRequestLocale();
   const params: Record<string, string> = {
     "pagination[pageSize]": "100",
     sort: "displayOrder:asc",
@@ -24,5 +26,5 @@ export async function getTeams(filters?: { department?: string; country?: string
   });
 
   const items = normalizeStrapiList<TeamMember>(response?.data);
-  return items.length ? items : fallbackTeams;
+  return items.length ? items : getFallbackTeams(locale);
 }

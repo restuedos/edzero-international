@@ -1,4 +1,3 @@
-import { journeySteps } from "@/lib/data/fallback";
 import { getRequestLocale } from "@/lib/i18n/get-locale";
 import { getMessages } from "@/lib/i18n/messages";
 import type { ServiceStep, ServiceStepItem, StrapiResponse } from "@/types";
@@ -15,27 +14,8 @@ function toServiceStepItem(step: ServiceStep, index: number): ServiceStepItem {
 
 export function getFallbackServiceSteps(locale: string): ServiceStepItem[] {
   const t = getMessages(locale);
-  const cmsSteps = t.home.journey.steps;
 
-  if (cmsSteps.length) {
-    return cmsSteps.map((step, index) =>
-      toServiceStepItem(
-        {
-          key: `step-${step.step}`,
-          stepNumber: step.step,
-          label: step.label,
-          title: step.title,
-          description: step.description,
-          detailTitle: step.detailTitle ?? null,
-          detailBody: step.detailBody ?? null,
-          displayOrder: index + 1,
-        },
-        index,
-      ),
-    );
-  }
-
-  return journeySteps.map((step, index) =>
+  return t.home.journey.steps.map((step, index) =>
     toServiceStepItem(
       {
         key: `step-${step.step}`,
@@ -43,6 +23,8 @@ export function getFallbackServiceSteps(locale: string): ServiceStepItem[] {
         label: step.label,
         title: step.title,
         description: step.description,
+        detailTitle: step.detailTitle ?? null,
+        detailBody: step.detailBody ?? null,
         displayOrder: index + 1,
       },
       index,

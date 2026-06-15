@@ -1,6 +1,14 @@
 import type { Locale } from "./config";
 import { getMessages } from "./messages";
-import type { ArticleItem, BannerItem, PartnerItem, ProgramItem, TestimonialItem } from "@/types";
+import type {
+  ArticleItem,
+  BannerItem,
+  PartnerItem,
+  ProgramItem,
+  TeamItem,
+  TeamMember,
+  TestimonialItem,
+} from "@/types";
 
 export function getFallbackSettings(locale: Locale) {
   const t = getMessages(locale);
@@ -19,6 +27,9 @@ export function getFallbackSettings(locale: Locale) {
     email: "info@ijefcorp.com",
     whatsapp: "+6282129985660",
     googleMapsEmbed: undefined as string | undefined,
+    captchaEnabled: false,
+    captchaProvider: "turnstile" as const,
+    captchaSiteKey: null,
   };
 }
 
@@ -86,6 +97,19 @@ export function getFallbackTestimonials(locale: Locale): TestimonialItem[] {
     name: item.name,
     company: item.company,
     content: item.content,
+    displayOrder: index + 1,
+  }));
+}
+
+export function getFallbackTeams(locale: Locale): TeamItem[] {
+  const t = getMessages(locale);
+  return t.fallback.teams.map((member, index) => ({
+    id: index + 1,
+    documentId: `team-${index + 1}`,
+    name: member.name,
+    position: member.position,
+    department: member.department,
+    country: member.country as TeamMember["country"],
     displayOrder: index + 1,
   }));
 }
