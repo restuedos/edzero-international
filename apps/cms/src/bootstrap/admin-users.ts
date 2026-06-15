@@ -7,7 +7,16 @@ type SeederModule = {
 };
 
 export function shouldSeedAdminUsers() {
-  return process.env.SEED_ADMIN_USERS !== 'false';
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { shouldSeedAdminUsers: check } = require(path.join(
+    process.cwd(),
+    'database',
+    'seeders',
+    'lib',
+    'seed-flags.js',
+  ));
+
+  return check();
 }
 
 function loadSeeder(filename: string): SeederModule {

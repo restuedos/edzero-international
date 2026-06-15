@@ -2,10 +2,7 @@
 
 const adminUserSeeds = require('./data/admin-users');
 const { ROLE_CODES } = require('./lib/constants');
-
-function shouldSeedAdminUsers() {
-  return process.env.SEED_ADMIN_USERS !== 'false';
-}
+const { shouldSeedAdminUsers } = require('./lib/seed-flags');
 
 function resolveCredential(envKey, fallback) {
   const value = process.env[envKey]?.trim();
