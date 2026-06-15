@@ -10,6 +10,8 @@ import {
   LIST_VIEW_INJECT_FILTERS_HOOK,
   localizeContactInquiryStatusFiltersHook,
 } from './content-manager/contact-inquiry-status';
+import { ContactInquiryReplyActions } from './content-manager/ContactInquiryReplyActions';
+import { ContactInquiryVisitorLocalePicker } from './content-manager/ContactInquiryVisitorLocalePicker';
 import { contactInquiryListViewColumnsHook } from './content-manager/contact-inquiry-list-view';
 import { localizeEnumerationColumnsHook } from './enumeration/list-view';
 import { MemoizedLocalizedEnumerationInput } from './enumeration/LocalizedEnumerationInput';
@@ -97,6 +99,16 @@ export default {
     app.registerHook(LIST_VIEW_INJECT_COLUMN_HOOK, contactInquiryListViewColumnsHook);
     app.registerHook(LIST_VIEW_INJECT_COLUMN_HOOK, localizeEnumerationColumnsHook);
     app.registerHook(LIST_VIEW_INJECT_FILTERS_HOOK, localizeContactInquiryStatusFiltersHook);
+
+    const contentManager = app.getPlugin('content-manager');
+    contentManager.injectComponent('listView', 'actions', {
+      name: 'contact-inquiry-visitor-locale-filter',
+      Component: ContactInquiryVisitorLocalePicker,
+    });
+    contentManager.injectComponent('editView', 'right-links', {
+      name: 'contact-inquiry-reply-actions',
+      Component: ContactInquiryReplyActions,
+    });
 
     if (typeof window !== 'undefined') {
       window.localStorage.setItem('STRAPI_THEME', 'light');

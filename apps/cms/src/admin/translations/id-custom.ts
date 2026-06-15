@@ -581,6 +581,8 @@ export const idCustomTranslations: Record<string, string> = {
   "content-manager.error.record.update": "Terjadi kesalahan selama pembaruan catatan.",
   "content-manager.error.records.count": "Terjadi kesalahan selama pengambilan catatan hitungan.",
   "content-manager.error.records.fetch": "Terjadi kesalahan selama pengambilan catatan.",
+  "content-manager.error.records.fetch-draft-relatons":
+    "Gagal memuat relasi draft (dokumen tetap tersimpan). Abaikan jika tidak ada relasi ke entri draft lain.",
   "content-manager.error.schema.generation": "Terjadi kesalahan selama pembuatan skema.",
   "content-manager.error.validation.json": "Ini bukan JSON",
   "content-manager.error.validation.max": "Nilainya terlalu tinggi.",
