@@ -135,7 +135,7 @@ Login admin default (dari seeder, sesuaikan di `infra/.env.local`):
 ### 6. API Token, preview artikel & formulir kontak (lokal)
 
 1. Set `PREVIEW_SECRET` **sama** di `infra/.env.local` (CMS + frontend via Compose).
-2. Buat **API Token** di Strapi → Settings → API Tokens (Full access, atau Custom: `find` pada **Article** + `create` pada **Contact Inquiry**) → isi `STRAPI_API_TOKEN` di `infra/.env.local`.
+2. Buat **API Token** di Strapi → Settings → API Tokens → **Custom** (disarankan): `find` pada **Article** + `create` pada **Contact Inquiry** — jangan pakai Full Access di production. Isi `STRAPI_API_TOKEN` di `infra/.env.local`.
 3. Rebuild frontend: `./docker-helper.sh up -d --build --local frontend`.
 4. **Preview:** Content Manager → Articles → simpan → **Open preview**. Menutup panel preview (✕) di Strapi keluar dari preview mode di frontend.
 5. **Kontak:** uji `/contact` — pesan masuk ke **Contact Inquiries** di CMS (submit memakai token yang sama; tanpa token form gagal).
@@ -594,8 +594,8 @@ Preview memungkinkan editor melihat artikel (draft maupun published) di frontend
 **Setup (sekali):**
 
 1. Set `PREVIEW_SECRET` yang sama di CMS dan frontend (`infra/.env.local` atau `infra/.env.prod`).
-2. Buat **API Token** di Strapi → Settings → API Tokens (Full access, atau Custom: `find` **Article** + `create` **Contact Inquiry** — keduanya dipakai frontend).
-3. Isi `STRAPI_API_TOKEN` di env infra, lalu rebuild frontend:
+2. Buat **API Token** di Strapi → Settings → API Tokens → **Custom** (disarankan): `find` **Article** + `create` **Contact Inquiry** — jangan pakai Full Access di production. Isi `STRAPI_API_TOKEN` di env infra.
+3. Rebuild frontend:
    ```bash
    ./docker-helper.sh up -d --build --local frontend
    ```
