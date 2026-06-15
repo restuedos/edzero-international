@@ -116,7 +116,7 @@
   { "uid": "api::articles.article", "attributes": ["title", "slug", "excerpt", "thumbnail", "content", "author", "category", "seoTitle", "seoDescription", "isFeatured", "publishedAt"] },
   { "uid": "api::banners.banner", "attributes": ["title", "subtitle", "buttonLabel", "buttonLink", "image", "displayOrder", "isActive"] },
   { "uid": "api::galleries.gallery", "attributes": ["title", "category", "image", "displayOrder"] },
-  { "uid": "api::global-setting.global-setting", "attributes": ["companyName", "companyDescription", "address", "phone", "email", "whatsapp", "facebook", "instagram", "linkedin", "youtube", "googleMapsEmbed", "visionText", "missionItems", "whyIjefDescription", "serviceLineupDescription", "joinUsTitle", "joinUsSubtitle"] },
+  { "uid": "api::global-setting.global-setting", "attributes": ["companyName", "companyDescription", "address", "phone", "email", "whatsapp", "facebook", "instagram", "linkedin", "youtube", "googleMapsEmbed", "visionText", "missionItems", "whyIjefDescription", "serviceLineupDescription", "joinUsTitle", "joinUsSubtitle", "captchaEnabled", "captchaProvider", "captchaSiteKey"] },
   { "uid": "api::home-highlights.home-highlight", "attributes": ["key", "section", "title", "content", "displayOrder"] },
   { "uid": "api::partners.partner", "attributes": ["name", "description", "logo", "website", "displayOrder"] },
   { "uid": "api::programs.program", "attributes": ["title", "slug", "excerpt", "content", "thumbnail", "coverImage", "category", "displayOrder", "isFeatured", "publishedAt"] },

@@ -1,13 +1,17 @@
+import path from 'path';
 import { factories } from '@strapi/strapi';
 
-const FIELD_LIMITS = {
-  name: 120,
-  email: 254,
-  phone: 40,
-  subject: 200,
-  message: 5000,
-  visitorLocale: 10,
-} as const;
+const limits = require(path.join(
+  process.cwd(),
+  '../shared/contact-inquiry-limits.json',
+)) as {
+  name: { min: number; max: number };
+  email: { max: number };
+  phone: { max: number };
+  subject: { min: number; max: number };
+  message: { min: number; max: number };
+  visitorLocale: { max: number };
+};
 
 const ALLOWED_LOCALES = new Set(['id', 'en', 'ja']);
 
@@ -18,21 +22,20 @@ function trimTo(value: unknown, max: number): string {
 }
 
 function sanitizePayload(data: Record<string, unknown>) {
-  const visitorLocale = trimTo(data.visitorLocale, FIELD_LIMITS.visitorLocale);
+  const visitorLocale = trimTo(data.visitorLocale, limits.visitorLocale.max);
 
   return {
-    name: trimTo(data.name, FIELD_LIMITS.name),
-    email: trimTo(data.email, FIELD_LIMITS.email),
-    phone: trimTo(data.phone, FIELD_LIMITS.phone) || null,
-    subject: trimTo(data.subject, FIELD_LIMITS.subject),
-    message: trimTo(data.message, FIELD_LIMITS.message),
+    name: trimTo(data.name, limits.name.max),
+    email: trimTo(data.email, limits.email.max),
+    phone: trimTo(data.phone, limits.phone.max) || null,
+    subject: trimTo(data.subject, limits.subject.max),
+    message: trimTo(data.message, limits.message.max),
     visitorLocale: ALLOWED_LOCALES.has(visitorLocale) ? visitorLocale : 'id',
-    inquiryStatus: 'baru' as const,
   };
 }
 
 function validatePayload(data: ReturnType<typeof sanitizePayload>) {
-  if (data.name.length < 2) {
+  if (data.name.length < limits.name.min) {
     return 'Name must be at least 2 characters.';
   }
 
@@ -40,11 +43,11 @@ function validatePayload(data: ReturnType<typeof sanitizePayload>) {
     return 'Invalid email address.';
   }
 
-  if (data.subject.length < 3) {
+  if (data.subject.length < limits.subject.min) {
     return 'Subject must be at least 3 characters.';
   }
 
-  if (data.message.length < 10) {
+  if (data.message.length < limits.message.min) {
     return 'Message must be at least 10 characters.';
   }
 

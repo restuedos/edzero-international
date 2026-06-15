@@ -12,9 +12,9 @@ module.exports = {
     instagram: '',
     linkedin: '',
     youtube: '',
-  },
-  locales: {
-    youtube: '',
+    captchaEnabled: false,
+    captchaProvider: 'turnstile',
+    captchaSiteKey: '',
   },
   locales: {
     id: {

@@ -154,6 +154,33 @@
           "localized": true
         }
       }
+    },
+    "captchaEnabled": {
+      "type": "boolean",
+      "default": false,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "captchaProvider": {
+      "type": "enumeration",
+      "enum": ["turnstile", "recaptcha"],
+      "default": "turnstile",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "captchaSiteKey": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
     }
   }
 }
