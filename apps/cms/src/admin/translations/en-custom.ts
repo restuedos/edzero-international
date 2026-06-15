@@ -1303,6 +1303,8 @@ export const enCustomTranslations: Record<string, string> = {
   "ijef.enumeration.api::contact-inquiries.contact-inquiry.inquiryStatus.baru": "New",
   "ijef.enumeration.api::contact-inquiries.contact-inquiry.inquiryStatus.dibaca": "Read",
   "ijef.enumeration.api::contact-inquiries.contact-inquiry.inquiryStatus.ditanggapi": "Responded",
+  "ijef.contact-inquiry.send-message": "Send message",
+  "ijef.contact-inquiry.send-email": "Send email",
   "Media Library": "Media Library",
   "New entry": "New entry",
   "notification.contentType.relations.conflict": "Content type has conflicting relations",

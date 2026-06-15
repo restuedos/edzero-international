@@ -1129,6 +1129,8 @@ export const idCustomTranslations: Record<string, string> = {
   "ijef.enumeration.api::contact-inquiries.contact-inquiry.inquiryStatus.baru": "Baru",
   "ijef.enumeration.api::contact-inquiries.contact-inquiry.inquiryStatus.dibaca": "Dibaca",
   "ijef.enumeration.api::contact-inquiries.contact-inquiry.inquiryStatus.ditanggapi": "Ditanggapi",
+  "ijef.contact-inquiry.send-message": "Kirim Pesan",
+  "ijef.contact-inquiry.send-email": "Kirim Email",
   "Media Library": "Pustaka Media",
   "New entry": "Masukan baru",
   "notification.contentType.relations.conflict": "Jenis konten memiliki hubungan yang saling bertentangan",
