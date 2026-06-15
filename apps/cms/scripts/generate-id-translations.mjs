@@ -3,14 +3,19 @@
  * - apps/cms/src/admin/translations/id-custom.ts
  * - apps/cms/src/admin/translations/en-custom.ts
  *
- * Strategy:
- * 1. Merge official Strapi locale from all packages
- * 2. Overlay supplemental JSON (id / en)
- * 3. Overlay content-type UI labels (field headers + display names)
- * 4. Mirror selected content-manager keys without plugin prefix (Strapi ViewSettingsMenu bug)
- * 5. Apply IJEF branding overrides
+ * Sumber edit manual (per bahasa):
+ * - supplemental-id.json / supplemental-en.json — override teks admin
+ * - content-type-ui-labels.json — label field & tipe konten IJEF
  *
- * Run: node apps/cms/scripts/generate-id-translations.mjs
+ * Output id-custom.ts / en-custom.ts adalah artefak build (jangan edit manual).
+ *
+ * Urutan merge (ID):
+ * 1. Locale resmi Strapi (node_modules)
+ * 2. Label UI tipe konten & enumerasi
+ * 3. supplemental-id.json
+ * 4. Kosakata branding & draf/terbit (konstanta di skrip ini)
+ *
+ * Run: npm run translations:generate --workspace=cms
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -238,6 +243,7 @@ const PUBLICATION_VOCABULARY_ID = {
   'content-manager.success.record.unpublish': 'Terbit dibatalkan',
   'content-manager.success.records.publish': 'Berhasil diterbitkan.',
   'content-manager.success.records.unpublish': 'Terbit berhasil dibatalkan.',
+  'content-manager.success.records.delete': 'Berhasil dihapus.',
   'content-manager.listView.validation.errors.message':
     'Pastikan semua bidang valid sebelum menerbitkan (bidang wajib, batas karakter, dll.).',
   'content-manager.widget.last-published.title': 'Entri terakhir diterbitkan',
