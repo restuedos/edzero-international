@@ -20,7 +20,12 @@ const PUBLIC_CONTENT_TYPES = [
   'api::stats.stat',
 ];
 
-const IJEF_CONTENT_SUBJECTS = [...PUBLIC_CONTENT_TYPES];
+/** Admin-only in CMS; public may submit via create. */
+const CONTACT_INQUIRY_SUBJECT = 'api::contact-inquiries.contact-inquiry';
+
+const PUBLIC_CREATE_ONLY_TYPES = [CONTACT_INQUIRY_SUBJECT];
+
+const IJEF_CONTENT_SUBJECTS = [...PUBLIC_CONTENT_TYPES, CONTACT_INQUIRY_SUBJECT];
 
 const UPLOAD_PERMISSIONS = [
   { action: 'plugin::upload.read' },
@@ -39,6 +44,8 @@ const CONTENT_TYPE_BUILDER_PERMISSIONS = [{ action: 'plugin::content-type-builde
 module.exports = {
   ROLE_CODES,
   PUBLIC_CONTENT_TYPES,
+  CONTACT_INQUIRY_SUBJECT,
+  PUBLIC_CREATE_ONLY_TYPES,
   IJEF_CONTENT_SUBJECTS,
   IJEF_ADMIN_EXTRA_PERMISSIONS,
   UPLOAD_PERMISSIONS,

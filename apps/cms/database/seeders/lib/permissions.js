@@ -3,6 +3,7 @@
 const {
   ROLE_CODES,
   PUBLIC_CONTENT_TYPES,
+  PUBLIC_CREATE_ONLY_TYPES,
   IJEF_CONTENT_SUBJECTS,
   IJEF_ADMIN_EXTRA_PERMISSIONS,
   UPLOAD_PERMISSIONS,
@@ -89,6 +90,27 @@ async function ensureRole(strapi, { name, code, description, permissions }) {
   return 'created';
 }
 
+async function ensurePublicPermission(strapi, publicRoleId, uid, action) {
+  const permission = await strapi.query('plugin::users-permissions.permission').findOne({
+    where: {
+      role: publicRoleId,
+      action: `${uid}.${action}`,
+    },
+  });
+
+  if (!permission) {
+    await strapi.query('plugin::users-permissions.permission').create({
+      data: {
+        action: `${uid}.${action}`,
+        role: publicRoleId,
+      },
+    });
+    return 1;
+  }
+
+  return 0;
+}
+
 async function configurePublicPermissions(strapi) {
   const publicRole = await strapi
     .query('plugin::users-permissions.role')
@@ -100,23 +122,12 @@ async function configurePublicPermissions(strapi) {
 
   for (const uid of PUBLIC_CONTENT_TYPES) {
     for (const action of ['find', 'findOne']) {
-      const permission = await strapi.query('plugin::users-permissions.permission').findOne({
-        where: {
-          role: publicRole.id,
-          action: `${uid}.${action}`,
-        },
-      });
-
-      if (!permission) {
-        await strapi.query('plugin::users-permissions.permission').create({
-          data: {
-            action: `${uid}.${action}`,
-            role: publicRole.id,
-          },
-        });
-        created += 1;
-      }
+      created += await ensurePublicPermission(strapi, publicRole.id, uid, action);
     }
+  }
+
+  for (const uid of PUBLIC_CREATE_ONLY_TYPES) {
+    created += await ensurePublicPermission(strapi, publicRole.id, uid, 'create');
   }
 
   return created;
