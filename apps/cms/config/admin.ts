@@ -1,6 +1,7 @@
 import type { Core } from '@strapi/strapi';
 
 import { getPreviewPathname } from './preview';
+import { createPreviewToken } from './preview-token';
 
 const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Admin => {
   const clientUrl = env('CLIENT_URL', env('FRONTEND_URL', 'http://localhost:3000'));
@@ -57,17 +58,13 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Admin => 
             return null;
           }
 
-          const urlSearchParams = new URLSearchParams({
+          const token = createPreviewToken(previewSecret, {
             url: pathname,
-            secret: previewSecret,
             status,
+            locale: locale ?? undefined,
           });
 
-          if (locale) {
-            urlSearchParams.set('locale', locale);
-          }
-
-          return `${clientUrl}/api/preview?${urlSearchParams}`;
+          return `${clientUrl}/api/preview?token=${encodeURIComponent(token)}`;
         },
       },
     },

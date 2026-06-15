@@ -1,25 +1,24 @@
 import { cookies, draftMode } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { isLocale, LOCALE_COOKIE } from '@/lib/i18n/config';
+import { verifyPreviewToken } from '@/lib/preview-token';
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const secret = searchParams.get('secret');
-  const url = searchParams.get('url');
-  const status = searchParams.get('status');
-  const locale = searchParams.get('locale');
+  const token = searchParams.get('token');
+  const payload = verifyPreviewToken(process.env.PREVIEW_SECRET, token);
 
-  if (!secret || secret !== process.env.PREVIEW_SECRET) {
-    return new Response('Invalid token', { status: 401 });
+  if (!payload) {
+    return new Response('Invalid or expired preview token', { status: 401 });
   }
 
-  if (!url || !url.startsWith('/')) {
+  if (!payload.url.startsWith('/')) {
     return new Response('Invalid preview path', { status: 400 });
   }
 
-  if (locale && isLocale(locale)) {
+  if (payload.locale && isLocale(payload.locale)) {
     const cookieStore = await cookies();
-    cookieStore.set(LOCALE_COOKIE, locale, {
+    cookieStore.set(LOCALE_COOKIE, payload.locale, {
       path: '/',
       secure: true,
       sameSite: 'none',
@@ -28,11 +27,11 @@ export async function GET(request: Request) {
 
   const draft = await draftMode();
 
-  if (status === 'published') {
+  if (payload.status === 'published') {
     draft.disable();
   } else {
     draft.enable();
   }
 
-  redirect(url);
+  redirect(payload.url);
 }
