@@ -34,7 +34,6 @@ const config: Core.Config.Middlewares = [
       headers: ['Content-Type', 'Authorization', 'Origin', 'Accept'],
     },
   },
-  'strapi::cors',
   'strapi::query',
   'strapi::body',
   'strapi::session',
