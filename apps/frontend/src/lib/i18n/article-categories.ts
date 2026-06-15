@@ -5,20 +5,19 @@ import { getMessages } from "./messages";
 
 /** Canonical category slugs stored in Strapi (`category` enum). */
 export const ARTICLE_CATEGORIES = [
-  "berita",
-  "kegiatan",
-  "program",
-  "tips",
+  "blog",
   "pengumuman",
+  "program",
+  "kegiatan",
+  "tips",
 ] as const;
 
 export type ArticleCategory = (typeof ARTICLE_CATEGORIES)[number];
 
-/** Blog page only shows activity + tips content. */
-export const BLOG_CATEGORIES: ArticleCategory[] = ["kegiatan", "tips"];
-
 const LEGACY_CATEGORY_SLUGS: Record<string, ArticleCategory> = {
-  Berita: "berita",
+  Berita: "blog",
+  berita: "blog",
+  Blog: "blog",
   Kegiatan: "kegiatan",
   Program: "program",
   Tips: "tips",
@@ -41,15 +40,6 @@ export function getNewsCategoryOptions(locale: Locale) {
   const labels = getCategoryLabels(locale);
 
   return ARTICLE_CATEGORIES.map((key) => ({
-    key,
-    label: labels[key] ?? key,
-  }));
-}
-
-export function getBlogCategoryOptions(locale: Locale) {
-  const labels = getCategoryLabels(locale);
-
-  return BLOG_CATEGORIES.map((key) => ({
     key,
     label: labels[key] ?? key,
   }));

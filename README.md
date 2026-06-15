@@ -43,7 +43,7 @@ Proyek ini adalah **Phase 1** dari roadmap digital IJEF CORP, mencakup:
 | Program | `/programs`, `/programs/[slug]` |
 | Layanan | `/services` |
 | Mitra | `/partners` |
-| Berita / Blog | `/news`, `/news/[slug]`, `/blog` |
+| Berita | `/news`, `/news/[slug]` |
 | Kontak | `/contact` |
 
 ### Content Types (Strapi)

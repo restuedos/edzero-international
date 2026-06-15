@@ -8,7 +8,6 @@ export type Messages = {
     services: string;
     partners: string;
     news: string;
-    blog: string;
     contact: string;
     cta: string;
   };
@@ -158,14 +157,9 @@ export type Messages = {
     categoryLabel: string;
     allCategories: string;
     categoryLabels: Record<
-      "berita" | "kegiatan" | "program" | "tips" | "pengumuman",
+      "blog" | "pengumuman" | "program" | "kegiatan" | "tips",
       string
     >;
-  };
-  blog: {
-    eyebrow: string;
-    title: string;
-    description: string;
   };
   contact: {
     eyebrow: string;
@@ -211,7 +205,6 @@ export const idMessages: Messages = {
     services: "Layanan",
     partners: "Mitra",
     news: "Berita",
-    blog: "Blog",
     contact: "Kontak",
     cta: "Konsultasi Gratis",
   },
@@ -453,17 +446,12 @@ export const idMessages: Messages = {
     categoryLabel: "Kategori",
     allCategories: "Semua",
     categoryLabels: {
-      berita: "Berita",
-      kegiatan: "Kegiatan",
-      program: "Program",
-      tips: "Tips",
+      blog: "Blog",
       pengumuman: "Pengumuman",
+      program: "Program",
+      kegiatan: "Kegiatan",
+      tips: "Tips",
     },
-  },
-  blog: {
-    eyebrow: "Blog",
-    title: "Keseharian IJEF",
-    description: "Cerita, tips, dan aktivitas sehari-hari dari tim dan peserta IJEF.",
   },
   contact: {
     eyebrow: "Contact",
@@ -545,7 +533,7 @@ export const idMessages: Messages = {
         slug: "kenapa-memilih-jepang",
         excerpt:
           "Peluang kerja besar, gaji stabil, dan pengalaman hidup di negara dengan budaya yang kaya.",
-        category: "berita",
+        category: "blog",
       },
     ],
     partners: [
@@ -578,7 +566,6 @@ export const enMessages: Messages = {
     services: "Services",
     partners: "Partners",
     news: "News",
-    blog: "Blog",
     contact: "Contact",
     cta: "Free Consultation",
   },
@@ -804,17 +791,12 @@ export const enMessages: Messages = {
     categoryLabel: "Category",
     allCategories: "All",
     categoryLabels: {
-      berita: "News",
-      kegiatan: "Events",
-      program: "Programs",
-      tips: "Tips",
+      blog: "Blog",
       pengumuman: "Announcements",
+      program: "Programs",
+      kegiatan: "Events",
+      tips: "Tips",
     },
-  },
-  blog: {
-    eyebrow: "Blog",
-    title: "Life at IJEF",
-    description: "Stories, tips, and daily activities from the IJEF team and participants.",
   },
   contact: {
     eyebrow: "Contact",
@@ -895,7 +877,7 @@ export const enMessages: Messages = {
         title: "Why Choose Japan for a Global Career?",
         slug: "kenapa-memilih-jepang",
         excerpt: "Major job opportunities, stable wages, and life in a country with rich culture.",
-        category: "berita",
+        category: "blog",
       },
     ],
     partners: [
@@ -928,7 +910,6 @@ export const jaMessages: Messages = {
     services: "サービス",
     partners: "パートナー",
     news: "ニュース",
-    blog: "ブログ",
     contact: "お問い合わせ",
     cta: "無料相談",
   },
@@ -1153,17 +1134,12 @@ export const jaMessages: Messages = {
     categoryLabel: "カテゴリー",
     allCategories: "すべて",
     categoryLabels: {
-      berita: "ニュース",
-      kegiatan: "活動",
-      program: "プログラム",
-      tips: "ヒント",
+      blog: "ブログ",
       pengumuman: "お知らせ",
+      program: "プログラム",
+      kegiatan: "活動",
+      tips: "ヒント",
     },
-  },
-  blog: {
-    eyebrow: "Blog",
-    title: "IJEFの日常",
-    description: "IJEFチームと参加者のストーリー、Tips、日々の活動。",
   },
   contact: {
     eyebrow: "Contact",
@@ -1243,7 +1219,7 @@ export const jaMessages: Messages = {
         title: "なぜ日本でグローバルキャリア？",
         slug: "kenapa-memilih-jepang",
         excerpt: "大きな雇用機会、安定した賃金、豊かな文化。",
-        category: "berita",
+        category: "blog",
       },
     ],
     partners: [

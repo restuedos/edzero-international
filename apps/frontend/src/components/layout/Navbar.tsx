@@ -56,7 +56,6 @@ export function Navbar({ previewMode = false }: NavbarProps) {
       { href: "/services", label: t.nav.services },
       { href: "/partners", label: t.nav.partners },
       { href: "/news", label: t.nav.news },
-      { href: "/blog", label: t.nav.blog },
       { href: "/contact", label: t.nav.contact },
     ],
     [t.nav],
