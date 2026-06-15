@@ -1,4 +1,5 @@
 import { CONTACT_INQUIRY_UID } from '../enumeration/keys';
+import { isContactInquiryListLayout } from './contact-inquiry-utils';
 import { LIST_VIEW_INJECT_COLUMN_HOOK } from './list-view-row-number';
 
 export { LIST_VIEW_INJECT_COLUMN_HOOK };
@@ -16,27 +17,11 @@ type InjectColumnHookArgs = {
   layout: Record<string, unknown>;
 };
 
-function isContactInquiryListView(displayedHeaders: ListViewHeader[], layout: Record<string, unknown>) {
-  const uid =
-    (layout as { contentType?: { uid?: string } }).contentType?.uid ??
-    (layout as { uid?: string }).uid;
-
-  if (uid === CONTACT_INQUIRY_UID) {
-    return true;
-  }
-
-  return (
-    displayedHeaders.some((header) => header.name === 'name') &&
-    displayedHeaders.some((header) => header.name === 'email') &&
-    displayedHeaders.some((header) => header.name === 'subject')
-  );
-}
-
 export function contactInquiryListViewColumnsHook({
   displayedHeaders,
   layout,
 }: InjectColumnHookArgs) {
-  if (!isContactInquiryListView(displayedHeaders, layout)) {
+  if (!isContactInquiryListLayout(displayedHeaders, layout)) {
     return { displayedHeaders, layout };
   }
 
