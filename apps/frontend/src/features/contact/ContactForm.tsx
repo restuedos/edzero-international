@@ -19,6 +19,14 @@ export function ContactForm() {
 
   return (
     <form action={formAction} className="space-y-4">
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        className="hidden"
+        aria-hidden="true"
+      />
       <div className="grid gap-4 md:grid-cols-2">
         <Input name="name" placeholder={form.name} required />
         <Input name="email" type="email" placeholder={form.email} required />

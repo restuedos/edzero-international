@@ -177,6 +177,21 @@ export type Messages = {
       submit: string;
       submitting: string;
     };
+    validation: {
+      invalid: string;
+      nameMin: string;
+      nameMax: string;
+      email: string;
+      emailMax: string;
+      subjectMin: string;
+      subjectMax: string;
+      messageMin: string;
+      messageMax: string;
+      rateLimited: string;
+      submitFailed: string;
+      submitSuccess: string;
+      botDetected: string;
+    };
   };
   program: {
     consult: string;
@@ -468,6 +483,21 @@ export const idMessages: Messages = {
       message: "Pesan Anda",
       submit: "Kirim Pesan",
       submitting: "Mengirim...",
+    },
+    validation: {
+      invalid: "Data formulir tidak valid.",
+      nameMin: "Nama minimal 2 karakter.",
+      nameMax: "Nama terlalu panjang.",
+      email: "Email tidak valid.",
+      emailMax: "Email terlalu panjang.",
+      subjectMin: "Subjek minimal 3 karakter.",
+      subjectMax: "Subjek terlalu panjang.",
+      messageMin: "Pesan minimal 10 karakter.",
+      messageMax: "Pesan terlalu panjang.",
+      rateLimited: "Terlalu banyak percobaan. Silakan coba lagi dalam 1 menit.",
+      submitFailed: "Gagal menyimpan pesan. Silakan coba lagi atau hubungi kami langsung.",
+      submitSuccess: "Terima kasih! Pesan Anda telah diterima. Tim IJEF akan menghubungi Anda segera.",
+      botDetected: "Pengiriman formulir ditolak.",
     },
   },
   program: {
@@ -814,6 +844,21 @@ export const enMessages: Messages = {
       submit: "Send Message",
       submitting: "Sending...",
     },
+    validation: {
+      invalid: "Invalid form data.",
+      nameMin: "Name must be at least 2 characters.",
+      nameMax: "Name is too long.",
+      email: "Invalid email address.",
+      emailMax: "Email is too long.",
+      subjectMin: "Subject must be at least 3 characters.",
+      subjectMax: "Subject is too long.",
+      messageMin: "Message must be at least 10 characters.",
+      messageMax: "Message is too long.",
+      rateLimited: "Too many attempts. Please try again in 1 minute.",
+      submitFailed: "Failed to save your message. Please try again or contact us directly.",
+      submitSuccess: "Thank you! Your message has been received. The IJEF team will contact you soon.",
+      botDetected: "Form submission was rejected.",
+    },
   },
   program: {
     consult: "Program Consultation",
@@ -1156,6 +1201,21 @@ export const jaMessages: Messages = {
       message: "メッセージ",
       submit: "送信",
       submitting: "送信中...",
+    },
+    validation: {
+      invalid: "フォームの内容が無効です。",
+      nameMin: "氏名は2文字以上で入力してください。",
+      nameMax: "氏名が長すぎます。",
+      email: "メールアドレスが無効です。",
+      emailMax: "メールアドレスが長すぎます。",
+      subjectMin: "件名は3文字以上で入力してください。",
+      subjectMax: "件名が長すぎます。",
+      messageMin: "メッセージは10文字以上で入力してください。",
+      messageMax: "メッセージが長すぎます。",
+      rateLimited: "試行回数が多すぎます。1分後にもう一度お試しください。",
+      submitFailed: "送信に失敗しました。再度お試しいただくか、直接お問い合わせください。",
+      submitSuccess: "ありがとうございます。メッセージを受け付けました。IJEFチームから折り返しご連絡します。",
+      botDetected: "フォームの送信は拒否されました。",
     },
   },
   program: {

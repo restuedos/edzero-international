@@ -12,24 +12,42 @@ export type ContactInquiryPayload = {
 };
 
 export async function createContactInquiry(payload: ContactInquiryPayload): Promise<boolean> {
+  const token = process.env.STRAPI_API_TOKEN?.trim();
+
+  if (!token) {
+    console.error("[createContactInquiry] STRAPI_API_TOKEN is not configured.");
+    return false;
+  }
+
   try {
     const response = await fetch(buildStrapiUrl("/contact-inquiries"), {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
       },
       body: JSON.stringify({
         data: {
-          ...payload,
+          name: payload.name,
+          email: payload.email,
           phone: payload.phone?.trim() || null,
-          status: "baru",
+          subject: payload.subject,
+          message: payload.message,
+          visitorLocale: payload.visitorLocale,
         },
       }),
       cache: "no-store",
     });
 
+    if (!response.ok) {
+      console.error(
+        `[createContactInquiry] ${response.status} ${response.statusText}`,
+      );
+    }
+
     return response.ok;
-  } catch {
+  } catch (error) {
+    console.error("[createContactInquiry] request failed", error);
     return false;
   }
 }
