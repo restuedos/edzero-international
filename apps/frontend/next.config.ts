@@ -1,14 +1,11 @@
 import type { NextConfig } from "next";
 import path from "path";
 import { fileURLToPath } from "url";
+import { getStrapiAdminOrigin } from "./src/lib/api/strapi-utils";
 
 const projectRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const strapiUrl =
-  process.env.STRAPI_ADMIN_URL ||
-  process.env.NEXT_PUBLIC_STRAPI_URL ||
-  process.env.STRAPI_API_URL ||
-  "http://localhost:1337";
-const strapiOrigin = new URL(strapiUrl).origin;
+const strapiOrigin = getStrapiAdminOrigin();
+
 const mediaUrl = process.env.NEXT_PUBLIC_MEDIA_URL || process.env.AWS_PUBLIC_URL || "";
 
 function hostnamesFromEnv(...values: Array<string | undefined>) {
@@ -31,7 +28,15 @@ function remotePattern(hostname: string, protocol: "http" | "https" = "https") {
   return { protocol, hostname };
 }
 
-const imageHostnames = hostnamesFromEnv(strapiUrl, mediaUrl, "https://cms.ijefcorp.test", "https://s3.ijefcorp.test", "https://cms.ijefcorp.id", "https://s3.ijefcorp.id");
+const imageHostnames = hostnamesFromEnv(
+  process.env.STRAPI_API_URL,
+  process.env.NEXT_PUBLIC_STRAPI_URL,
+  mediaUrl,
+  "https://cms.ijefcorp.test",
+  "https://s3.ijefcorp.test",
+  "https://cms.ijefcorp.id",
+  "https://s3.ijefcorp.id",
+);
 
 const nextConfig: NextConfig = {
   output: "standalone",

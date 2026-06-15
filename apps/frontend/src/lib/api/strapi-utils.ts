@@ -1,5 +1,33 @@
 const STRAPI_URL = process.env.STRAPI_API_URL || "http://localhost:1337";
 
+function resolveStrapiOrigin(
+  ...candidates: Array<string | undefined>
+): string {
+  for (const value of candidates) {
+    if (!value?.trim()) continue;
+
+    try {
+      return new URL(value).origin;
+    } catch {
+      // try next candidate
+    }
+  }
+
+  return "http://localhost:1337";
+}
+
+export function getStrapiAdminOrigin() {
+  return resolveStrapiOrigin(
+    process.env.STRAPI_ADMIN_URL,
+    process.env.NEXT_PUBLIC_STRAPI_URL,
+    process.env.STRAPI_API_URL,
+  );
+}
+
+export function getStrapiPublicOrigin() {
+  return resolveStrapiOrigin(process.env.NEXT_PUBLIC_STRAPI_URL, process.env.STRAPI_API_URL);
+}
+
 export type StrapiFetchOptions = {
   params?: Record<string, string | number | boolean | undefined>;
   locale?: string;

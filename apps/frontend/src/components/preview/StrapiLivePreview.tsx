@@ -2,22 +2,13 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
-
-function getStrapiOrigin() {
-  const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337';
-
-  try {
-    return new URL(strapiUrl).origin;
-  } catch {
-    return 'http://localhost:1337';
-  }
-}
+import { getStrapiPublicOrigin } from '@/lib/api/strapi-utils';
 
 export function StrapiLivePreview() {
   const router = useRouter();
 
   useEffect(() => {
-    const strapiOrigin = getStrapiOrigin();
+    const strapiOrigin = getStrapiPublicOrigin();
 
     const handleMessage = (message: MessageEvent) => {
       if (message.origin !== strapiOrigin) {
@@ -38,11 +29,25 @@ export function StrapiLivePreview() {
       }
     };
 
+    const disablePreviewOnUnload = () => {
+      if (window.self === window.top) {
+        return;
+      }
+
+      fetch('/api/exit-preview?silent=1', {
+        method: 'GET',
+        credentials: 'include',
+        keepalive: true,
+      }).catch(() => {});
+    };
+
     window.addEventListener('message', handleMessage);
+    window.addEventListener('pagehide', disablePreviewOnUnload);
     window.parent?.postMessage({ type: 'previewReady' }, '*');
 
     return () => {
       window.removeEventListener('message', handleMessage);
+      window.removeEventListener('pagehide', disablePreviewOnUnload);
     };
   }, [router]);
 

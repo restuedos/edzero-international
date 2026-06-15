@@ -49,11 +49,15 @@ export async function strapiFetch<T>(
     });
 
     if (!response.ok) {
+      console.error(
+        `[strapiFetch] ${response.status} ${response.statusText} for ${path}`,
+      );
       return null;
     }
 
     return (await response.json()) as T;
-  } catch {
+  } catch (error) {
+    console.error(`[strapiFetch] request failed for ${path}`, error);
     return null;
   }
 }
