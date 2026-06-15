@@ -1,13 +1,16 @@
 import { draftMode } from "next/headers";
 import { getFallbackArticles } from "@/lib/i18n/fallbacks";
-import { isArticleCategory } from "@/lib/i18n/article-categories";
+import {
+  isArticleCategory,
+  normalizeCategorySlug,
+} from "@/lib/i18n/article-categories";
 import { getRequestLocale } from "@/lib/i18n/get-locale";
 import type { Article, ArticleItem, StrapiResponse } from "@/types";
 import { normalizeStrapiItem, normalizeStrapiList } from "./client";
 import { strapiFetch } from "./strapi-fetch";
 
 type ArticleFilters = {
-  categoryKey?: string;
+  category?: string;
   featured?: boolean;
   search?: string;
 };
@@ -15,8 +18,11 @@ type ArticleFilters = {
 function applyArticleFilters(articles: ArticleItem[], filters?: ArticleFilters): ArticleItem[] {
   let result = articles;
 
-  if (filters?.categoryKey) {
-    result = result.filter((article) => article.categoryKey === filters.categoryKey);
+  if (filters?.category) {
+    const slug = normalizeCategorySlug(filters.category);
+    if (slug) {
+      result = result.filter((article) => article.category === slug);
+    }
   }
 
   if (filters?.featured) {
@@ -36,12 +42,10 @@ function applyArticleFilters(articles: ArticleItem[], filters?: ArticleFilters):
 }
 
 function normalizeArticleRecord(article: ArticleItem): ArticleItem {
-  if (article.categoryKey && isArticleCategory(article.categoryKey)) {
-    return article;
-  }
+  const slug = normalizeCategorySlug(article.category);
 
-  if (article.category && isArticleCategory(article.category)) {
-    return { ...article, categoryKey: article.category };
+  if (slug && isArticleCategory(slug)) {
+    return { ...article, category: slug };
   }
 
   return article;
@@ -55,8 +59,10 @@ export async function getArticles(filters?: ArticleFilters) {
     populate: "*",
   };
 
-  if (filters?.categoryKey) {
-    params["filters[categoryKey][$eq]"] = filters.categoryKey;
+  const categorySlug = filters?.category ? normalizeCategorySlug(filters.category) : undefined;
+
+  if (categorySlug) {
+    params["filters[category][$eq]"] = categorySlug;
   }
 
   if (filters?.featured) {
@@ -85,23 +91,42 @@ export async function getArticles(filters?: ArticleFilters) {
   return applyArticleFilters(getFallbackArticles(locale), filters);
 }
 
-export async function getArticleBySlug(slug: string) {
-  const locale = await getRequestLocale();
-  const { isEnabled: isDraftMode } = await draftMode();
-
+async function fetchArticleBySlug(
+  slug: string,
+  status: "draft" | "published",
+  authenticated: boolean,
+) {
   const response = await strapiFetch<StrapiResponse<Array<Record<string, unknown>>>>("/articles", {
     params: {
       "filters[slug][$eq]": slug,
       populate: "*",
     },
-    status: isDraftMode ? "draft" : "published",
-    authenticated: isDraftMode,
-    tags: isDraftMode ? [] : ["articles", `article-${slug}`],
-    revalidate: isDraftMode ? false : 60,
+    status,
+    authenticated,
+    tags: status === "draft" ? [] : ["articles", `article-${slug}`],
+    revalidate: status === "draft" ? false : 60,
   });
 
   const item = normalizeStrapiItem<Article>(response?.data?.[0]);
-  if (item) return normalizeArticleRecord(item);
+  return item ? normalizeArticleRecord(item) : null;
+}
+
+export async function getArticleBySlug(slug: string) {
+  const locale = await getRequestLocale();
+  const { isEnabled: isDraftMode } = await draftMode();
+  const hasApiToken = Boolean(process.env.STRAPI_API_TOKEN?.trim());
+
+  if (isDraftMode && hasApiToken) {
+    const draftArticle = await fetchArticleBySlug(slug, "draft", true);
+    if (draftArticle) {
+      return draftArticle;
+    }
+  }
+
+  const publishedArticle = await fetchArticleBySlug(slug, "published", false);
+  if (publishedArticle) {
+    return publishedArticle;
+  }
 
   if (isDraftMode) {
     return null;

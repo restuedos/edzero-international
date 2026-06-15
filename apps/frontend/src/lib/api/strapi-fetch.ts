@@ -1,5 +1,6 @@
 import "server-only";
 
+import { draftMode } from "next/headers";
 import { getDefaultLocale, getRequestLocale } from "@/lib/i18n/get-locale";
 import { buildStrapiUrl, type StrapiFetchOptions } from "./strapi-utils";
 
@@ -17,7 +18,10 @@ export async function strapiFetch<T>(
   } = options;
 
   const locale = localeOption ?? (await getRequestLocale()) ?? getDefaultLocale();
-  const STRAPI_TOKEN = process.env.STRAPI_API_TOKEN;
+  const STRAPI_TOKEN = process.env.STRAPI_API_TOKEN?.trim();
+  const useAuthenticatedRequest = authenticated && Boolean(STRAPI_TOKEN);
+  const { isEnabled: isDraftMode } = await draftMode();
+  const useSourceMaps = useAuthenticatedRequest && isDraftMode;
 
   const requestParams = {
     ...params,
@@ -29,12 +33,12 @@ export async function strapiFetch<T>(
     const response = await fetch(buildStrapiUrl(path, requestParams), {
       headers: {
         "Content-Type": "application/json",
-        ...(authenticated && STRAPI_TOKEN
+        ...(useAuthenticatedRequest
           ? { Authorization: `Bearer ${STRAPI_TOKEN}` }
           : {}),
-        ...(authenticated ? { "strapi-encode-source-maps": "true" } : {}),
+        ...(useSourceMaps ? { "strapi-encode-source-maps": "true" } : {}),
       },
-      ...(authenticated
+      ...(useAuthenticatedRequest
         ? { cache: "no-store" as const }
         : {
             next: {
