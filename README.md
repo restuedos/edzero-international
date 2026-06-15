@@ -132,12 +132,13 @@ Login admin default (dari seeder, sesuaikan di `infra/.env.local`):
 ./docker-helper.sh reset-pgadmin --local   # reset login pgAdmin
 ```
 
-### 6. Preview artikel (lokal)
+### 6. API Token, preview artikel & formulir kontak (lokal)
 
 1. Set `PREVIEW_SECRET` **sama** di `infra/.env.local` (CMS + frontend via Compose).
-2. Buat **API Token** di Strapi → Settings → API Tokens → isi `STRAPI_API_TOKEN` di `infra/.env.local`.
+2. Buat **API Token** di Strapi → Settings → API Tokens (Full access, atau Custom: `find` pada **Article** + `create` pada **Contact Inquiry**) → isi `STRAPI_API_TOKEN` di `infra/.env.local`.
 3. Rebuild frontend: `./docker-helper.sh up -d --build --local frontend`.
-4. Di admin: **Content Manager → Articles** → simpan → **Open preview**.
+4. **Preview:** Content Manager → Articles → simpan → **Open preview**. Menutup panel preview (✕) di Strapi keluar dari preview mode di frontend.
+5. **Kontak:** uji `/contact` — pesan masuk ke **Contact Inquiries** di CMS (submit memakai token yang sama; tanpa token form gagal).
 
 Banner pratinjau mengikuti **bahasa frontend** (locale dokumen / switcher JP | EN | ID), bukan bahasa UI Strapi.
 
@@ -192,7 +193,7 @@ Edit `infra/.env.prod` — **wajib** diganti sebelum deploy:
 | `AWS_PUBLIC_URL` | `https://s3.ijefcorp.id` |
 | `AWS_BUCKET` | `ijefcorp` |
 | `PREVIEW_SECRET` | string acak panjang |
-| `STRAPI_API_TOKEN` | token API Strapi (preview draft) |
+| `STRAPI_API_TOKEN` | token API Strapi (preview draft + submit formulir kontak) |
 | `SEED_*` | set `SEED_DATA=false` setelah bootstrap pertama |
 
 ### 3. Deploy pertama
@@ -232,8 +233,9 @@ Bucket MinIO dibuat otomatis oleh entrypoint (`AWS_BUCKET`). Pastikan `AWS_PUBLI
 ### 6. Checklist setelah deploy
 
 - [ ] Login Strapi admin & ganti password seeder
+- [ ] `STRAPI_API_TOKEN` terisi (permission `create` Contact Inquiry + `find` Article) & frontend di-rebuild
 - [ ] Upload / publish konten
-- [ ] Uji formulir kontak → **Contact Inquiries** di CMS
+- [ ] Uji formulir kontak → **Contact Inquiries** di CMS (wajib ada token)
 - [ ] Uji preview artikel draft
 - [ ] Cek gambar media memuat dari `s3.ijefcorp.id`
 - [ ] Set `SEED_DATA=false` untuk restart berikutnya (opsional)
@@ -281,7 +283,7 @@ ijefcorp/
 | Layer | Teknologi |
 |-------|-----------|
 | Frontend | Next.js 16, TypeScript, Tailwind CSS v4, Framer Motion, Radix UI |
-| CMS | Strapi v5 |
+| CMS | Strapi v5, CKEditor (HTML) |
 | Database | PostgreSQL 16 |
 | Storage | S3-compatible (MinIO / Cloudflare R2 / AWS S3) |
 | Deployment | Docker Compose |
@@ -499,7 +501,7 @@ npm run lint --workspace=frontend
 | `SEED_DATA` | Auto-seed saat CMS start (`true` / `false`) |
 | `STRAPI_PUBLIC_URL` | URL CMS untuk browser (`https://cms.ijefcorp.test`) |
 | `STRAPI_INTERNAL_URL` | URL CMS dari container frontend (`http://cms:1337`) |
-| `STRAPI_API_TOKEN` | Token API untuk preview draft di frontend |
+| `STRAPI_API_TOKEN` | Token API untuk preview draft & submit formulir kontak di frontend |
 | `PREVIEW_SECRET` | Secret bersama CMS ↔ frontend (preview) |
 | `NEXT_PUBLIC_SITE_URL` | URL publik website (`https://ijefcorp.test`) |
 | `AWS_PUBLIC_URL` | URL publik MinIO (`https://s3.ijefcorp.test`) |
@@ -580,6 +582,7 @@ npm run seed
 
 **Tips:**
 - Gunakan **Draft / Publish** untuk artikel dan program
+- Field **Konten** di **Articles** dan **Programs** memakai **CKEditor** (HTML WYSIWYG), bukan Markdown — konten **per locale** (ID / EN / JP) terpisah; gambar bisa disisipkan dari Media Library
 - Set **isFeatured** agar muncul di homepage
 - Atur **displayOrder** untuk urutan tampilan
 - Role **Content Admin** & **Developer** dibuat otomatis oleh seeder
@@ -591,7 +594,7 @@ Preview memungkinkan editor melihat artikel (draft maupun published) di frontend
 **Setup (sekali):**
 
 1. Set `PREVIEW_SECRET` yang sama di CMS dan frontend (`infra/.env.local` atau `infra/.env.prod`).
-2. Buat **API Token** di Strapi → Settings → API Tokens (Full access atau Custom dengan `find` pada **Article**).
+2. Buat **API Token** di Strapi → Settings → API Tokens (Full access, atau Custom: `find` **Article** + `create` **Contact Inquiry** — keduanya dipakai frontend).
 3. Isi `STRAPI_API_TOKEN` di env infra, lalu rebuild frontend:
    ```bash
    ./docker-helper.sh up -d --build --local frontend
@@ -604,10 +607,12 @@ Preview memungkinkan editor melihat artikel (draft maupun published) di frontend
 2. **Simpan** perubahan.
 3. Klik **Open preview** di panel kanan.
 4. Draft tampil di `/news/[slug]` dengan banner kuning; tab Draft / Published di panel Strapi.
+5. Tutup panel preview (✕) di Strapi untuk keluar dari preview mode di frontend.
 
 **Catatan:**
 
 - Banner pratinjau mengikuti **bahasa frontend** (locale dokumen), bukan bahasa UI admin Strapi.
+- Konten HTML per locale independen — gambar/thumbnail di draft EN belum otomatis ada di locale ID.
 - Setelah mengubah `AWS_*` atau rebuild frontend, pastikan gambar media memuat dari `https://s3.ijefcorp.test` (lokal).
 
 ---
