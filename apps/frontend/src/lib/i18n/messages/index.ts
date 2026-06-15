@@ -36,6 +36,9 @@ export type Messages = {
     modeLabel: string;
     description: string;
     exit: string;
+    articleUnavailable: string;
+    articleNotFound: string;
+    tokenMissing: string;
   };
   notFound: {
     title: string;
@@ -197,11 +200,13 @@ export type Messages = {
       submitFailed: string;
       submitSuccess: string;
       botDetected: string;
+      captchaRequired: string;
     };
   };
   program: {
     consult: string;
     noContent: string;
+    backToPrograms: string;
   };
   fallback: {
     companyDescription: string;
@@ -215,6 +220,12 @@ export type Messages = {
     }>;
     partners: Array<{ name: string; description: string }>;
     testimonials: Array<{ name: string; company: string; content: string }>;
+    teams: Array<{
+      name: string;
+      position: string;
+      department: string;
+      country: string;
+    }>;
   };
 };
 
@@ -254,6 +265,11 @@ export const idMessages: Messages = {
     modeLabel: "Mode pratinjau.",
     description: "Anda melihat versi draft artikel ini. Navigasi situs dinonaktifkan.",
     exit: "Keluar pratinjau",
+    articleUnavailable: "Pratinjau artikel tidak tersedia",
+    articleNotFound:
+      "Artikel draft tidak ditemukan. Pastikan slug benar dan artikel masih dalam status draf.",
+    tokenMissing:
+      "Pratinjau memerlukan STRAPI_API_TOKEN di server frontend. Hubungi administrator.",
   },
   notFound: {
     title: "Halaman Tidak Ditemukan",
@@ -511,11 +527,13 @@ export const idMessages: Messages = {
       submitFailed: "Gagal menyimpan pesan. Silakan coba lagi atau hubungi kami langsung.",
       submitSuccess: "Terima kasih! Pesan Anda telah diterima. Tim IJEF akan menghubungi Anda segera.",
       botDetected: "Pengiriman formulir ditolak.",
+      captchaRequired: "Verifikasi CAPTCHA diperlukan. Silakan coba lagi.",
     },
   },
   program: {
     consult: "Konsultasi Program",
     noContent: "Hubungi tim IJEF untuk informasi lengkap mengenai program",
+    backToPrograms: "Kembali ke Program",
   },
   fallback: {
     companyDescription:
@@ -598,6 +616,38 @@ export const idMessages: Messages = {
           "Peserta IJEF memiliki sikap yang baik dan cepat beradaptasi di lingkungan kerja Jepang.",
       },
     ],
+    teams: [
+      {
+        name: "Mahpudin, AM.d",
+        position: "President Director",
+        department: "Founder",
+        country: "Indonesia",
+      },
+      {
+        name: "Budi Cahyo Utomo, AM.d",
+        position: "Operational Director",
+        department: "Founder",
+        country: "Indonesia",
+      },
+      {
+        name: "Misriana, SH",
+        position: "Chief Finance Officer",
+        department: "Founder",
+        country: "Indonesia",
+      },
+      {
+        name: "Kodama Yuki",
+        position: "Brand Ambassador of IJEF CORP",
+        department: "Japan Team",
+        country: "Japan",
+      },
+      {
+        name: "Kokubo Yukako",
+        position: "IJEF CORP Japan Director",
+        department: "Japan Team",
+        country: "Japan",
+      },
+    ],
   },
 };
 
@@ -637,6 +687,11 @@ export const enMessages: Messages = {
     modeLabel: "Preview mode.",
     description: "You are viewing a draft version of this article. Site navigation is disabled.",
     exit: "Exit preview",
+    articleUnavailable: "Article preview unavailable",
+    articleNotFound:
+      "Draft article not found. Check the slug and ensure the article is still a draft.",
+    tokenMissing:
+      "Preview requires STRAPI_API_TOKEN on the frontend server. Contact your administrator.",
   },
   notFound: {
     title: "Page Not Found",
@@ -878,11 +933,13 @@ export const enMessages: Messages = {
       submitFailed: "Failed to save your message. Please try again or contact us directly.",
       submitSuccess: "Thank you! Your message has been received. The IJEF team will contact you soon.",
       botDetected: "Form submission was rejected.",
+      captchaRequired: "CAPTCHA verification is required. Please try again.",
     },
   },
   program: {
     consult: "Program Consultation",
     noContent: "Contact the IJEF team for full information about the program",
+    backToPrograms: "Back to Programs",
   },
   fallback: {
     companyDescription:
@@ -964,6 +1021,38 @@ export const enMessages: Messages = {
           "IJEF participants have good attitudes and adapt quickly to the Japanese workplace.",
       },
     ],
+    teams: [
+      {
+        name: "Mahpudin, AM.d",
+        position: "President Director",
+        department: "Founder",
+        country: "Indonesia",
+      },
+      {
+        name: "Budi Cahyo Utomo, AM.d",
+        position: "Operational Director",
+        department: "Founder",
+        country: "Indonesia",
+      },
+      {
+        name: "Misriana, SH",
+        position: "Chief Finance Officer",
+        department: "Founder",
+        country: "Indonesia",
+      },
+      {
+        name: "Kodama Yuki",
+        position: "Brand Ambassador of IJEF CORP",
+        department: "Japan Team",
+        country: "Japan",
+      },
+      {
+        name: "Kokubo Yukako",
+        position: "IJEF CORP Japan Director",
+        department: "Japan Team",
+        country: "Japan",
+      },
+    ],
   },
 };
 
@@ -1003,6 +1092,11 @@ export const jaMessages: Messages = {
     modeLabel: "プレビューモード。",
     description: "この記事の下書きを表示しています。サイトナビゲーションは無効です。",
     exit: "プレビューを終了",
+    articleUnavailable: "記事プレビューは利用できません",
+    articleNotFound:
+      "下書き記事が見つかりません。スラッグを確認し、記事が下書き状態であることを確認してください。",
+    tokenMissing:
+      "プレビューにはフロントエンドサーバーの STRAPI_API_TOKEN が必要です。管理者にお問い合わせください。",
   },
   notFound: {
     title: "ページが見つかりません",
@@ -1243,11 +1337,13 @@ export const jaMessages: Messages = {
       submitFailed: "送信に失敗しました。再度お試しいただくか、直接お問い合わせください。",
       submitSuccess: "ありがとうございます。メッセージを受け付けました。IJEFチームから折り返しご連絡します。",
       botDetected: "フォームの送信は拒否されました。",
+      captchaRequired: "CAPTCHA認証が必要です。もう一度お試しください。",
     },
   },
   program: {
     consult: "プログラム相談",
     noContent: "プログラムの詳細はIJEFチームにお問い合わせください",
+    backToPrograms: "プログラムに戻る",
   },
   fallback: {
     companyDescription:
@@ -1324,6 +1420,38 @@ export const jaMessages: Messages = {
         name: "日本の監督者",
         company: "パートナー企業",
         content: "IJEFの参加者は適応が早く、良い態度を持っています。",
+      },
+    ],
+    teams: [
+      {
+        name: "Mahpudin, AM.d",
+        position: "代表取締役",
+        department: "Founder",
+        country: "Indonesia",
+      },
+      {
+        name: "Budi Cahyo Utomo, AM.d",
+        position: "業務取締役",
+        department: "Founder",
+        country: "Indonesia",
+      },
+      {
+        name: "Misriana, SH",
+        position: "最高財務責任者",
+        department: "Founder",
+        country: "Indonesia",
+      },
+      {
+        name: "Kodama Yuki",
+        position: "IJEF CORP ブランドアンバサダー",
+        department: "Japan Team",
+        country: "Japan",
+      },
+      {
+        name: "Kokubo Yukako",
+        position: "IJEF CORP 日本ディレクター",
+        department: "Japan Team",
+        country: "Japan",
       },
     ],
   },
