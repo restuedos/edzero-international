@@ -19,6 +19,7 @@
     "upgrade:dry": "npx @strapi/upgrade latest --dry || true"
   },
   "dependencies": {
+    "@_sh/strapi-plugin-ckeditor": "^7.1.1",
     "@strapi/plugin-cloud": "5.47.1",
     "@strapi/plugin-users-permissions": "5.47.1",
     "@strapi/provider-upload-aws-s3": "^5.47.1",
