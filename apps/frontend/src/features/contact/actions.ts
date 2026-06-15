@@ -1,6 +1,9 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { z } from "zod";
+import { createContactInquiry } from "@/lib/api/contact-inquiries";
+import { LOCALE_COOKIE, resolveLocale } from "@/lib/i18n/config";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Nama minimal 2 karakter."),
@@ -56,7 +59,25 @@ export async function submitContactForm(
     };
   }
 
-  // Starter phase: validate and acknowledge. Integrate email/CRM in future phase.
+  const cookieStore = await cookies();
+  const visitorLocale = resolveLocale(cookieStore.get(LOCALE_COOKIE)?.value);
+
+  const saved = await createContactInquiry({
+    name: parsed.data.name,
+    email: parsed.data.email,
+    phone: parsed.data.phone,
+    subject: parsed.data.subject,
+    message: parsed.data.message,
+    visitorLocale,
+  });
+
+  if (!saved) {
+    return {
+      success: false,
+      message: "Gagal menyimpan pesan. Silakan coba lagi atau hubungi kami langsung.",
+    };
+  }
+
   return {
     success: true,
     message: "Terima kasih! Pesan Anda telah diterima. Tim IJEF akan menghubungi Anda segera.",
