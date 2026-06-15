@@ -25,7 +25,11 @@ export async function ContactPage() {
         </div>
 
         <div className="mt-10 rounded-[2rem] border border-border bg-card p-8 sm:p-10">
-          <ContactForm />
+          <ContactForm
+            captchaEnabled={Boolean(settings.captchaEnabled && settings.captchaSiteKey?.trim())}
+            captchaProvider={settings.captchaProvider ?? "turnstile"}
+            captchaSiteKey={settings.captchaSiteKey ?? ""}
+          />
         </div>
 
         <div className="mt-8 flex flex-wrap justify-center gap-6 text-sm text-muted-foreground">

@@ -12,7 +12,17 @@ const initialState: ContactFormState = {
   message: "",
 };
 
-export function ContactForm() {
+type ContactFormProps = {
+  captchaEnabled?: boolean;
+  captchaProvider?: "turnstile" | "recaptcha";
+  captchaSiteKey?: string;
+};
+
+export function ContactForm({
+  captchaEnabled = false,
+  captchaProvider = "turnstile",
+  captchaSiteKey = "",
+}: ContactFormProps) {
   const { t } = useI18n();
   const form = t.contact.form;
   const [state, formAction, pending] = useActionState(submitContactForm, initialState);
@@ -27,6 +37,15 @@ export function ContactForm() {
         className="hidden"
         aria-hidden="true"
       />
+      <input type="hidden" name="captchaToken" value="" />
+      {captchaEnabled && captchaSiteKey ? (
+        <div
+          className="hidden"
+          data-captcha-provider={captchaProvider}
+          data-captcha-site-key={captchaSiteKey}
+          aria-hidden="true"
+        />
+      ) : null}
       <div className="grid gap-4 md:grid-cols-2">
         <Input name="name" placeholder={form.name} required />
         <Input name="email" type="email" placeholder={form.email} required />

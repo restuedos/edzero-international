@@ -1,18 +1,22 @@
 "use server";
 
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { z } from "zod";
+import limits from "../../../../shared/contact-inquiry-limits.json";
 import { createContactInquiry } from "@/lib/api/contact-inquiries";
+import { getGlobalSettings } from "@/lib/api/settings";
+import { verifyContactCaptcha } from "@/lib/captcha";
 import { LOCALE_COOKIE, resolveLocale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
 
 const contactSchema = z.object({
-  name: z.string().trim().min(2).max(120),
-  email: z.string().trim().email().max(254),
-  phone: z.string().trim().max(40).optional(),
-  subject: z.string().trim().min(3).max(200),
-  message: z.string().trim().min(10).max(5000),
+  name: z.string().trim().min(limits.name.min).max(limits.name.max),
+  email: z.string().trim().email().max(limits.email.max),
+  phone: z.string().trim().max(limits.phone.max).optional(),
+  subject: z.string().trim().min(limits.subject.min).max(limits.subject.max),
+  message: z.string().trim().min(limits.message.min).max(limits.message.max),
   website: z.string().max(0).optional(),
+  captchaToken: z.string().optional(),
 });
 
 export type ContactFormState = {
@@ -22,16 +26,48 @@ export type ContactFormState = {
 
 const rateLimitStore = new Map<string, number[]>();
 
+function pruneRateLimitStore(windowMs: number) {
+  const now = Date.now();
+
+  for (const [key, attempts] of rateLimitStore.entries()) {
+    const fresh = attempts.filter((time) => now - time < windowMs);
+
+    if (fresh.length === 0) {
+      rateLimitStore.delete(key);
+    } else if (fresh.length !== attempts.length) {
+      rateLimitStore.set(key, fresh);
+    }
+  }
+}
+
 function isRateLimited(key: string, limit = 5, windowMs = 60_000) {
   const now = Date.now();
   const attempts = (rateLimitStore.get(key) || []).filter((time) => now - time < windowMs);
+
   if (attempts.length >= limit) {
     rateLimitStore.set(key, attempts);
     return true;
   }
+
   attempts.push(now);
   rateLimitStore.set(key, attempts);
+
+  if (rateLimitStore.size > 500) {
+    pruneRateLimitStore(windowMs);
+  }
+
   return false;
+}
+
+async function getClientIp(): Promise<string> {
+  const headerStore = await headers();
+  const forwarded = headerStore.get("x-forwarded-for");
+
+  if (forwarded) {
+    return forwarded.split(",")[0]?.trim() || "unknown";
+  }
+
+  return headerStore.get("x-real-ip") || "unknown";
 }
 
 export async function submitContactForm(
@@ -50,6 +86,7 @@ export async function submitContactForm(
     subject: formData.get("subject"),
     message: formData.get("message"),
     website: formData.get("website") || undefined,
+    captchaToken: formData.get("captchaToken") || undefined,
   });
 
   if (!parsed.success) {
@@ -81,11 +118,21 @@ export async function submitContactForm(
     };
   }
 
-  const rateKey = parsed.data.email.toLowerCase();
-  if (isRateLimited(rateKey)) {
+  const clientIp = await getClientIp();
+  if (isRateLimited(`contact:${clientIp}`)) {
     return {
       success: false,
       message: validation.rateLimited,
+    };
+  }
+
+  const settings = await getGlobalSettings();
+  const captchaOk = await verifyContactCaptcha(parsed.data.captchaToken, settings, clientIp);
+
+  if (!captchaOk) {
+    return {
+      success: false,
+      message: validation.captchaRequired,
     };
   }
 

@@ -114,6 +114,9 @@ export interface GlobalSettings {
   instagram?: string | null;
   linkedin?: string | null;
   youtube?: string | null;
+  captchaEnabled?: boolean;
+  captchaProvider?: "turnstile" | "recaptcha";
+  captchaSiteKey?: string | null;
 }
 
 export interface ServiceStep {
