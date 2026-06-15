@@ -29,6 +29,8 @@ export function configureCKEditorPlugin() {
   const presets = getPluginPresets();
 
   setPluginConfig({
-    presets: Object.values(presets).map(withCKEditorTranslationFixes),
+    presets: Object.values(presets).map((preset) =>
+      preset.name === 'defaultHtml' ? withCKEditorTranslationFixes(preset) : preset,
+    ),
   });
 }
