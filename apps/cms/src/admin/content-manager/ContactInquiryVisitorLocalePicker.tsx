@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useQueryParams } from '@strapi/admin/strapi-admin';
 import { SingleSelect, SingleSelectOption } from '@strapi/design-system';
 import { useIntl } from 'react-intl';
 import { useParams } from 'react-router-dom';
 
 import {
-  DEFAULT_VISITOR_LOCALE,
+  ALL_VISITOR_LOCALES,
   isContactInquiryModel,
   readVisitorLocaleFilter,
   VISITOR_LOCALE_OPTIONS,
@@ -18,35 +18,22 @@ export function ContactInquiryVisitorLocalePicker() {
   const [{ query }, setQuery] = useQueryParams();
 
   const selectedLocale = useMemo(
-    () => readVisitorLocaleFilter(query?.filters) ?? DEFAULT_VISITOR_LOCALE,
+    () => readVisitorLocaleFilter(query?.filters) ?? ALL_VISITOR_LOCALES,
     [query?.filters],
   );
 
   const handleChange = useCallback(
-    (locale: string, replace = false) => {
+    (locale: string) => {
       setQuery(
         {
           page: 1,
           filters: writeVisitorLocaleFilter(query?.filters, locale),
         },
         'push',
-        replace,
       );
     },
     [query?.filters, setQuery],
   );
-
-  useEffect(() => {
-    if (!isContactInquiryModel(model)) {
-      return;
-    }
-
-    const currentLocale = readVisitorLocaleFilter(query?.filters);
-
-    if (!currentLocale) {
-      handleChange(DEFAULT_VISITOR_LOCALE, true);
-    }
-  }, [handleChange, model, query?.filters]);
 
   if (!isContactInquiryModel(model)) {
     return null;
@@ -63,6 +50,12 @@ export function ContactInquiryVisitorLocalePicker() {
       // @ts-expect-error – Strapi design-system typing mismatch.
       onChange={(locale: string) => handleChange(locale)}
     >
+      <SingleSelectOption value={ALL_VISITOR_LOCALES}>
+        {formatMessage({
+          id: 'ijef.contact-inquiry.all-locales',
+          defaultMessage: 'All locales',
+        })}
+      </SingleSelectOption>
       {VISITOR_LOCALE_OPTIONS.map((locale) => (
         <SingleSelectOption key={locale.code} value={locale.code}>
           {locale.label}
