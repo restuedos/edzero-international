@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useI18n } from "@/components/i18n/I18nProvider";
 import { Badge } from "@/components/ui/badge";
+import { getCategoryLabel } from "@/lib/i18n/article-categories";
 import { resolveMediaUrl } from "@/lib/api/client";
 import type { ArticleItem } from "@/types";
 
@@ -13,8 +14,9 @@ interface ArticleCardProps {
 }
 
 export function ArticleCard({ article }: ArticleCardProps) {
-  const { t, dateLocale } = useI18n();
+  const { t, dateLocale, locale } = useI18n();
   const thumbUrl = resolveMediaUrl(article.thumbnail);
+  const categoryLabel = article.category ? getCategoryLabel(locale, article.category) : null;
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-[2rem] border border-border bg-card transition-all hover:-translate-y-1 hover:border-primary/20 hover:shadow-lg">
@@ -30,7 +32,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
         </div>
       ) : null}
       <div className="flex flex-1 flex-col p-6 sm:p-8">
-        {article.category ? <Badge>{article.category}</Badge> : null}
+        {categoryLabel ? <Badge>{categoryLabel}</Badge> : null}
         <h3 className="mt-4 font-display text-xl font-bold tracking-tight text-foreground">
           {article.title}
         </h3>

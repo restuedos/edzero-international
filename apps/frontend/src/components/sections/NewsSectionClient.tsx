@@ -11,6 +11,7 @@ import { Container } from "@/components/ui/container";
 import { resolveMediaUrl } from "@/lib/api/client";
 import {
   getAllCategoryLabel,
+  getCategoryLabel,
   getNewsCategoryOptions,
   type ArticleCategory,
 } from "@/lib/i18n/article-categories";
@@ -25,12 +26,12 @@ export function NewsSectionClient({ articles }: NewsSectionClientProps) {
   const { t, locale } = useI18n();
   const news = t.home.news;
   const categoryOptions = getNewsCategoryOptions(locale);
-  const [activeCategoryKey, setActiveCategoryKey] = useState<ArticleCategory | "all">("all");
+  const [activeCategory, setActiveCategory] = useState<ArticleCategory | "all">("all");
 
   const filtered = useMemo(() => {
-    if (activeCategoryKey === "all") return articles;
-    return articles.filter((article) => article.categoryKey === activeCategoryKey);
-  }, [articles, activeCategoryKey]);
+    if (activeCategory === "all") return articles;
+    return articles.filter((article) => article.category === activeCategory);
+  }, [articles, activeCategory]);
 
   const featured = filtered[0];
   const rest = filtered.slice(1, 5);
@@ -63,10 +64,10 @@ export function NewsSectionClient({ articles }: NewsSectionClientProps) {
               <li>
                 <button
                   type="button"
-                  onClick={() => setActiveCategoryKey("all")}
+                  onClick={() => setActiveCategory("all")}
                   className={cn(
                     "rounded-full px-4 py-2 text-sm font-medium transition-colors lg:rounded-none lg:px-0 lg:py-1.5",
-                    activeCategoryKey === "all"
+                    activeCategory === "all"
                       ? "bg-primary text-primary-foreground lg:bg-transparent lg:text-foreground lg:underline lg:decoration-primary lg:decoration-2 lg:underline-offset-4"
                       : "border border-border bg-card text-muted-foreground hover:text-foreground lg:border-0 lg:bg-transparent",
                   )}
@@ -78,10 +79,10 @@ export function NewsSectionClient({ articles }: NewsSectionClientProps) {
                 <li key={key}>
                   <button
                     type="button"
-                    onClick={() => setActiveCategoryKey(key)}
+                    onClick={() => setActiveCategory(key)}
                     className={cn(
                       "rounded-full px-4 py-2 text-sm font-medium transition-colors lg:rounded-none lg:px-0 lg:py-1.5",
-                      activeCategoryKey === key
+                      activeCategory === key
                         ? "bg-primary text-primary-foreground lg:bg-transparent lg:text-foreground lg:underline lg:decoration-primary lg:decoration-2 lg:underline-offset-4"
                         : "border border-border bg-card text-muted-foreground hover:text-foreground lg:border-0 lg:bg-transparent",
                     )}
@@ -119,7 +120,7 @@ export function NewsSectionClient({ articles }: NewsSectionClientProps) {
                     <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-10">
                       {featured.category ? (
                         <span className="rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white">
-                          {featured.category}
+                          {getCategoryLabel(locale, featured.category)}
                         </span>
                       ) : null}
                       <p className="mt-4 font-display text-2xl font-bold text-white sm:text-3xl lg:text-4xl">

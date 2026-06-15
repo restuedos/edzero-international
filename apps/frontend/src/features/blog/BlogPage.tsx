@@ -20,21 +20,21 @@ export async function BlogPage({ category }: BlogPageProps) {
   const locale = await getRequestLocale();
   const t = getMessages(locale);
   const categoryOptions = getBlogCategoryOptions(locale);
-  const categoryKey = resolveCategoryParam(category);
+  const categorySlug = resolveCategoryParam(category);
 
   const articles = await getArticles({
-    categoryKey,
+    category: categorySlug,
   });
 
   const blogArticles = articles.filter(
     (article) =>
-      article.categoryKey &&
-      isArticleCategory(article.categoryKey) &&
-      BLOG_CATEGORIES.includes(article.categoryKey),
+      article.category &&
+      isArticleCategory(article.category) &&
+      BLOG_CATEGORIES.includes(article.category),
   );
 
-  const displayArticles = categoryKey
-    ? articles.filter((article) => article.categoryKey === categoryKey)
+  const displayArticles = categorySlug
+    ? articles.filter((article) => article.category === categorySlug)
     : blogArticles;
 
   return (
@@ -47,7 +47,7 @@ export async function BlogPage({ category }: BlogPageProps) {
             <a
               href="/blog"
               className={`rounded-full px-4 py-2 text-sm font-medium ${
-                !categoryKey
+                !categorySlug
                   ? "bg-primary text-primary-foreground"
                   : "border border-border bg-card text-muted-foreground"
               }`}
@@ -55,7 +55,7 @@ export async function BlogPage({ category }: BlogPageProps) {
               {getAllCategoryLabel(locale)}
             </a>
             {categoryOptions.map(({ key, label }) => {
-              const isActive = categoryKey === key;
+              const isActive = categorySlug === key;
 
               return (
                 <a

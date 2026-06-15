@@ -33,6 +33,11 @@ export type Messages = {
     phone: string;
     email: string;
   };
+  preview: {
+    modeLabel: string;
+    description: string;
+    exit: string;
+  };
   home: {
     hero: {
       brand: string;
@@ -153,7 +158,7 @@ export type Messages = {
     categoryLabel: string;
     allCategories: string;
     categoryLabels: Record<
-      "Berita" | "Kegiatan" | "Program" | "Tips" | "Pengumuman",
+      "berita" | "kegiatan" | "program" | "tips" | "pengumuman",
       string
     >;
   };
@@ -191,7 +196,6 @@ export type Messages = {
       title: string;
       excerpt: string;
       category: string;
-      categoryKey: string;
       slug: string;
     }>;
     partners: Array<{ name: string; description: string }>;
@@ -231,6 +235,11 @@ export const idMessages: Messages = {
     scroll: "Scroll",
     phone: "Telepon",
     email: "Email",
+  },
+  preview: {
+    modeLabel: "Mode pratinjau.",
+    description: "Anda melihat versi draft artikel ini. Navigasi situs dinonaktifkan.",
+    exit: "Keluar pratinjau",
   },
   home: {
     hero: {
@@ -444,11 +453,11 @@ export const idMessages: Messages = {
     categoryLabel: "Kategori",
     allCategories: "Semua",
     categoryLabels: {
-      Berita: "Berita",
-      Kegiatan: "Kegiatan",
-      Program: "Program",
-      Tips: "Tips",
-      Pengumuman: "Pengumuman",
+      berita: "Berita",
+      kegiatan: "Kegiatan",
+      program: "Program",
+      tips: "Tips",
+      pengumuman: "Pengumuman",
     },
   },
   blog: {
@@ -523,23 +532,20 @@ export const idMessages: Messages = {
         title: "Tips Sukses Bekerja di Jepang",
         slug: "tips-sukses-bekerja-di-jepang",
         excerpt: "Persiapan bahasa, budaya, dan mental yang perlu dipahami calon peserta.",
-        category: "Tips",
-        categoryKey: "Tips",
+        category: "tips",
       },
       {
         title: "Alur Program Tokutei Ginou IJEF",
         slug: "alur-program-tokutei-ginou",
         excerpt: "Dari pendaftaran hingga keberangkatan ke Jepang.",
-        category: "Program",
-        categoryKey: "Program",
+        category: "program",
       },
       {
         title: "Kenapa Memilih Jepang untuk Karier Global?",
         slug: "kenapa-memilih-jepang",
         excerpt:
           "Peluang kerja besar, gaji stabil, dan pengalaman hidup di negara dengan budaya yang kaya.",
-        category: "Berita",
-        categoryKey: "Berita",
+        category: "berita",
       },
     ],
     partners: [
@@ -596,6 +602,11 @@ export const enMessages: Messages = {
     scroll: "Scroll",
     phone: "Phone",
     email: "Email",
+  },
+  preview: {
+    modeLabel: "Preview mode.",
+    description: "You are viewing a draft version of this article. Site navigation is disabled.",
+    exit: "Exit preview",
   },
   home: {
     hero: {
@@ -793,11 +804,11 @@ export const enMessages: Messages = {
     categoryLabel: "Category",
     allCategories: "All",
     categoryLabels: {
-      Berita: "News",
-      Kegiatan: "Events",
-      Program: "Programs",
-      Tips: "Tips",
-      Pengumuman: "Announcements",
+      berita: "News",
+      kegiatan: "Events",
+      program: "Programs",
+      tips: "Tips",
+      pengumuman: "Announcements",
     },
   },
   blog: {
@@ -872,22 +883,19 @@ export const enMessages: Messages = {
         title: "Tips for Success Working in Japan",
         slug: "tips-sukses-bekerja-di-jepang",
         excerpt: "Language, culture, and mindset preparation for prospective participants.",
-        category: "Tips",
-        categoryKey: "Tips",
+        category: "tips",
       },
       {
         title: "IJEF Tokutei Ginou Program Flow",
         slug: "alur-program-tokutei-ginou",
         excerpt: "From registration to departure to Japan.",
-        category: "Programs",
-        categoryKey: "Program",
+        category: "program",
       },
       {
         title: "Why Choose Japan for a Global Career?",
         slug: "kenapa-memilih-jepang",
         excerpt: "Major job opportunities, stable wages, and life in a country with rich culture.",
-        category: "News",
-        categoryKey: "Berita",
+        category: "berita",
       },
     ],
     partners: [
@@ -944,6 +952,11 @@ export const jaMessages: Messages = {
     scroll: "Scroll",
     phone: "電話",
     email: "メール",
+  },
+  preview: {
+    modeLabel: "プレビューモード。",
+    description: "この記事の下書きを表示しています。サイトナビゲーションは無効です。",
+    exit: "プレビューを終了",
   },
   home: {
     hero: {
@@ -1140,11 +1153,11 @@ export const jaMessages: Messages = {
     categoryLabel: "カテゴリー",
     allCategories: "すべて",
     categoryLabels: {
-      Berita: "ニュース",
-      Kegiatan: "活動",
-      Program: "プログラム",
-      Tips: "ヒント",
-      Pengumuman: "お知らせ",
+      berita: "ニュース",
+      kegiatan: "活動",
+      program: "プログラム",
+      tips: "ヒント",
+      pengumuman: "お知らせ",
     },
   },
   blog: {
@@ -1218,22 +1231,19 @@ export const jaMessages: Messages = {
         title: "日本で働く成功のヒント",
         slug: "tips-sukses-bekerja-di-jepang",
         excerpt: "言語・文化・心構えの準備。",
-        category: "ヒント",
-        categoryKey: "Tips",
+        category: "tips",
       },
       {
         title: "特定技能プログラムの流れ",
         slug: "alur-program-tokutei-ginou",
         excerpt: "登録から日本出国まで。",
-        category: "プログラム",
-        categoryKey: "Program",
+        category: "program",
       },
       {
         title: "なぜ日本でグローバルキャリア？",
         slug: "kenapa-memilih-jepang",
         excerpt: "大きな雇用機会、安定した賃金、豊かな文化。",
-        category: "ニュース",
-        categoryKey: "Berita",
+        category: "berita",
       },
     ],
     partners: [

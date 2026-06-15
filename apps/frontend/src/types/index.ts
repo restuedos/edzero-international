@@ -50,7 +50,6 @@ export interface Article {
   content?: string | null;
   author?: string | null;
   category?: string | null;
-  categoryKey?: string | null;
   seoTitle?: string | null;
   seoDescription?: string | null;
   isFeatured?: boolean;

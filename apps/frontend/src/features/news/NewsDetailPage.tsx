@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
 import { getArticleBySlug } from "@/lib/api/articles";
 import { resolveMediaUrl } from "@/lib/api/client";
+import { getCategoryLabel } from "@/lib/i18n/article-categories";
 import { getDateLocale, getRequestLocale } from "@/lib/i18n/get-locale";
 import { getMessages } from "@/lib/i18n/messages";
 
@@ -36,7 +37,9 @@ export async function NewsDetailPage({ slug }: NewsDetailPageProps) {
               ← {t.common.backToNews}
             </Link>
           )}
-          {article.category ? <Badge>{article.category}</Badge> : null}
+          {article.category ? (
+            <Badge>{getCategoryLabel(locale, article.category)}</Badge>
+          ) : null}
         </div>
         <h1 className="mt-6 text-4xl font-bold tracking-tight">{article.title}</h1>
         {thumbUrl ? (

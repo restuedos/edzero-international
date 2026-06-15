@@ -35,8 +35,10 @@ export function AboutIntroContent({ settings, galleries = [] }: AboutIntroConten
 
   const galleryItems =
     galleries.length > 0
-      ? galleries.map((item) => ({
-          src: resolveMediaUrl(item.image) ?? FALLBACK_GALLERY[0].src,
+      ? galleries.map((item, index) => ({
+          src:
+            resolveMediaUrl(item.image) ??
+            FALLBACK_GALLERY[index % FALLBACK_GALLERY.length].src,
           alt: item.image?.alternativeText || item.title,
         }))
       : FALLBACK_GALLERY;

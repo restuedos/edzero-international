@@ -16,10 +16,10 @@ export async function NewsPage({ category, search }: NewsPageProps) {
   const locale = await getRequestLocale();
   const t = getMessages(locale);
   const categoryOptions = getNewsCategoryOptions(locale);
-  const categoryKey = resolveCategoryParam(category);
+  const categorySlug = resolveCategoryParam(category);
 
   const articles = await getArticles({
-    categoryKey: categoryKey,
+    category: categorySlug,
     search,
   });
 
@@ -51,7 +51,7 @@ export async function NewsPage({ category, search }: NewsPageProps) {
             <a
               href={search ? `/news?search=${encodeURIComponent(search)}` : "/news"}
               className={`rounded-full px-4 py-2 text-sm font-medium ${
-                !categoryKey
+                !categorySlug
                   ? "bg-primary text-primary-foreground"
                   : "border border-border bg-card text-muted-foreground"
               }`}
@@ -62,7 +62,7 @@ export async function NewsPage({ category, search }: NewsPageProps) {
               const params = new URLSearchParams();
               params.set("category", key);
               if (search) params.set("search", search);
-              const isActive = categoryKey === key;
+              const isActive = categorySlug === key;
 
               return (
                 <a

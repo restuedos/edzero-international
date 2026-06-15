@@ -61,7 +61,6 @@ export function getFallbackArticles(locale: Locale): ArticleItem[] {
     slug: article.slug,
     excerpt: article.excerpt,
     category: article.category,
-    categoryKey: article.categoryKey,
     author: "IJEF Editorial",
     publishedAt: new Date().toISOString(),
     isFeatured: index === 0,
