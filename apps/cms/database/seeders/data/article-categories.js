@@ -2,20 +2,20 @@
 
 const { getLocaleCodes, resolveDefaultLocaleCode } = require('../lib/locales');
 
-/** Canonical keys (categoryKey) and localized display labels per locale code. */
+/** Canonical category slugs stored in Strapi and localized labels per locale. */
 const CATEGORY_LABELS = {
-  Berita: { id: 'Berita', en: 'News', ja: 'ニュース' },
-  Kegiatan: { id: 'Kegiatan', en: 'Events', ja: '活動' },
-  Program: { id: 'Program', en: 'Programs', ja: 'プログラム' },
-  Tips: { id: 'Tips', en: 'Tips', ja: 'ヒント' },
-  Pengumuman: { id: 'Pengumuman', en: 'Announcements', ja: 'お知らせ' },
+  berita: { id: 'Berita', en: 'News', ja: 'ニュース' },
+  kegiatan: { id: 'Kegiatan', en: 'Events', ja: '活動' },
+  program: { id: 'Program', en: 'Programs', ja: 'プログラム' },
+  tips: { id: 'Tips', en: 'Tips', ja: 'ヒント' },
+  pengumuman: { id: 'Pengumuman', en: 'Announcements', ja: 'お知らせ' },
 };
 
-function getCategoryLabel(categoryKey, localeCode) {
-  const labels = CATEGORY_LABELS[categoryKey];
-  if (!labels) return categoryKey;
+function getCategoryLabel(categorySlug, localeCode) {
+  const labels = CATEGORY_LABELS[categorySlug];
+  if (!labels) return categorySlug;
 
-  return labels[localeCode] ?? labels[resolveDefaultLocaleCode()] ?? categoryKey;
+  return labels[localeCode] ?? labels[resolveDefaultLocaleCode()] ?? categorySlug;
 }
 
 module.exports = {

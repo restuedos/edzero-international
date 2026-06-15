@@ -70,28 +70,13 @@
         }
       }
     },
-    "categoryKey": {
+    "category": {
       "type": "enumeration",
-      "enum": [
-        "Berita",
-        "Kegiatan",
-        "Program",
-        "Tips",
-        "Pengumuman"
-      ],
+      "enum": ["berita", "kegiatan", "program", "tips", "pengumuman"],
       "required": true,
       "pluginOptions": {
         "i18n": {
           "localized": false
-        }
-      }
-    },
-    "category": {
-      "type": "string",
-      "required": true,
-      "pluginOptions": {
-        "i18n": {
-          "localized": true
         }
       }
     },

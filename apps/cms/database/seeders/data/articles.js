@@ -1,35 +1,17 @@
 'use strict';
 
-const { getCategoryLabel, getLocaleCodes } = require('./article-categories');
-
 const now = new Date().toISOString();
-
-function withCategoryLocales(categoryKey, localeFields) {
-  const locales = {};
-
-  for (const code of getLocaleCodes()) {
-    const fields = localeFields[code];
-    if (!fields) continue;
-
-    locales[code] = {
-      category: getCategoryLabel(categoryKey, code),
-      ...fields,
-    };
-  }
-
-  return locales;
-}
 
 module.exports = [
   {
     shared: {
       slug: 'tips-sukses-bekerja-di-jepang',
-      categoryKey: 'Tips',
+      category: 'tips',
       author: 'IJEF Editorial',
       isFeatured: true,
       publishedAt: now,
     },
-    locales: withCategoryLocales('Tips', {
+    locales: {
       id: {
         title: 'Tips Sukses Bekerja di Jepang',
         excerpt:
@@ -50,17 +32,17 @@ module.exports = [
         content:
           '<p>日本で成功する参加者は、語学力、適応力、日本の職場文化への準備が整っています。</p>',
       },
-    }),
+    },
   },
   {
     shared: {
       slug: 'alur-program-tokutei-ginou',
-      categoryKey: 'Program',
+      category: 'program',
       author: 'IJEF Editorial',
       isFeatured: false,
       publishedAt: now,
     },
-    locales: withCategoryLocales('Program', {
+    locales: {
       id: {
         title: 'Alur Program Tokutei Ginou IJEF',
         excerpt: 'Dari pendaftaran berkas hingga keberangkatan ke Jepang.',
@@ -79,17 +61,17 @@ module.exports = [
         content:
           '<p>選考、語学研修、JFT・SSW試験、面接、パスポート、健診、契約、COE、e-KTLN、ビザ、出国。</p>',
       },
-    }),
+    },
   },
   {
     shared: {
       slug: 'kenapa-memilih-jepang',
-      categoryKey: 'Berita',
+      category: 'berita',
       author: 'IJEF Editorial',
       isFeatured: true,
       publishedAt: now,
     },
-    locales: withCategoryLocales('Berita', {
+    locales: {
       id: {
         title: 'Kenapa Memilih Jepang untuk Karier Global?',
         excerpt:
@@ -100,16 +82,16 @@ module.exports = [
       en: {
         title: 'Why Choose Japan for a Global Career?',
         excerpt:
-          'Major job opportunities, stable wages, and life in a country with rich culture.',
+          'Strong job opportunities, stable income, and life experience in a culturally rich country.',
         content:
           '<p>Japan faces labor shortages that create significant opportunities for qualified Indonesian workers.</p>',
       },
       ja: {
-        title: 'なぜ日本でグローバルキャリア？',
-        excerpt: '大きな雇用機会、安定した賃金、豊かな文化。',
+        title: 'なぜ日本でグローバルキャリアを選ぶのか？',
+        excerpt: '安定した収入と豊かな文化体験が得られる職場環境。',
         content:
-          '<p>日本の労働力不足は、質の高いインドネシア人材に大きなチャンスをもたらしています。</p>',
+          '<p>日本は労働力不足により、優秀なインドネシア人材に大きなチャンスを提供しています。</p>',
       },
-    }),
+    },
   },
 ];
