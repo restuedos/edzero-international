@@ -157,43 +157,66 @@
   }
 }
 
+@keyframes dialog-overlay-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Centered modal: slide up from below + fade (transform includes -50% centering) */
 @keyframes dialog-content-in {
   from {
     opacity: 0;
-    transform: translate(-50%, -47%) scale(0.97);
+    transform: translate(-50%, calc(-50% + 3rem));
   }
   to {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+    transform: translate(-50%, -50%);
   }
 }
 
 @keyframes dialog-content-out {
   from {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+    transform: translate(-50%, -50%);
   }
   to {
     opacity: 0;
-    transform: translate(-50%, -47%) scale(0.97);
+    transform: translate(-50%, calc(-50% + 1.5rem));
   }
 }
 
-@layer utilities {
-  .animate-dialog-overlay-in {
-    animation: dialog-overlay-in 0.25s ease both;
-  }
+.ijef-dialog-content {
+  opacity: 0;
+  transform: translate(-50%, calc(-50% + 3rem));
+}
 
-  .animate-dialog-overlay-out {
-    animation: dialog-overlay-in 0.2s ease reverse both;
-  }
+.ijef-dialog-overlay[data-state="open"] {
+  animation: dialog-overlay-in 0.5s ease forwards;
+}
 
-  .animate-dialog-content-in {
-    animation: dialog-content-in 0.3s ease both;
-  }
+.ijef-dialog-overlay[data-state="closed"] {
+  animation: dialog-overlay-out 0.3s ease forwards;
+}
 
-  .animate-dialog-content-out {
-    animation: dialog-content-out 0.2s ease both;
+.ijef-dialog-content[data-state="open"] {
+  animation: dialog-content-in 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ijef-dialog-content[data-state="closed"] {
+  animation: dialog-content-out 0.3s cubic-bezier(0.4, 0, 1, 1) forwards;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ijef-dialog-overlay[data-state="open"],
+  .ijef-dialog-overlay[data-state="closed"],
+  .ijef-dialog-content[data-state="open"],
+  .ijef-dialog-content[data-state="closed"] {
+    animation-duration: 0.01ms;
   }
 }
 
