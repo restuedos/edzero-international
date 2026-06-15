@@ -37,6 +37,11 @@ export type Messages = {
     description: string;
     exit: string;
   };
+  notFound: {
+    title: string;
+    description: string;
+    backHome: string;
+  };
   home: {
     hero: {
       brand: string;
@@ -249,6 +254,11 @@ export const idMessages: Messages = {
     modeLabel: "Mode pratinjau.",
     description: "Anda melihat versi draft artikel ini. Navigasi situs dinonaktifkan.",
     exit: "Keluar pratinjau",
+  },
+  notFound: {
+    title: "Halaman Tidak Ditemukan",
+    description: "Konten yang Anda cari tidak tersedia.",
+    backHome: "Kembali ke Beranda",
   },
   home: {
     hero: {
@@ -628,6 +638,11 @@ export const enMessages: Messages = {
     description: "You are viewing a draft version of this article. Site navigation is disabled.",
     exit: "Exit preview",
   },
+  notFound: {
+    title: "Page Not Found",
+    description: "The content you are looking for is not available.",
+    backHome: "Back to Home",
+  },
   home: {
     hero: {
       brand: "International Japan Eco-Future Corp",
@@ -988,6 +1003,11 @@ export const jaMessages: Messages = {
     modeLabel: "プレビューモード。",
     description: "この記事の下書きを表示しています。サイトナビゲーションは無効です。",
     exit: "プレビューを終了",
+  },
+  notFound: {
+    title: "ページが見つかりません",
+    description: "お探しのコンテンツは利用できません。",
+    backHome: "ホームに戻る",
   },
   home: {
     hero: {

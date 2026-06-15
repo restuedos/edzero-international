@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { setLocale } from "@/actions/locale";
 import { LOCALES, LOCALE_COOKIE, type Locale, resolveLocale } from "@/lib/i18n/config";
@@ -24,6 +24,7 @@ export function LanguageSwitcher({
   variant = "default",
 }: LanguageSwitcherProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const [pending, startTransition] = useTransition();
   const [currentLocale, setCurrentLocale] = useState<Locale>("id");
 
@@ -37,7 +38,7 @@ export function LanguageSwitcher({
     setCurrentLocale(locale);
 
     startTransition(async () => {
-      await setLocale(locale);
+      await setLocale(locale, pathname);
       router.refresh();
     });
   };
