@@ -22,6 +22,21 @@ export async function NewsDetailPage({ slug }: NewsDetailPageProps) {
   const article = await getArticleBySlug(slug);
 
   if (!article) {
+    if (isDraftMode) {
+      const hasToken = Boolean(process.env.STRAPI_API_TOKEN?.trim());
+
+      return (
+        <section className="py-20">
+          <Container className="max-w-3xl">
+            <h1 className="text-3xl font-bold tracking-tight">{t.preview.articleUnavailable}</h1>
+            <p className="mt-4 text-muted-foreground leading-7">
+              {hasToken ? t.preview.articleNotFound : t.preview.tokenMissing}
+            </p>
+          </Container>
+        </section>
+      );
+    }
+
     notFound();
   }
 
