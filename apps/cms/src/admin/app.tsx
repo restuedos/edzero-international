@@ -13,6 +13,7 @@ import {
 import { ContactInquiryReplyActions } from './content-manager/ContactInquiryReplyActions';
 import { ContactInquiryVisitorLocalePicker } from './content-manager/ContactInquiryVisitorLocalePicker';
 import { contactInquiryListViewColumnsHook } from './content-manager/contact-inquiry-list-view';
+import { configureCKEditorPlugin } from './ckeditor-config';
 import { localizeEnumerationColumnsHook } from './enumeration/list-view';
 import { MemoizedLocalizedEnumerationInput } from './enumeration/LocalizedEnumerationInput';
 import { enCustomTranslations } from './translations/en-custom';
@@ -82,6 +83,8 @@ export default {
     },
   },
   register(app: StrapiApp) {
+    configureCKEditorPlugin();
+
     app.registerPlugin({
       id: 'ijef-locale',
       name: 'IJEF Locale',
