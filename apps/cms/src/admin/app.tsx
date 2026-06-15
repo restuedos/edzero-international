@@ -10,6 +10,7 @@ import {
   LIST_VIEW_INJECT_FILTERS_HOOK,
   localizeContactInquiryStatusFiltersHook,
 } from './content-manager/contact-inquiry-status';
+import { contactInquiryListViewColumnsHook } from './content-manager/contact-inquiry-list-view';
 import { localizeEnumerationColumnsHook } from './enumeration/list-view';
 import { MemoizedLocalizedEnumerationInput } from './enumeration/LocalizedEnumerationInput';
 import { enCustomTranslations } from './translations/en-custom';
@@ -93,6 +94,7 @@ export default {
     });
 
     app.registerHook(LIST_VIEW_INJECT_COLUMN_HOOK, replaceIdColumnWithRowNumberHook);
+    app.registerHook(LIST_VIEW_INJECT_COLUMN_HOOK, contactInquiryListViewColumnsHook);
     app.registerHook(LIST_VIEW_INJECT_COLUMN_HOOK, localizeEnumerationColumnsHook);
     app.registerHook(LIST_VIEW_INJECT_FILTERS_HOOK, localizeContactInquiryStatusFiltersHook);
 

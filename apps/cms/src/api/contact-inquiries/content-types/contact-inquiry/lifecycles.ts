@@ -8,8 +8,6 @@ export default {
       return;
     }
 
-    if (data.status === undefined || data.status === null || data.status === '') {
-      data.status = DEFAULT_STATUS;
-    }
+    data.inquiryStatus = DEFAULT_STATUS;
   },
 };

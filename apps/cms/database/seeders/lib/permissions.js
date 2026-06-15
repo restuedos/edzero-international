@@ -111,6 +111,24 @@ async function ensurePublicPermission(strapi, publicRoleId, uid, action) {
   return 0;
 }
 
+async function revokePublicPermission(strapi, publicRoleId, uid, action) {
+  const permission = await strapi.query('plugin::users-permissions.permission').findOne({
+    where: {
+      role: publicRoleId,
+      action: `${uid}.${action}`,
+    },
+  });
+
+  if (permission) {
+    await strapi.query('plugin::users-permissions.permission').delete({
+      where: { id: permission.id },
+    });
+    return 1;
+  }
+
+  return 0;
+}
+
 async function configurePublicPermissions(strapi) {
   const publicRole = await strapi
     .query('plugin::users-permissions.role')
@@ -129,6 +147,13 @@ async function configurePublicPermissions(strapi) {
   for (const uid of PUBLIC_CREATE_ONLY_TYPES) {
     created += await ensurePublicPermission(strapi, publicRole.id, uid, 'create');
   }
+
+  created -= await revokePublicPermission(
+    strapi,
+    publicRole.id,
+    CONTACT_INQUIRY_SUBJECT,
+    'create',
+  );
 
   return created;
 }

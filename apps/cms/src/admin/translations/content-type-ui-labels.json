@@ -88,12 +88,12 @@
     "photo": { "id": "Foto", "en": "Photo" },
     "company": { "id": "Perusahaan", "en": "Company" },
     "visitorLocale": { "id": "Bahasa pengunjung", "en": "Visitor locale" },
-    "status": { "id": "Status", "en": "Status" }
+    "inquiryStatus": { "id": "Status", "en": "Status" }
   },
   "enumerations": [
     {
       "uid": "api::contact-inquiries.contact-inquiry",
-      "attribute": "status",
+      "attribute": "inquiryStatus",
       "values": {
         "baru": { "id": "Baru", "en": "New" },
         "dibaca": { "id": "Dibaca", "en": "Read" },
@@ -124,6 +124,6 @@
   { "uid": "api::stats.stat", "attributes": ["key", "label", "value", "displayOrder"] },
   { "uid": "api::teams.team", "attributes": ["name", "position", "department", "country", "photo", "linkedin", "displayOrder"] },
   { "uid": "api::testimonials.testimonial", "attributes": ["name", "company", "content", "photo", "displayOrder"] },
-  { "uid": "api::contact-inquiries.contact-inquiry", "attributes": ["name", "email", "phone", "subject", "message", "visitorLocale", "status"] }
+  { "uid": "api::contact-inquiries.contact-inquiry", "attributes": ["name", "email", "phone", "inquiryStatus", "subject", "message", "visitorLocale"] }
   ]
 }

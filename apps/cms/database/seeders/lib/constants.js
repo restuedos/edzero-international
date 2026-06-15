@@ -20,10 +20,10 @@ const PUBLIC_CONTENT_TYPES = [
   'api::stats.stat',
 ];
 
-/** Admin-only in CMS; public may submit via create. */
+/** Admin-only in CMS; submissions go through authenticated Next.js server action. */
 const CONTACT_INQUIRY_SUBJECT = 'api::contact-inquiries.contact-inquiry';
 
-const PUBLIC_CREATE_ONLY_TYPES = [CONTACT_INQUIRY_SUBJECT];
+const PUBLIC_CREATE_ONLY_TYPES: string[] = [];
 
 const IJEF_CONTENT_SUBJECTS = [...PUBLIC_CONTENT_TYPES, CONTACT_INQUIRY_SUBJECT];
 

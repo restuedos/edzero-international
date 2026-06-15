@@ -15,7 +15,7 @@ export function localizeContactInquiryStatusFiltersHook({
 }: InjectFiltersHookArgs) {
   return {
     displayedFilters: displayedFilters.map((filter) => {
-      if (filter.name !== 'status' || filter.type !== 'enumeration' || !filter.options?.length) {
+      if (filter.name !== 'inquiryStatus' || filter.type !== 'enumeration' || !filter.options?.length) {
         return filter;
       }
 
@@ -24,7 +24,7 @@ export function localizeContactInquiryStatusFiltersHook({
         options: filter.options.map((option) => ({
           ...option,
           label: {
-            id: getEnumerationTranslationId(CONTACT_INQUIRY_UID, 'status', option.value),
+            id: getEnumerationTranslationId(CONTACT_INQUIRY_UID, 'inquiryStatus', option.value),
             defaultMessage: option.label ?? option.value,
           },
         })),

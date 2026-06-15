@@ -34,7 +34,7 @@
       "type": "string",
       "default": "id"
     },
-    "status": {
+    "inquiryStatus": {
       "type": "enumeration",
       "enum": ["baru", "dibaca", "ditanggapi"],
       "default": "baru",
