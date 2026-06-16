@@ -138,6 +138,8 @@ services:
       AWS_PUBLIC_URL: ${AWS_PUBLIC_URL}
       AWS_BUCKET: ${AWS_BUCKET}
       AWS_FORCE_PATH_STYLE: ${AWS_FORCE_PATH_STYLE}
+      STRAPI_TELEMETRY_DISABLED: ${STRAPI_TELEMETRY_DISABLED:-true}
+      ADMIN_AI_ENABLED: ${ADMIN_AI_ENABLED:-false}
     volumes:
       - cms_uploads:/app/apps/cms/public/uploads
     networks:

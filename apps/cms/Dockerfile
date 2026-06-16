@@ -20,6 +20,7 @@ COPY --from=deps /app/apps/cms/node_modules ./apps/cms/node_modules
 
 WORKDIR /app/apps/cms
 RUN cp ../shared/locales.json config/supported-locales.json
+ENV STRAPI_TELEMETRY_DISABLED=true
 RUN npm run build
 
 FROM node:22-alpine AS runner

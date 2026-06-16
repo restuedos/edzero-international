@@ -43,6 +43,7 @@
   },
   "strapi": {
     "uuid": "a8df4820-7703-4a14-af2f-4132e3a72293",
-    "installId": "46bcf182eb85c20dbb8db03218dcf419fe67de8fc90e245be1d724fdc167dc66"
+    "installId": "46bcf182eb85c20dbb8db03218dcf419fe67de8fc90e245be1d724fdc167dc66",
+    "telemetryDisabled": true
   }
 }
