@@ -139,6 +139,7 @@ Login admin default (dari seeder, sesuaikan di `infra/.env.local`):
 3. Rebuild frontend: `./docker-helper.sh up -d --build --local frontend`.
 4. **Preview:** Content Manager → Articles → simpan → **Open preview**. Menutup panel preview (✕) di Strapi keluar dari preview mode di frontend.
 5. **Kontak:** uji `/contact` — pesan masuk ke **Contact Inquiries** di CMS (submit memakai token yang sama; tanpa token form gagal).
+6. **Webhook revalidation:** set `REVALIDATION_SECRET` di `infra/.env.local`, rebuild frontend, lalu buat webhook di Strapi (lihat [Webhook revalidation](#webhook-revalidation-cache-frontend) di bawah).
 
 Banner pratinjau mengikuti **bahasa frontend** (locale dokumen / switcher JP | EN | ID), bukan bahasa UI Strapi.
 
@@ -614,6 +615,37 @@ Preview memungkinkan editor melihat artikel (draft maupun published) di frontend
 - Banner pratinjau mengikuti **bahasa frontend** (locale dokumen), bukan bahasa UI admin Strapi.
 - Konten HTML per locale independen — gambar/thumbnail di draft EN belum otomatis ada di locale ID.
 - Setelah mengubah `AWS_*` atau rebuild frontend, pastikan gambar media memuat dari `https://s3.ijefcorp.test` (lokal).
+
+### Webhook revalidation (cache frontend)
+
+Frontend menyimpan respons Strapi dengan ISR (`revalidate` 60 detik). Agar perubahan CMS langsung terlihat, Strapi memanggil `POST /api/revalidate` saat konten disimpan.
+
+**Setup (sekali):**
+
+1. Set secret yang sama di env infra (CMS & frontend via Compose):
+   ```env
+   REVALIDATION_SECRET=change-me-revalidation-secret
+   ```
+2. Rebuild frontend: `./docker-helper.sh up -d --build --local frontend`
+3. Strapi admin → **Settings → Global Settings → Webhooks** (opsional — webhook otomatis dibuat saat CMS start jika `REVALIDATION_SECRET` terisi):
+   - **Name:** `Frontend revalidation`
+   - **URL (Docker lokal):** `http://frontend:3000/api/revalidate` — **jangan** `https://ijefcorp.test` (dari container CMS domain itu mengarah ke `127.0.0.1` dan gagal)
+   - **Headers:** `x-revalidation-secret` = nilai `REVALIDATION_SECRET` (sama persis)
+   - **Events:** centang `entry.create`, `entry.update`, `entry.delete`, `entry.publish`, `entry.unpublish`
+
+**Verifikasi:**
+
+1. Edit **Pengaturan Global** (visi/misi) → **Simpan**
+2. Refresh homepage — perubahan harus muncul tanpa menunggu ~5 menit
+
+**Uji manual (opsional):**
+
+```bash
+curl -X POST 'https://ijefcorp.test/api/revalidate' \
+  -H 'Content-Type: application/json' \
+  -H 'x-revalidation-secret: change-me-revalidation-secret' \
+  -d '{"event":"entry.update","uid":"api::global-setting.global-setting","entry":{}}'
+```
 
 ---
 
