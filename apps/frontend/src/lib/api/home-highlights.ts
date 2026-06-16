@@ -1,5 +1,6 @@
 import { getRequestLocale } from "@/lib/i18n/get-locale";
 import { getMessages } from "@/lib/i18n/messages";
+import { getDefaultHighlightIcon } from "@/lib/lucide-icons";
 import type { HomeHighlight, HomeHighlightItem, StrapiResponse } from "@/types";
 import { normalizeStrapiList } from "./client";
 import { strapiFetch } from "./strapi-fetch";
@@ -40,6 +41,7 @@ function getFallbackHighlights(locale: string, section: HomeHighlightSection): H
         key: `${section.toLowerCase().replace(/\s+/g, "-")}-${index + 1}`,
         section,
         content,
+        icon: getDefaultHighlightIcon(section, index),
         displayOrder: index + 1,
       },
       index,

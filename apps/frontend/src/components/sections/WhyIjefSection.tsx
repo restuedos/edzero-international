@@ -11,7 +11,7 @@ export async function WhyIjefSection({ settings }: WhyIjefSectionProps) {
 
   return (
     <WhyIjefContent
-      points={highlights.map((item) => item.content)}
+      highlights={highlights}
       description={settings.whyIjefDescription}
     />
   );

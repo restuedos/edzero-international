@@ -1,0 +1,28 @@
+{
+  "icons": [
+    "trending-up",
+    "sparkles",
+    "globe",
+    "shield",
+    "award",
+    "users",
+    "check-circle-2",
+    "briefcase",
+    "graduation-cap",
+    "building-2",
+    "book-open",
+    "lightbulb",
+    "heart",
+    "star",
+    "map-pin",
+    "plane",
+    "handshake",
+    "target",
+    "zap",
+    "circle-check"
+  ],
+  "defaults": {
+    "whyJapan": ["trending-up", "sparkles", "globe"],
+    "whyIjef": ["shield", "award", "users", "check-circle-2"]
+  }
+}

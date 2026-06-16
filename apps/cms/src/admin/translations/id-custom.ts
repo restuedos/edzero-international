@@ -519,6 +519,7 @@ export const idCustomTranslations: Record<string, string> = {
   "content-manager.content-types.api::global-setting.global-setting.youtube": "YouTube",
   "content-manager.content-types.api::home-highlights.home-highlight.content": "Konten",
   "content-manager.content-types.api::home-highlights.home-highlight.displayOrder": "Urutan tampil",
+  "content-manager.content-types.api::home-highlights.home-highlight.icon": "Ikon",
   "content-manager.content-types.api::home-highlights.home-highlight.key": "Kunci",
   "content-manager.content-types.api::home-highlights.home-highlight.section": "Bagian",
   "content-manager.content-types.api::home-highlights.home-highlight.title": "Judul",

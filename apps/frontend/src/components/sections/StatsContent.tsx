@@ -3,6 +3,7 @@
 import { SectionHeading } from "@/components/motion/SectionHeading";
 import { InViewSlideUp } from "@/components/motion/InViewSlideUp";
 import { AnimatedCounter } from "@/components/motion/AnimatedCounter";
+import { BalancedGrid } from "@/components/ui/BalancedGrid";
 import { useI18n } from "@/components/i18n/I18nProvider";
 import { Container } from "@/components/ui/container";
 import type { StatItemRecord } from "@/types";
@@ -25,8 +26,10 @@ export function StatsContent({ stats: statItems }: StatsContentProps) {
           align="center"
         />
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {statItems.map((item, index) => (
+        <BalancedGrid
+          variant="stats"
+          className="mt-14"
+          items={statItems.map((item, index) => (
             <InViewSlideUp key={item.documentId} delay={index * 0.08}>
               <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 p-8 text-center">
                 <AnimatedCounter
@@ -38,7 +41,7 @@ export function StatsContent({ stats: statItems }: StatsContentProps) {
               </div>
             </InViewSlideUp>
           ))}
-        </div>
+        />
       </Container>
     </section>
   );

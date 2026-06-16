@@ -1,18 +1,18 @@
 "use client";
 
-import { Globe, Sparkles, TrendingUp } from "lucide-react";
 import { InViewSlideUp } from "@/components/motion/InViewSlideUp";
 import { SectionHeading } from "@/components/motion/SectionHeading";
+import { BalancedGrid } from "@/components/ui/BalancedGrid";
 import { useI18n } from "@/components/i18n/I18nProvider";
 import { Container } from "@/components/ui/container";
-
-const icons = [TrendingUp, Sparkles, Globe];
+import { getDefaultHighlightIcon, resolveLucideIcon } from "@/lib/lucide-icons";
+import type { HomeHighlightItem } from "@/types";
 
 interface WhyJapanContentProps {
-  points: string[];
+  highlights: HomeHighlightItem[];
 }
 
-export function WhyJapanContent({ points }: WhyJapanContentProps) {
+export function WhyJapanContent({ highlights }: WhyJapanContentProps) {
   const { t } = useI18n();
   const whyJapan = t.home.whyJapan;
 
@@ -25,12 +25,17 @@ export function WhyJapanContent({ points }: WhyJapanContentProps) {
           align="center"
         />
 
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {points.map((point, index) => {
-            const Icon = icons[index] ?? Globe;
+        <BalancedGrid
+          variant="text"
+          className="mt-10"
+          items={highlights.map((item, index) => {
+            const Icon = resolveLucideIcon(
+              item.icon,
+              resolveLucideIcon(getDefaultHighlightIcon("Why Japan", index)),
+            );
 
             return (
-              <InViewSlideUp key={point} delay={index * 0.08} className="h-full">
+              <InViewSlideUp key={item.documentId} delay={index * 0.08} className="h-full">
                 <article className="flex h-full min-h-[180px] flex-col rounded-2xl border border-border bg-muted/30 p-6 transition-all hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-md">
                   <div className="flex items-center gap-3">
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-white shadow-md">
@@ -41,13 +46,13 @@ export function WhyJapanContent({ points }: WhyJapanContentProps) {
                     </span>
                   </div>
                   <p className="mt-4 flex-1 text-base font-medium leading-7 text-foreground">
-                    {point}
+                    {item.content}
                   </p>
                 </article>
               </InViewSlideUp>
             );
           })}
-        </div>
+        />
       </Container>
     </section>
   );

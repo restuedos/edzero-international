@@ -2,7 +2,7 @@
 
 module.exports = [
   {
-    shared: { key: 'why-japan-1', section: 'Why Japan', displayOrder: 1 },
+    shared: { key: 'why-japan-1', section: 'Why Japan', displayOrder: 1, icon: 'trending-up' },
     locales: {
       id: { content: 'Kekurangan tenaga kerja — peluang besar untuk Indonesia' },
       en: { content: 'Labor shortage — a major opportunity for Indonesia' },
@@ -10,7 +10,7 @@ module.exports = [
     },
   },
   {
-    shared: { key: 'why-japan-2', section: 'Why Japan', displayOrder: 2 },
+    shared: { key: 'why-japan-2', section: 'Why Japan', displayOrder: 2, icon: 'sparkles' },
     locales: {
       id: { content: 'Gaji stabil & kualitas hidup tinggi' },
       en: { content: 'Stable wages & high quality of life' },
@@ -18,7 +18,7 @@ module.exports = [
     },
   },
   {
-    shared: { key: 'why-japan-3', section: 'Why Japan', displayOrder: 3 },
+    shared: { key: 'why-japan-3', section: 'Why Japan', displayOrder: 3, icon: 'globe' },
     locales: {
       id: { content: 'Negara indah dengan jutaan budaya untuk dijelajahi' },
       en: { content: 'A beautiful country with countless cultures to explore' },
@@ -26,7 +26,7 @@ module.exports = [
     },
   },
   {
-    shared: { key: 'why-ijef-1', section: 'Why IJEF', displayOrder: 1 },
+    shared: { key: 'why-ijef-1', section: 'Why IJEF', displayOrder: 1, icon: 'shield' },
     locales: {
       id: { content: 'Legalitas resmi — Disnaker & P3MI' },
       en: { content: 'Official legality — Disnaker & P3MI' },
@@ -34,7 +34,7 @@ module.exports = [
     },
   },
   {
-    shared: { key: 'why-ijef-2', section: 'Why IJEF', displayOrder: 2 },
+    shared: { key: 'why-ijef-2', section: 'Why IJEF', displayOrder: 2, icon: 'award' },
     locales: {
       id: { content: 'Program unik — Kerja + Kuliah D3 Sastra Jepang' },
       en: { content: 'Unique program — Work + D3 Japanese Literature study' },
@@ -42,7 +42,7 @@ module.exports = [
     },
   },
   {
-    shared: { key: 'why-ijef-3', section: 'Why IJEF', displayOrder: 3 },
+    shared: { key: 'why-ijef-3', section: 'Why IJEF', displayOrder: 3, icon: 'users' },
     locales: {
       id: { content: 'Jaringan global mitra perusahaan & universitas Jepang' },
       en: { content: 'Global network of Japanese company & university partners' },
@@ -50,7 +50,7 @@ module.exports = [
     },
   },
   {
-    shared: { key: 'why-ijef-4', section: 'Why IJEF', displayOrder: 4 },
+    shared: { key: 'why-ijef-4', section: 'Why IJEF', displayOrder: 4, icon: 'check-circle-2' },
     locales: {
       id: { content: 'Staf pengajar profesional bersertifikasi resmi' },
       en: { content: 'Professionally certified teaching staff' },
@@ -58,7 +58,7 @@ module.exports = [
     },
   },
   {
-    shared: { key: 'why-ijef-5', section: 'Why IJEF', displayOrder: 5 },
+    shared: { key: 'why-ijef-5', section: 'Why IJEF', displayOrder: 5, icon: 'briefcase' },
     locales: {
       id: { content: 'Jaminan keberangkatan dengan job order resmi' },
       en: { content: 'Guaranteed departure with official job orders' },
@@ -66,7 +66,7 @@ module.exports = [
     },
   },
   {
-    shared: { key: 'why-ijef-6', section: 'Why IJEF', displayOrder: 6 },
+    shared: { key: 'why-ijef-6', section: 'Why IJEF', displayOrder: 6, icon: 'graduation-cap' },
     locales: {
       id: { content: 'Pendampingan penuh dari seleksi hingga monitoring di Jepang' },
       en: { content: 'Full support from selection to monitoring in Japan' },
@@ -74,7 +74,7 @@ module.exports = [
     },
   },
   {
-    shared: { key: 'why-ijef-7', section: 'Why IJEF', displayOrder: 7 },
+    shared: { key: 'why-ijef-7', section: 'Why IJEF', displayOrder: 7, icon: 'handshake' },
     locales: {
       id: { content: 'Skema pembayaran fleksibel termasuk cicilan & dana talang' },
       en: { content: 'Flexible payment schemes including installments & bridging funds' },

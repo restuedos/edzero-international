@@ -4,5 +4,5 @@ import { WhyJapanContent } from "@/components/sections/WhyJapanContent";
 export async function WhyJapanSection() {
   const highlights = await getHomeHighlights("Why Japan");
 
-  return <WhyJapanContent points={highlights.map((item) => item.content)} />;
+  return <WhyJapanContent highlights={highlights} />;
 }

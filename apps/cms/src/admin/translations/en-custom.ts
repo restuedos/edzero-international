@@ -610,6 +610,7 @@ export const enCustomTranslations: Record<string, string> = {
   "content-manager.content-types.api::global-setting.global-setting.youtube": "YouTube",
   "content-manager.content-types.api::home-highlights.home-highlight.content": "Content",
   "content-manager.content-types.api::home-highlights.home-highlight.displayOrder": "Display order",
+  "content-manager.content-types.api::home-highlights.home-highlight.icon": "Icon",
   "content-manager.content-types.api::home-highlights.home-highlight.key": "Key",
   "content-manager.content-types.api::home-highlights.home-highlight.section": "Section",
   "content-manager.content-types.api::home-highlights.home-highlight.title": "Title",

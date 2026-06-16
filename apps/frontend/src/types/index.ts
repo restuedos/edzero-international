@@ -136,6 +136,7 @@ export interface HomeHighlight {
   section: "Why Japan" | "Why IJEF" | "Services Page";
   title?: string | null;
   content: string;
+  icon?: string | null;
   displayOrder?: number;
 }
 
