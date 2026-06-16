@@ -11,17 +11,22 @@ import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { WhyIjefSection } from "@/components/sections/WhyIjefSection";
 import { WhyJapanSection } from "@/components/sections/WhyJapanSection";
 import { getArticles } from "@/lib/api/articles";
-import { getActiveBanners } from "@/lib/api/banners";
+import { getActiveBanners, getHeroBanner } from "@/lib/api/banners";
 import { getPartners } from "@/lib/api/partners";
 import { getPrograms } from "@/lib/api/programs";
 import { getTestimonials } from "@/lib/api/testimonials";
 import { getGlobalSettings } from "@/lib/api/settings";
+import { getPreviewEntryContext } from "@/lib/preview-context";
 import { getRequestLocale } from "@/lib/i18n/get-locale";
 
 export async function HomePage() {
   const locale = await getRequestLocale();
-  const [settings, banners, programs, partners, testimonials, articles] = await Promise.all([
+  const previewEntry = await getPreviewEntryContext();
+
+  const [settings, heroBanner, banners, programs, partners, testimonials, articles] =
+    await Promise.all([
     getGlobalSettings(),
+    getHeroBanner(previewEntry),
     getActiveBanners(),
     getPrograms({ featured: true }),
     getPartners(),
@@ -31,7 +36,7 @@ export async function HomePage() {
 
   return (
     <>
-      <HeroSection banners={banners} programs={programs} />
+      <HeroSection banner={heroBanner ?? undefined} programs={programs} />
       <AboutIntroSection settings={settings} />
       <JourneySection />
       <WhyJapanSection />

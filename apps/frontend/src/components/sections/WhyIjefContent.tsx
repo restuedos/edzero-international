@@ -35,7 +35,7 @@ export function WhyIjefContent({ highlights, description }: WhyIjefContentProps)
   const sectionDescription = description?.trim() || whyIjef.description;
 
   return (
-    <section className="relative overflow-hidden bg-muted/50 py-16 sm:py-20">
+    <section id="why-ijef" className="relative overflow-hidden bg-muted/50 py-16 sm:py-20 scroll-mt-24">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(220,38,38,0.08),transparent_45%)]" />
 
       <Container className="relative">

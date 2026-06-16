@@ -34,7 +34,7 @@ export function TestimonialsCarousel({ testimonials }: TestimonialsCarouselProps
   };
 
   return (
-    <section className="section-dark py-20 sm:py-24">
+    <section id="testimonials" className="section-dark py-20 sm:py-24 scroll-mt-24">
       <Container>
         <SectionHeading
           eyebrow={t.home.testimonials.eyebrow}
@@ -63,7 +63,7 @@ export function TestimonialsCarousel({ testimonials }: TestimonialsCarouselProps
                 type="button"
                 onClick={() => go(-1)}
                 className="absolute left-0 top-1/2 z-10 -translate-y-1/2 rounded-full border border-white/20 bg-secondary/80 p-2 text-white transition-colors hover:bg-primary sm:-left-4"
-                aria-label="Previous"
+                aria-label={t.common.previous}
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -71,7 +71,7 @@ export function TestimonialsCarousel({ testimonials }: TestimonialsCarouselProps
                 type="button"
                 onClick={() => go(1)}
                 className="absolute right-0 top-1/2 z-10 -translate-y-1/2 rounded-full border border-white/20 bg-secondary/80 p-2 text-white transition-colors hover:bg-primary sm:-right-4"
-                aria-label="Next"
+                aria-label={t.common.next}
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -85,7 +85,7 @@ export function TestimonialsCarousel({ testimonials }: TestimonialsCarouselProps
                     className={`h-1.5 rounded-full transition-all ${
                       dotIndex === index ? "w-8 bg-primary" : "w-4 bg-white/30 hover:bg-white/50"
                     }`}
-                    aria-label={`Testimonial ${dotIndex + 1}`}
+                    aria-label={t.common.goToSlide.replace("{index}", String(dotIndex + 1))}
                   />
                 ))}
               </div>

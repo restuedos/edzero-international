@@ -47,7 +47,7 @@ export function JoinUsSection({ banners, settings }: JoinUsSectionProps) {
   }, [slides.length]);
 
   return (
-    <section className="section-padding">
+    <section id="join-us" className="section-padding scroll-mt-24">
       <Container>
         <InViewSlideUp>
           <div className="relative overflow-hidden rounded-[2.5rem] bg-secondary text-secondary-foreground shadow-2xl">
@@ -108,7 +108,7 @@ export function JoinUsSection({ banners, settings }: JoinUsSectionProps) {
                             ? "w-8 bg-primary"
                             : "w-4 bg-white/40 hover:bg-white/60"
                         }`}
-                        aria-label={`Slide ${index + 1}`}
+                        aria-label={t.common.goToSlide.replace("{index}", String(index + 1))}
                       />
                     ))}
                   </div>

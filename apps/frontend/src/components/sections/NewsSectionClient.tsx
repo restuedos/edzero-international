@@ -37,7 +37,7 @@ export function NewsSectionClient({ articles }: NewsSectionClientProps) {
   const rest = filtered.slice(1, 5);
 
   return (
-    <section className="section-muted">
+    <section id="news" className="section-muted scroll-mt-24">
       <Container>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading

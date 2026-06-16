@@ -22,7 +22,7 @@ export async function ServicesPage() {
         description={settings.serviceLineupDescription || t.services.description}
       />
 
-      <section className="section-padding">
+      <section id="service-highlights" className="section-padding scroll-mt-24">
         <Container className="grid gap-6 md:grid-cols-3">
           {serviceItems.map((service) => (
             <article key={service.documentId} className="card-elevated">

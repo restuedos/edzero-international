@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
-import { draftMode } from "next/headers";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { I18nProvider } from "@/components/i18n/I18nProvider";
+import { PreviewHashScroll } from "@/components/preview/PreviewHashScroll";
 import { PreviewBanner } from "@/components/preview/PreviewBanner";
 import { StrapiLivePreview } from "@/components/preview/StrapiLivePreview";
 import { getGlobalSettings } from "@/lib/api/settings";
 import { getRequestLocale } from "@/lib/i18n/get-locale";
+import { isPreviewSessionActive } from "@/lib/preview-context";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import "./globals.css";
 
@@ -36,7 +37,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const settings = await getGlobalSettings();
-  const { isEnabled: isPreview } = await draftMode();
+  const isPreview = await isPreviewSessionActive();
   const locale = await getRequestLocale();
 
   return (
@@ -47,6 +48,7 @@ export default async function RootLayout({
           <Navbar previewMode={isPreview} />
           <main className="flex-1">{children}</main>
           <Footer previewMode={isPreview} settings={settings} />
+          {isPreview ? <PreviewHashScroll /> : null}
           {isPreview ? <StrapiLivePreview /> : null}
         </I18nProvider>
       </body>

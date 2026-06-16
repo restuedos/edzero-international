@@ -17,7 +17,7 @@ export async function PartnersPage() {
         description={t.partners.description}
       />
 
-      <section className="section-padding">
+      <section id="partners-list" className="section-padding scroll-mt-24">
         <Container className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {partners.map((partner) => (
             <PartnerCard key={partner.documentId} partner={partner} />

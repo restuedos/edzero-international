@@ -46,7 +46,7 @@ export async function AboutPage() {
         </Container>
       </section>
 
-      <section className="section-muted">
+      <section id="founder-team" className="section-muted scroll-mt-24">
         <Container>
           <SectionHeader eyebrow={t.about.founderEyebrow} title={t.about.founderTitle} />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -57,7 +57,7 @@ export async function AboutPage() {
         </Container>
       </section>
 
-      <section className="section-padding">
+      <section id="indonesia-team" className="section-padding scroll-mt-24">
         <Container>
           <SectionHeader eyebrow={t.about.indonesiaEyebrow} title={t.about.indonesiaTitle} />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -68,7 +68,7 @@ export async function AboutPage() {
         </Container>
       </section>
 
-      <section className="section-muted">
+      <section id="japan-team" className="section-muted scroll-mt-24">
         <Container>
           <SectionHeader eyebrow={t.about.japanEyebrow} title={t.about.japanTitle} />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

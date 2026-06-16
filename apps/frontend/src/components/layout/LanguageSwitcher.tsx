@@ -3,6 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { setLocale } from "@/actions/locale";
+import { useI18n } from "@/components/i18n/I18nProvider";
 import { LOCALES, LOCALE_COOKIE, type Locale, resolveLocale } from "@/lib/i18n/config";
 import { cn } from "@/lib/utils/cn";
 
@@ -25,6 +26,7 @@ export function LanguageSwitcher({
 }: LanguageSwitcherProps) {
   const router = useRouter();
   const pathname = usePathname();
+  const { t } = useI18n();
   const [pending, startTransition] = useTransition();
   const [currentLocale, setCurrentLocale] = useState<Locale>("id");
 
@@ -54,7 +56,7 @@ export function LanguageSwitcher({
         pending && "opacity-70",
         className,
       )}
-      aria-label="Pilih bahasa"
+      aria-label={t.common.selectLanguage}
     >
       {LOCALES.map((locale, index) => (
         <span key={locale.code} className="inline-flex items-center">

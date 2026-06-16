@@ -25,14 +25,14 @@ export function HeroContent({ banner, backgroundUrl, programs }: HeroContentProp
   const titleParts = title.includes(" to ") ? title.split(" to ") : [title, null];
 
   return (
-    <section className="relative -mt-20 flex min-h-svh items-center overflow-hidden pt-20 pb-24 text-secondary-foreground sm:pb-28">
+    <section id="hero" className="relative -mt-20 flex min-h-svh items-center overflow-hidden pt-20 pb-24 text-secondary-foreground sm:pb-28 scroll-mt-24">
       {backgroundUrl ? (
         <>
           <div
             className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105"
             style={{ backgroundImage: `url("${backgroundUrl}")` }}
             role="img"
-            aria-label={banner?.image?.alternativeText || banner?.title || "Banner IJEF"}
+            aria-label={banner?.image?.alternativeText || banner?.title || t.common.defaultBannerLabel}
           />
           <div className="absolute inset-0 bg-gradient-to-br from-secondary/94 via-secondary/88 to-accent/75" />
         </>

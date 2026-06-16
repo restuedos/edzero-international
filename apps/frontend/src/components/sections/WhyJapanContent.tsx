@@ -17,7 +17,7 @@ export function WhyJapanContent({ highlights }: WhyJapanContentProps) {
   const whyJapan = t.home.whyJapan;
 
   return (
-    <section className="border-t border-border bg-white py-16 sm:py-20">
+    <section id="why-japan" className="border-t border-border bg-white py-16 sm:py-20 scroll-mt-24">
       <Container>
         <SectionHeading
           eyebrow={whyJapan.eyebrow}

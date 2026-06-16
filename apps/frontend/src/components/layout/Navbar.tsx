@@ -180,7 +180,7 @@ export function Navbar({ previewMode = false }: NavbarProps) {
                 transparent ? "border-white/25 text-white" : "border-border",
               )}
               onClick={() => setOpen((value) => !value)}
-              aria-label="Toggle menu"
+              aria-label={t.common.toggleMenu}
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>

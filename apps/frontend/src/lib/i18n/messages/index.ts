@@ -31,6 +31,12 @@ export type Messages = {
     scroll: string;
     phone: string;
     email: string;
+    selectLanguage: string;
+    toggleMenu: string;
+    previous: string;
+    next: string;
+    goToSlide: string;
+    defaultBannerLabel: string;
   };
   preview: {
     modeLabel: string;
@@ -39,6 +45,7 @@ export type Messages = {
     articleUnavailable: string;
     articleNotFound: string;
     tokenMissing: string;
+    navDisabled: string;
   };
   notFound: {
     title: string;
@@ -260,6 +267,12 @@ export const idMessages: Messages = {
     scroll: "Scroll",
     phone: "Telepon",
     email: "Email",
+    selectLanguage: "Pilih bahasa",
+    toggleMenu: "Buka/tutup menu",
+    previous: "Sebelumnya",
+    next: "Berikutnya",
+    goToSlide: "Buka slide {index}",
+    defaultBannerLabel: "Banner IJEF",
   },
   preview: {
     modeLabel: "Mode pratinjau.",
@@ -270,6 +283,7 @@ export const idMessages: Messages = {
       "Artikel draft tidak ditemukan. Pastikan slug benar dan artikel masih dalam status draf.",
     tokenMissing:
       "Pratinjau memerlukan STRAPI_API_TOKEN di server frontend. Hubungi administrator.",
+    navDisabled: "Navigasi dinonaktifkan saat pratinjau",
   },
   notFound: {
     title: "Halaman Tidak Ditemukan",
@@ -682,6 +696,12 @@ export const enMessages: Messages = {
     scroll: "Scroll",
     phone: "Phone",
     email: "Email",
+    selectLanguage: "Select language",
+    toggleMenu: "Toggle menu",
+    previous: "Previous",
+    next: "Next",
+    goToSlide: "Go to slide {index}",
+    defaultBannerLabel: "IJEF banner",
   },
   preview: {
     modeLabel: "Preview mode.",
@@ -692,6 +712,7 @@ export const enMessages: Messages = {
       "Draft article not found. Check the slug and ensure the article is still a draft.",
     tokenMissing:
       "Preview requires STRAPI_API_TOKEN on the frontend server. Contact your administrator.",
+    navDisabled: "Navigation is disabled in preview mode",
   },
   notFound: {
     title: "Page Not Found",
@@ -1087,6 +1108,12 @@ export const jaMessages: Messages = {
     scroll: "Scroll",
     phone: "電話",
     email: "メール",
+    selectLanguage: "言語を選択",
+    toggleMenu: "メニューを開閉",
+    previous: "前へ",
+    next: "次へ",
+    goToSlide: "スライド {index} へ",
+    defaultBannerLabel: "IJEFバナー",
   },
   preview: {
     modeLabel: "プレビューモード。",
@@ -1097,6 +1124,7 @@ export const jaMessages: Messages = {
       "下書き記事が見つかりません。スラッグを確認し、記事が下書き状態であることを確認してください。",
     tokenMissing:
       "プレビューにはフロントエンドサーバーの STRAPI_API_TOKEN が必要です。管理者にお問い合わせください。",
+    navDisabled: "プレビュー中はナビゲーションが無効です",
   },
   notFound: {
     title: "ページが見つかりません",

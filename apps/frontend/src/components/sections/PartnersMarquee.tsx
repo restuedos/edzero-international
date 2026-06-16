@@ -51,7 +51,7 @@ export function PartnersMarquee({ partners }: PartnersMarqueeProps) {
     items.map((partner) => <PartnerPill key={partner.documentId} partner={partner} />);
 
   return (
-    <section className="section-padding">
+    <section id="partners" className="section-padding scroll-mt-24">
       <Container>
         <SectionHeading
           eyebrow={t.home.partners.eyebrow}
