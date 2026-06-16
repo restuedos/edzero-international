@@ -1,7 +1,6 @@
 import { ProgramsSection } from "@/components/programs/ProgramsSection";
 import { AboutIntroSection } from "@/components/sections/AboutIntroSection";
 import { CTASection } from "@/components/sections/CTASection";
-import { FloatingNews } from "@/components/sections/FloatingNews";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { JoinUsSection } from "@/components/sections/JoinUsSection";
 import { JourneySection } from "@/components/sections/JourneySection";
@@ -30,8 +29,6 @@ export async function HomePage() {
     getArticles(),
   ]);
 
-  const floatingArticle = articles.find((article) => article.isFeatured) ?? articles[0];
-
   return (
     <>
       <HeroSection banners={banners} programs={programs} />
@@ -46,7 +43,6 @@ export async function HomePage() {
       <NewsSection articles={articles} locale={locale} />
       <JoinUsSection banners={banners} settings={settings} />
       <CTASection settings={settings} />
-      <FloatingNews article={floatingArticle} />
     </>
   );
 }
