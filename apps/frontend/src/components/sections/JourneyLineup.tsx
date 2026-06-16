@@ -70,20 +70,17 @@ export function JourneyLineup({ steps, description }: JourneyLineupProps) {
 
         <InViewSlideUp delay={0.1} className="mt-12">
           <div className="overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <div className="mx-auto grid w-full min-w-[42rem] grid-cols-[repeat(5,minmax(0,1fr))] items-stretch gap-x-2 gap-y-4 sm:min-w-0 sm:gap-x-3 md:gap-x-4">
+            <div className="mx-auto flex w-full min-w-[42rem] items-center gap-2 sm:min-w-0 sm:gap-3 md:gap-4">
               {serviceSteps.map((item, index) => {
                 const Icon = item.icon;
                 const isLast = index === serviceSteps.length - 1;
 
                 return (
-                  <div
-                    key={item.step}
-                    className="relative flex min-w-0 items-stretch pr-2 sm:pr-3 md:pr-4"
-                  >
+                  <div key={item.step} className="contents">
                     <button
                       type="button"
                       onClick={() => setSelected(item)}
-                      className="group flex w-full min-h-[10.5rem] flex-col items-center rounded-2xl border border-white/10 bg-white/5 px-3 py-5 transition-all hover:-translate-y-1 hover:border-primary/50 hover:bg-white/10 hover:shadow-lg hover:shadow-primary/10 sm:min-h-[11rem] sm:px-4 sm:py-6"
+                      className="group flex min-h-[10.5rem] min-w-0 flex-1 flex-col items-center rounded-2xl border border-white/10 bg-white/5 px-3 py-5 transition-all hover:-translate-y-1 hover:border-primary/50 hover:bg-white/10 hover:shadow-lg hover:shadow-primary/10 sm:min-h-[11rem] sm:px-4 sm:py-6"
                     >
                       <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/10 text-red-200 transition-colors group-hover:bg-primary group-hover:text-white">
                         <Icon className="h-5 w-5" />
@@ -101,7 +98,7 @@ export function JourneyLineup({ steps, description }: JourneyLineupProps) {
 
                     {!isLast ? (
                       <ChevronRight
-                        className="pointer-events-none absolute -right-0.5 top-1/2 h-4 w-4 -translate-y-1/2 text-primary/80 sm:h-5 sm:w-5"
+                        className="h-4 w-4 shrink-0 self-center text-primary/80 sm:h-5 sm:w-5"
                         aria-hidden
                       />
                     ) : null}
