@@ -1,19 +1,20 @@
+import { PREVIEW_CONTENT_TYPES } from "@/lib/preview-context";
 import { getFallbackPartners } from "@/lib/i18n/fallbacks";
 import { getRequestLocale } from "@/lib/i18n/get-locale";
-import type { Partner, StrapiResponse } from "@/types";
-import { normalizeStrapiList } from "./client";
-import { strapiFetch } from "./strapi-fetch";
+import type { Partner } from "@/types";
+import { strapiFetchListWithPreview, useCmsFallbacks } from "./strapi-fetch";
 
 export async function getPartners() {
   const locale = await getRequestLocale();
-  const response = await strapiFetch<StrapiResponse<Array<Record<string, unknown>>>>("/partners", {
+  const items = await strapiFetchListWithPreview<Partner>("/partners", {
     params: {
       sort: "displayOrder:asc",
       populate: "*",
     },
     tags: ["partners"],
+    contentTypeUid: PREVIEW_CONTENT_TYPES.partner,
   });
-
-  const items = normalizeStrapiList<Partner>(response?.data);
-  return items.length ? items : getFallbackPartners(locale);
+  if (items.length) return items;
+  if (await useCmsFallbacks(PREVIEW_CONTENT_TYPES.partner)) return getFallbackPartners(locale);
+  return items;
 }

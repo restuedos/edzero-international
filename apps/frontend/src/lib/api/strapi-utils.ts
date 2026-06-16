@@ -35,6 +35,10 @@ export type StrapiFetchOptions = {
   revalidate?: number | false;
   status?: "draft" | "published";
   authenticated?: boolean;
+  /** Strapi content-type UID — scopes preview to the entry opened from the CMS. */
+  contentTypeUid?: string;
+  /** Fetch only the focused preview entry (draft on the DRAF tab). */
+  previewEntryOnly?: boolean;
 };
 
 export function buildStrapiUrl(path: string, params?: StrapiFetchOptions["params"]) {

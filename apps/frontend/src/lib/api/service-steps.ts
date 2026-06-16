@@ -1,8 +1,8 @@
+import { PREVIEW_CONTENT_TYPES } from "@/lib/preview-context";
 import { getRequestLocale } from "@/lib/i18n/get-locale";
 import { getMessages } from "@/lib/i18n/messages";
-import type { ServiceStep, ServiceStepItem, StrapiResponse } from "@/types";
-import { normalizeStrapiList } from "./client";
-import { strapiFetch } from "./strapi-fetch";
+import type { ServiceStep, ServiceStepItem } from "@/types";
+import { strapiFetchListWithPreview, useCmsFallbacks } from "./strapi-fetch";
 
 function toServiceStepItem(step: ServiceStep, index: number): ServiceStepItem {
   return {
@@ -34,18 +34,16 @@ export function getFallbackServiceSteps(locale: string): ServiceStepItem[] {
 
 export async function getServiceSteps() {
   const locale = await getRequestLocale();
-  const response = await strapiFetch<StrapiResponse<Array<Record<string, unknown>>>>(
-    "/service-steps",
-    {
-      params: {
-        "pagination[pageSize]": "20",
-        sort: "displayOrder:asc",
-        populate: "*",
-      },
-      tags: ["service-steps"],
+  const items = await strapiFetchListWithPreview<ServiceStep>("/service-steps", {
+    params: {
+      "pagination[pageSize]": "20",
+      sort: "displayOrder:asc",
+      populate: "*",
     },
-  );
-
-  const items = normalizeStrapiList<ServiceStep>(response?.data);
-  return items.length ? items : getFallbackServiceSteps(locale);
+    tags: ["service-steps"],
+    contentTypeUid: PREVIEW_CONTENT_TYPES.serviceStep,
+  });
+  if (items.length) return items;
+  if (await useCmsFallbacks(PREVIEW_CONTENT_TYPES.serviceStep)) return getFallbackServiceSteps(locale);
+  return items;
 }

@@ -13,5 +13,6 @@ export async function getGlobalSettings() {
   });
 
   const item = normalizeStrapiItem<GlobalSettings>(response?.data as Record<string, unknown>);
-  return item ?? getFallbackSettings(locale);
+  if (item) return item;
+  return getFallbackSettings(locale);
 }

@@ -1,9 +1,9 @@
+import { PREVIEW_CONTENT_TYPES } from "@/lib/preview-context";
 import { getRequestLocale } from "@/lib/i18n/get-locale";
 import { getMessages } from "@/lib/i18n/messages";
 import { getDefaultHighlightIcon } from "@/lib/lucide-icons";
-import type { HomeHighlight, HomeHighlightItem, StrapiResponse } from "@/types";
-import { normalizeStrapiList } from "./client";
-import { strapiFetch } from "./strapi-fetch";
+import type { HomeHighlight, HomeHighlightItem } from "@/types";
+import { strapiFetchListWithPreview, useCmsFallbacks } from "./strapi-fetch";
 
 type HomeHighlightSection = HomeHighlight["section"];
 
@@ -51,18 +51,19 @@ function getFallbackHighlights(locale: string, section: HomeHighlightSection): H
 
 export async function getHomeHighlights(section: HomeHighlightSection) {
   const locale = await getRequestLocale();
-  const response = await strapiFetch<StrapiResponse<Array<Record<string, unknown>>>>(
-    "/home-highlights",
-    {
-      params: {
-        "filters[section][$eq]": section,
-        "pagination[pageSize]": "20",
-        sort: "displayOrder:asc",
-      },
-      tags: ["home-highlights", `home-highlights-${section}`],
+  const items = await strapiFetchListWithPreview<HomeHighlight>("/home-highlights", {
+    params: {
+      "filters[section][$eq]": section,
+      "pagination[pageSize]": "20",
+      sort: "displayOrder:asc",
     },
-  );
+    tags: ["home-highlights", `home-highlights-${section}`],
+    contentTypeUid: PREVIEW_CONTENT_TYPES.homeHighlight,
+  });
 
-  const items = normalizeStrapiList<HomeHighlight>(response?.data);
-  return items.length ? items : getFallbackHighlights(locale, section);
+  if (items.length) return items;
+  if (await useCmsFallbacks(PREVIEW_CONTENT_TYPES.homeHighlight)) {
+    return getFallbackHighlights(locale, section);
+  }
+  return items;
 }

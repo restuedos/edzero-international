@@ -1,16 +1,20 @@
 import "server-only";
 
-import { draftMode } from "next/headers";
 import { getRequestLocale } from "@/lib/i18n/get-locale";
 import { getArticleLocaleFallbackOrder, getLocaleUiLabel } from "@/lib/i18n/config";
 import {
   isArticleCategory,
   normalizeCategorySlug,
 } from "@/lib/i18n/article-categories";
+import { PREVIEW_CONTENT_TYPES, getPreviewEntryContext } from "@/lib/preview-context";
 import { getFallbackArticles } from "@/lib/i18n/fallbacks";
 import type { Article, ArticleItem, StrapiResponse } from "@/types";
 import { normalizeStrapiItem, normalizeStrapiList } from "./client";
-import { strapiFetch } from "./strapi-fetch";
+import {
+  fetchPreviewEntryOverlay,
+  shouldMergePreviewDraft,
+  strapiFetch,
+} from "./strapi-fetch";
 
 type ArticleFilters = {
   category?: string;
@@ -115,6 +119,7 @@ async function fetchArticleBySlug(
     authenticated,
     tags: status === "draft" ? [] : ["articles", `article-${slug}`],
     revalidate: status === "draft" ? false : 60,
+    contentTypeUid: PREVIEW_CONTENT_TYPES.article,
   });
 
   const item = normalizeStrapiItem<Article>(response?.data?.[0]);
@@ -144,23 +149,29 @@ async function findArticleAcrossLocales(
 
 export async function getArticleBySlug(slug: string): Promise<ArticleResult | null> {
   const locale = await getRequestLocale();
-  const { isEnabled: isDraftMode } = await draftMode();
-  const hasApiToken = Boolean(process.env.STRAPI_API_TOKEN?.trim());
+  const previewEntry = await getPreviewEntryContext();
 
-  if (isDraftMode && hasApiToken) {
-    const draftArticle = await findArticleAcrossLocales(slug, "draft", true, locale);
-    if (draftArticle) {
-      return draftArticle;
+  if (
+    previewEntry?.contentType === PREVIEW_CONTENT_TYPES.article &&
+    (await shouldMergePreviewDraft(PREVIEW_CONTENT_TYPES.article))
+  ) {
+    const draftArticle = await fetchPreviewEntryOverlay<Article>("/articles", {
+      params: {
+        populate: "*",
+      },
+      locale,
+      tags: ["articles"],
+      contentTypeUid: PREVIEW_CONTENT_TYPES.article,
+    });
+
+    if (draftArticle?.slug === slug) {
+      return normalizeArticleRecord(draftArticle);
     }
   }
 
   const publishedArticle = await findArticleAcrossLocales(slug, "published", false, locale);
   if (publishedArticle) {
     return publishedArticle;
-  }
-
-  if (isDraftMode) {
-    return null;
   }
 
   const fallback = getFallbackArticles(locale).find((article) => article.slug === slug);

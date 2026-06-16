@@ -1,8 +1,8 @@
+import { PREVIEW_CONTENT_TYPES } from "@/lib/preview-context";
 import { getRequestLocale } from "@/lib/i18n/get-locale";
 import { getMessages } from "@/lib/i18n/messages";
-import type { StatItem, StatItemRecord, StrapiResponse } from "@/types";
-import { normalizeStrapiList } from "./client";
-import { strapiFetch } from "./strapi-fetch";
+import type { StatItem, StatItemRecord } from "@/types";
+import { strapiFetchListWithPreview, useCmsFallbacks } from "./strapi-fetch";
 
 function toStatItem(item: StatItem, index: number): StatItemRecord {
   return {
@@ -30,14 +30,15 @@ function getFallbackStats(locale: string): StatItemRecord[] {
 
 export async function getStats() {
   const locale = await getRequestLocale();
-  const response = await strapiFetch<StrapiResponse<Array<Record<string, unknown>>>>("/stats", {
+  const items = await strapiFetchListWithPreview<StatItem>("/stats", {
     params: {
       "pagination[pageSize]": "20",
       sort: "displayOrder:asc",
     },
     tags: ["stats"],
+    contentTypeUid: PREVIEW_CONTENT_TYPES.stat,
   });
-
-  const items = normalizeStrapiList<StatItem>(response?.data);
-  return items.length ? items : getFallbackStats(locale);
+  if (items.length) return items;
+  if (await useCmsFallbacks(PREVIEW_CONTENT_TYPES.stat)) return getFallbackStats(locale);
+  return items;
 }
