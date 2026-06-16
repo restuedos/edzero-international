@@ -1,6 +1,9 @@
 import type { Core } from '@strapi/strapi';
 import { ensureSeededAdminUsers } from './bootstrap/admin-users';
+import { cleanupDefaultAdminRoles } from './bootstrap/cleanup-default-admin-roles';
 import { ensureFrontendRevalidationWebhook } from './bootstrap/frontend-revalidation-webhook';
+import { localizeApiRoles } from './bootstrap/localize-api-roles';
+import { localizeEmailTemplates } from './bootstrap/localize-email-templates';
 import { ensureLocales } from './bootstrap/locales';
 
 type SeedSummary = Record<string, unknown>;
@@ -42,6 +45,27 @@ export default {
       await ensureFrontendRevalidationWebhook(strapi);
     } catch (error) {
       strapi.log.warn('[revalidation] Could not configure frontend revalidation webhook.');
+      strapi.log.warn(error);
+    }
+
+    try {
+      await cleanupDefaultAdminRoles(strapi);
+    } catch (error) {
+      strapi.log.warn('[admin] Could not remove unused default admin roles.');
+      strapi.log.warn(error);
+    }
+
+    try {
+      await localizeApiRoles(strapi);
+    } catch (error) {
+      strapi.log.warn('[users-permissions] Could not localize API roles.');
+      strapi.log.warn(error);
+    }
+
+    try {
+      await localizeEmailTemplates(strapi);
+    } catch (error) {
+      strapi.log.warn('[users-permissions] Could not localize email templates.');
       strapi.log.warn(error);
     }
 
