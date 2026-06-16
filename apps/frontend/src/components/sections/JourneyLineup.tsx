@@ -70,34 +70,40 @@ export function JourneyLineup({ steps, description }: JourneyLineupProps) {
 
         <InViewSlideUp delay={0.1} className="mt-12">
           <div className="overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <div className="flex min-w-max items-center justify-center gap-1 px-2 sm:min-w-0 sm:gap-0">
+            <div className="mx-auto grid w-full min-w-[42rem] grid-cols-[repeat(5,minmax(0,1fr))] items-stretch gap-x-2 gap-y-4 sm:min-w-0 sm:gap-x-3 md:gap-x-4">
               {serviceSteps.map((item, index) => {
                 const Icon = item.icon;
                 const isLast = index === serviceSteps.length - 1;
 
                 return (
-                  <div key={item.step} className="flex items-center">
+                  <div
+                    key={item.step}
+                    className="relative flex min-w-0 items-stretch pr-2 sm:pr-3 md:pr-4"
+                  >
                     <button
                       type="button"
                       onClick={() => setSelected(item)}
-                      className="group flex w-[120px] flex-col items-center rounded-2xl border border-white/10 bg-white/5 px-3 py-4 transition-all hover:-translate-y-1 hover:border-primary/50 hover:bg-white/10 hover:shadow-lg hover:shadow-primary/10 sm:w-[132px]"
+                      className="group flex w-full min-h-[10.5rem] flex-col items-center rounded-2xl border border-white/10 bg-white/5 px-3 py-5 transition-all hover:-translate-y-1 hover:border-primary/50 hover:bg-white/10 hover:shadow-lg hover:shadow-primary/10 sm:min-h-[11rem] sm:px-4 sm:py-6"
                     >
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/10 text-red-200 transition-colors group-hover:bg-primary group-hover:text-white">
-                        <Icon className="h-4 w-4" />
+                      <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/10 text-red-200 transition-colors group-hover:bg-primary group-hover:text-white">
+                        <Icon className="h-5 w-5" />
                       </span>
-                      <span className="mt-2 text-[10px] font-bold uppercase tracking-widest text-white/45">
+                      <span className="mt-3 text-[10px] font-bold uppercase tracking-widest text-white/45">
                         {item.step}
                       </span>
-                      <span className="mt-1 font-display text-base font-bold text-white">
+                      <span className="mt-1 text-center font-display text-base font-bold leading-snug text-white sm:text-lg">
                         {item.title}
                       </span>
-                      <span className="mt-0.5 text-[11px] text-white/55">{item.label}</span>
+                      <span className="mt-1 text-center text-[11px] leading-5 text-white/55 sm:text-xs">
+                        {item.label}
+                      </span>
                     </button>
 
                     {!isLast ? (
-                      <div className="flex items-center px-0.5 sm:px-1">
-                        <ChevronRight className="h-4 w-4 shrink-0 text-primary/80" />
-                      </div>
+                      <ChevronRight
+                        className="pointer-events-none absolute -right-0.5 top-1/2 h-4 w-4 -translate-y-1/2 text-primary/80 sm:h-5 sm:w-5"
+                        aria-hidden
+                      />
                     ) : null}
                   </div>
                 );
