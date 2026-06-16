@@ -1,0 +1,7 @@
+/**
+ * Sembunyikan menu pengaturan users-permissions yang tidak dipakai di situs marketing IJEF.
+ */
+a[href*='/settings/users-permissions/advanced-settings'],
+a[href*='/settings/users-permissions/providers'] {
+  display: none !important;
+}

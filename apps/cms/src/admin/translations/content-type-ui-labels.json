@@ -70,6 +70,9 @@
     "whatsapp": { "id": "WhatsApp", "en": "WhatsApp" },
     "whyIjefDescription": { "id": "Deskripsi Why IJEF", "en": "Why IJEF description" },
     "youtube": { "id": "YouTube", "en": "YouTube" },
+    "captchaEnabled": { "id": "Aktifkan CAPTCHA", "en": "Enable CAPTCHA" },
+    "captchaProvider": { "id": "Penyedia CAPTCHA", "en": "CAPTCHA provider" },
+    "captchaSiteKey": { "id": "Kunci situs CAPTCHA", "en": "CAPTCHA site key" },
     "key": { "id": "Kunci", "en": "Key" },
     "section": { "id": "Bagian", "en": "Section" },
     "description": { "id": "Deskripsi", "en": "Description" },
@@ -88,7 +91,10 @@
     "photo": { "id": "Foto", "en": "Photo" },
     "company": { "id": "Perusahaan", "en": "Company" },
     "visitorLocale": { "id": "Bahasa pengunjung", "en": "Visitor locale" },
-    "inquiryStatus": { "id": "Status", "en": "Status" }
+    "inquiryStatus": { "id": "Status", "en": "Status" },
+    "message": { "id": "Pesan", "en": "Message" },
+    "subject": { "id": "Subjek", "en": "Subject" },
+    "icon": { "id": "Ikon", "en": "Icon" }
   },
   "enumerations": [
     {
@@ -109,6 +115,14 @@
         "program": { "id": "Program", "en": "Programs", "ja": "プログラム" },
         "kegiatan": { "id": "Kegiatan", "en": "Events", "ja": "活動" },
         "tips": { "id": "Tips", "en": "Tips", "ja": "ヒント" }
+      }
+    },
+    {
+      "uid": "api::global-setting.global-setting",
+      "attribute": "captchaProvider",
+      "values": {
+        "turnstile": { "id": "Cloudflare Turnstile", "en": "Cloudflare Turnstile" },
+        "recaptcha": { "id": "Google reCAPTCHA", "en": "Google reCAPTCHA" }
       }
     }
   ],

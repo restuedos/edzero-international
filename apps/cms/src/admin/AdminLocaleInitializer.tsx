@@ -3,6 +3,7 @@ import { useDispatch } from 'react-redux';
 import { useAuth } from '@strapi/admin/strapi-admin';
 
 import { CtbUiLocaleSync } from './content-type-builder/CtbUiLocaleSync';
+import { HardcodedAdminLocalePatch } from './HardcodedAdminLocalePatch';
 
 const DEFAULT_ADMIN_LOCALE = 'id';
 const ADMIN_LANGUAGE_STORAGE_KEY = 'strapi-admin-language';
@@ -38,6 +39,13 @@ export function AdminLocaleInitializer({
     setPlugin(PLUGIN_ID);
   }, [setPlugin]);
 
+  useLayoutEffect(() => {
+    setPlugin(PLUGIN_ID);
+    const stored = window.localStorage.getItem(ADMIN_LANGUAGE_STORAGE_KEY);
+    const locale = stored ? normalizeAdminLocale(stored) : DEFAULT_ADMIN_LOCALE;
+    document.documentElement.setAttribute('lang', locale);
+  }, [setPlugin]);
+
   useEffect(() => {
     if (!user) {
       return;
@@ -55,6 +63,7 @@ export function AdminLocaleInitializer({
   return (
     <>
       <CtbUiLocaleSync />
+      <HardcodedAdminLocalePatch />
     </>
   );
 }

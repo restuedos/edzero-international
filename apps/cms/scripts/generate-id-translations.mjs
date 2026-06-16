@@ -167,6 +167,92 @@ function applyBareContentManagerAliases(merged) {
   return merged;
 }
 
+/** Plugin registerTrads() exposes keys with plugin id prefix; mirror them in app translations. */
+function applyPluginPrefixedAliases(merged) {
+  const result = { ...merged };
+
+  for (const [key, value] of Object.entries(merged)) {
+    if (
+      key.startsWith('Settings.email.') ||
+      key.startsWith('SettingsNav.') ||
+      key.startsWith('Settings.capabilities.') ||
+      key === 'link'
+    ) {
+      result[`email.${key}`] = value;
+    }
+
+    const usersPermissionsPrefixes = [
+      'Email.',
+      'PopUpForm.',
+      'HeaderNav.',
+      'EditForm.',
+      'Providers.',
+      'Settings.section-label',
+      'List.',
+    ];
+
+    if (usersPermissionsPrefixes.some((prefix) => key.startsWith(prefix) || key === prefix)) {
+      result[`users-permissions.${key}`] = value;
+    }
+  }
+
+  return result;
+}
+
+/** Widget registry uses `widget.*` keys; UI components use `HomePage.widget.*`. */
+function applyWidgetAliases(merged) {
+  const result = { ...merged };
+
+  for (const [key, value] of Object.entries(merged)) {
+    if (key.startsWith('HomePage.widget.')) {
+      result[key.replace('HomePage.', '')] = value;
+    }
+  }
+
+  return result;
+}
+
+/**
+ * Some plugins register translations with a prefix but read bare keys at runtime
+ * (upload `list.*`, CTB AI chat `chat.*`).
+ */
+function applyUnprefixedAliases(merged) {
+  const result = { ...merged };
+
+  for (const [key, value] of Object.entries(merged)) {
+    if (key.startsWith('upload.list.')) {
+      result[key.slice('upload.'.length)] = value;
+    }
+
+    if (key.startsWith('content-type-builder.chat.')) {
+      result[key.slice('content-type-builder.'.length)] = value;
+    }
+
+    if (key.startsWith('content-manager.preview.')) {
+      result[key.slice('content-manager.'.length)] = value;
+    }
+  }
+
+  if (result['global.cancel'] && !result.cancel) {
+    result.cancel = result['global.cancel'];
+  }
+
+  return result;
+}
+
+/** Prevent formatjs MISSING_TRANSLATION when official `id` locale omits keys present in `en`. */
+function ensureIdCompleteness(idMerged, enMerged) {
+  const result = { ...idMerged };
+
+  for (const [key, value] of Object.entries(enMerged)) {
+    if (!(key in result)) {
+      result[key] = value;
+    }
+  }
+
+  return result;
+}
+
 function writeTranslationFile(outPath, exportName, merged) {
   const lines = Object.entries(merged)
     .sort(([a], [b]) => a.localeCompare(b))
@@ -203,6 +289,8 @@ const PUBLICATION_VOCABULARY_ID = {
   'content-manager.actions.unpublish.dialog.body': 'Apakah Anda yakin ingin membatalkan terbit entri ini?',
   'content-manager.actions.unpublish.dialog.option.keep-draft': 'Batalkan terbit dan simpan draf terakhir',
   'content-manager.actions.unpublish.dialog.option.replace-draft': 'Batalkan terbit dan ganti draf terakhir',
+  'content-manager.actions.unpublish.dialog.radio-label':
+    'Pilih opsi untuk membatalkan terbit dokumen.',
   'content-manager.actions.unpublish.error': 'Terjadi kesalahan saat membatalkan terbit dokumen.',
   'content-manager.bulk-publish.already-published': 'Sudah diterbitkan',
   'content-manager.bulk-publish.modified': 'Siap diterbitkan (perubahan)',
@@ -284,6 +372,7 @@ const BRANDING_ID = {
   'components.InputSelect.option.placeholder': '\u200B',
   selectButtonTitle: 'Pilih',
   'global.select': 'Pilih',
+  'search.placeholder': 'Cari',
   'Auth.form.welcome.title': 'Selamat datang!',
   'Auth.form.welcome.subtitle': 'Masuk ke panel konten LPK IJEF CORP',
   'Auth.form.button.login': 'Masuk',
@@ -311,7 +400,7 @@ const supplementalId = loadJson(path.join(TRANSLATIONS_DIR, 'supplemental-id.jso
 const supplementalEn = loadJson(path.join(TRANSLATIONS_DIR, 'supplemental-en.json'));
 const uiLabels = loadJson(path.join(TRANSLATIONS_DIR, 'content-type-ui-labels.json'));
 
-const idMerged = applyBareContentManagerAliases({
+const idBase = applyBareContentManagerAliases({
   ...mergeOfficialLocale('id'),
   ...buildContentTypeLabels(uiLabels, 'id'),
   ...buildEnumerationLabels(uiLabels, 'id'),
@@ -322,7 +411,7 @@ const idMerged = applyBareContentManagerAliases({
   ...CTB_VOCABULARY_ID,
 });
 
-const enMerged = applyBareContentManagerAliases({
+const enBase = applyBareContentManagerAliases({
   ...mergeOfficialLocale('en'),
   ...buildContentTypeLabels(uiLabels, 'en'),
   ...buildEnumerationLabels(uiLabels, 'en'),
@@ -331,6 +420,14 @@ const enMerged = applyBareContentManagerAliases({
   ...BRANDING_EN,
   ...CTB_VOCABULARY_EN,
 });
+
+function transformMerged(base) {
+  return applyUnprefixedAliases(applyWidgetAliases(applyPluginPrefixedAliases(base)));
+}
+
+const idMerged = ensureIdCompleteness(transformMerged(idBase), transformMerged(enBase));
+
+const enMerged = transformMerged(enBase);
 
 writeTranslationFile(path.join(TRANSLATIONS_DIR, 'id-custom.ts'), 'idCustomTranslations', idMerged);
 writeTranslationFile(path.join(TRANSLATIONS_DIR, 'en-custom.ts'), 'enCustomTranslations', enMerged);

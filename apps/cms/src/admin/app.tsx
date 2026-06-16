@@ -1,6 +1,7 @@
 import type { StrapiApp } from '@strapi/strapi/admin';
 
 import './force-light-theme';
+import './admin-overrides.css';
 import { AdminLocaleInitializer } from './AdminLocaleInitializer';
 import {
   LIST_VIEW_INJECT_COLUMN_HOOK,

@@ -73,7 +73,6 @@ export function ContactInquiryReplyActions({ slug: slugProp }: ContactInquiryRep
         rel="noopener noreferrer"
         variant="secondary"
         width="100%"
-        justifyContent="center"
         startIcon={<Message />}
         disabled={!inquiry.whatsAppUrl}
       >
@@ -87,7 +86,6 @@ export function ContactInquiryReplyActions({ slug: slugProp }: ContactInquiryRep
         href={inquiry.mailtoUrl ?? undefined}
         variant="secondary"
         width="100%"
-        justifyContent="center"
         startIcon={<Mail />}
         disabled={!inquiry.mailtoUrl}
       >

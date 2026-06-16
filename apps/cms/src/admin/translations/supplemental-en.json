@@ -3,5 +3,13 @@
   "content-manager.components.LeftMenu.single-types": "Single Types",
   "content-manager.pages.ListView.header-subtitle": "{number, plural, =0 {# entries} one {# entry} other {# entries}} found",
   "containers.list.displayedFields": "Displayed fields",
-  "components.ViewSettings.tooltip": "View settings"
+  "components.ViewSettings.tooltip": "View settings",
+  "upload.modal.folder.create.title": "Add new folder",
+  "upload.modal.folder.create.submit": "Create",
+  "upload.form.input.label.folder-name": "Name",
+  "upload.form.input.label.folder-location": "Location",
+  "upload.form.input.label.folder-location-default-label": "Media Library",
+  "app.utils.toggle": "Toggle",
+  "cancel": "Cancel",
+  "content-manager.actions.unpublish.dialog.radio-label": "Choose an option to unpublish the document."
 }
