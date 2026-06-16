@@ -4,6 +4,8 @@ type PreviewTokenPayload = {
   url: string;
   status: string;
   locale?: string;
+  documentId?: string;
+  contentType?: string;
   expiresAt: number;
 };
 

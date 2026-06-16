@@ -1,5 +1,6 @@
-import { draftMode } from 'next/headers';
+import { cookies, draftMode } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { PREVIEW_ENTRY_COOKIE } from '@/lib/preview-context';
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -8,6 +9,9 @@ export async function GET(request: Request) {
 
   const draft = await draftMode();
   draft.disable();
+
+  const cookieStore = await cookies();
+  cookieStore.delete(PREVIEW_ENTRY_COOKIE);
 
   if (silent) {
     return new Response(null, { status: 204 });

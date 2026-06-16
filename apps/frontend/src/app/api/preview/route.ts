@@ -1,7 +1,12 @@
 import { cookies, draftMode } from 'next/headers';
-import { redirect } from 'next/navigation';
+import { NextResponse } from 'next/server';
 import { isLocale, LOCALE_COOKIE } from '@/lib/i18n/config';
+import {
+  PREVIEW_ENTRY_COOKIE,
+  serializePreviewEntryContext,
+} from '@/lib/preview-context';
 import { verifyPreviewToken } from '@/lib/preview-token';
+import { getPublicSiteOrigin } from '@/lib/site-url';
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -16,13 +21,33 @@ export async function GET(request: Request) {
     return new Response('Invalid preview path', { status: 400 });
   }
 
+  const cookieStore = await cookies();
+
   if (payload.locale && isLocale(payload.locale)) {
-    const cookieStore = await cookies();
     cookieStore.set(LOCALE_COOKIE, payload.locale, {
       path: '/',
       secure: true,
       sameSite: 'none',
     });
+  }
+
+  if (payload.documentId && payload.contentType) {
+    cookieStore.set(
+      PREVIEW_ENTRY_COOKIE,
+      serializePreviewEntryContext({
+        documentId: payload.documentId,
+        contentType: payload.contentType,
+        status: payload.status === 'published' ? 'published' : 'draft',
+      }),
+      {
+        path: '/',
+        secure: true,
+        sameSite: 'none',
+        httpOnly: true,
+      },
+    );
+  } else {
+    cookieStore.delete(PREVIEW_ENTRY_COOKIE);
   }
 
   const draft = await draftMode();
@@ -33,5 +58,6 @@ export async function GET(request: Request) {
     draft.enable();
   }
 
-  redirect(payload.url);
+  const target = new URL(payload.url, `${getPublicSiteOrigin(request)}/`);
+  return NextResponse.redirect(target);
 }
