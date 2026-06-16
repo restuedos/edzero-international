@@ -157,6 +157,7 @@
     },
     "captchaEnabled": {
       "type": "boolean",
+      "required": true,
       "default": false,
       "pluginOptions": {
         "i18n": {
