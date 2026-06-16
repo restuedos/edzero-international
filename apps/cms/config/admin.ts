@@ -1,6 +1,6 @@
 import type { Core } from '@strapi/strapi';
 
-import { getPreviewPathname } from './preview';
+import { getPreviewDocumentFields, getPreviewPathname, isPreviewEnabledForContentType } from './preview';
 import { createPreviewToken } from './preview-token';
 
 const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Admin => {
@@ -27,6 +27,9 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Admin => 
       promoteEE: env.bool('FLAG_PROMOTE_EE', false),
       docLinks: env.bool('FLAG_DOC_LINKS', false),
     },
+    ai: {
+      enabled: env.bool('ADMIN_AI_ENABLED', false),
+    },
     preview: {
       enabled: true,
       config: {
@@ -39,10 +42,16 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Admin => 
             return null;
           }
 
+          if (!isPreviewEnabledForContentType(uid)) {
+            return null;
+          }
+
+          const previewFields = getPreviewDocumentFields(uid);
+
           const document = await strapi.documents(uid as never).findOne({
             documentId,
             locale,
-            fields: ['slug'],
+            ...(previewFields ? { fields: previewFields } : {}),
           });
 
           if (!document) {
@@ -51,7 +60,11 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Admin => 
 
           const pathname = getPreviewPathname(uid, {
             locale,
-            document: document as { slug?: string | null },
+            document: document as {
+              slug?: string | null;
+              section?: string | null;
+              department?: string | null;
+            },
           });
 
           if (!pathname) {
@@ -62,6 +75,8 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Admin => 
             url: pathname,
             status,
             locale: locale ?? undefined,
+            documentId,
+            contentType: uid,
           });
 
           return `${clientUrl}/api/preview?token=${encodeURIComponent(token)}`;

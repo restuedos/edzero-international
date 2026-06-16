@@ -6,6 +6,21 @@ const mediaOrigins = [
   process.env.AWS_PUBLIC_URL?.replace(/\/+$/, '') || '',
 ].filter(Boolean);
 
+const frontendOrigins = [
+  process.env.FRONTEND_URL || '',
+  process.env.CLIENT_URL || '',
+  'http://localhost:3000',
+  'http://127.0.0.1:3000',
+]
+  .filter(Boolean)
+  .map((value) => {
+    try {
+      return new URL(value).origin;
+    } catch {
+      return value;
+    }
+  });
+
 const config: Core.Config.Middlewares = [
   'strapi::logger',
   'strapi::errors',
@@ -18,6 +33,7 @@ const config: Core.Config.Middlewares = [
           'connect-src': ["'self'", 'https:', ...mediaOrigins],
           'img-src': ["'self'", 'data:', 'blob:', 'https:', ...mediaOrigins],
           'media-src': ["'self'", 'data:', 'blob:', 'https:', ...mediaOrigins],
+          'frame-src': ["'self'", ...frontendOrigins],
           upgradeInsecureRequests: null,
         },
       },
