@@ -9,7 +9,7 @@ export async function getGlobalSettings() {
   const response = await strapiFetch<StrapiResponse<Record<string, unknown>>>("/global-setting", {
     params: { populate: "*" },
     tags: ["settings"],
-    revalidate: 300,
+    revalidate: 60,
   });
 
   const item = normalizeStrapiItem<GlobalSettings>(response?.data as Record<string, unknown>);
