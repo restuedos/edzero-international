@@ -1,12 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { CoverReveal } from "@/components/motion/CoverReveal";
 import { CoverRevealTitle } from "@/components/motion/CoverReveal";
 import { InViewSlideUp } from "@/components/motion/InViewSlideUp";
 import { Marquee } from "@/components/motion/Marquee";
+import { GalleryStrip } from "@/components/sections/GalleryStrip";
 import { useI18n } from "@/components/i18n/I18nProvider";
 import { Container } from "@/components/ui/container";
 import { BRAND } from "@/lib/brand";
@@ -36,16 +35,20 @@ export function AboutIntroContent({ settings, galleries = [] }: AboutIntroConten
   const galleryItems =
     galleries.length > 0
       ? galleries.map((item, index) => ({
+          id: item.documentId,
           src:
             resolveMediaUrl(item.image) ??
             FALLBACK_GALLERY[index % FALLBACK_GALLERY.length].src,
           alt: item.image?.alternativeText || item.title,
         }))
-      : FALLBACK_GALLERY;
+      : FALLBACK_GALLERY.map((item, index) => ({
+          id: `fallback-${index}`,
+          ...item,
+        }));
 
   return (
     <>
-      <section id="about-ijef" className="section-padding scroll-mt-24">
+      <section id="about-ijef" className="section-padding scroll-mt-24 overflow-x-hidden">
         <Container>
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <InViewSlideUp className="lg:col-span-5">
@@ -97,25 +100,8 @@ export function AboutIntroContent({ settings, galleries = [] }: AboutIntroConten
           </div>
         </Container>
 
-        <InViewSlideUp className="mt-14" delay={0.15}>
-          <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
-            {galleryItems.map((item, index) => (
-              <CoverReveal
-                key={`${item.src}-${index}`}
-                className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/10] lg:aspect-[5/4]"
-              >
-                <Image
-                  src={item.src}
-                  alt={item.alt}
-                  fill
-                  className="object-cover transition-transform duration-500 hover:scale-105"
-                  sizes="(max-width: 1024px) 50vw, 25vw"
-                  priority={index === 0}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-secondary/40 via-transparent to-transparent" />
-              </CoverReveal>
-            ))}
-          </div>
+        <InViewSlideUp className="mt-14 px-4 sm:px-6 lg:px-8" delay={0.15}>
+          <GalleryStrip items={galleryItems} />
         </InViewSlideUp>
       </section>
 
