@@ -673,6 +673,7 @@ export const idCustomTranslations: Record<string, string> = {
   "content-manager.content-types.api::contact-inquiries.contact-inquiry.visitorLocale": "Bahasa pengunjung",
   "content-manager.content-types.api::galleries.gallery.category": "Kategori",
   "content-manager.content-types.api::galleries.gallery.displayOrder": "Urutan tampil",
+  "content-manager.content-types.api::galleries.gallery.isActive": "Aktif",
   "content-manager.content-types.api::galleries.gallery.image": "Gambar",
   "content-manager.content-types.api::galleries.gallery.title": "Judul",
   "content-manager.content-types.api::global-setting.global-setting.address": "Alamat",

@@ -639,6 +639,7 @@ export const enCustomTranslations: Record<string, string> = {
   "content-manager.content-types.api::contact-inquiries.contact-inquiry.visitorLocale": "Visitor locale",
   "content-manager.content-types.api::galleries.gallery.category": "Category",
   "content-manager.content-types.api::galleries.gallery.displayOrder": "Display order",
+  "content-manager.content-types.api::galleries.gallery.isActive": "Active",
   "content-manager.content-types.api::galleries.gallery.image": "Image",
   "content-manager.content-types.api::galleries.gallery.title": "Title",
   "content-manager.content-types.api::global-setting.global-setting.address": "Address",
