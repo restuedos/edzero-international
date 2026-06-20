@@ -152,6 +152,7 @@ export interface GalleryItem {
   image: StrapiMedia;
   category?: string | null;
   displayOrder?: number;
+  isActive?: boolean;
 }
 
 export type ProgramItem = StrapiEntity<Program> & Program;
