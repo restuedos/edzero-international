@@ -10,31 +10,16 @@
   "options": {
     "draftAndPublish": true
   },
-  "pluginOptions": {
-    "i18n": {
-      "localized": true
-    }
-  },
   "attributes": {
     "title": {
       "type": "string",
-      "required": true,
-      "pluginOptions": {
-        "i18n": {
-          "localized": true
-        }
-      }
+      "required": true
     },
     "image": {
       "type": "media",
       "multiple": false,
       "allowedTypes": ["images"],
-      "required": true,
-      "pluginOptions": {
-        "i18n": {
-          "localized": false
-        }
-      }
+      "required": true
     },
     "category": {
       "type": "enumeration",
@@ -44,21 +29,16 @@
         "Keberangkatan",
         "Kunjungan",
         "Lainnya"
-      ],
-      "pluginOptions": {
-        "i18n": {
-          "localized": false
-        }
-      }
+      ]
     },
     "displayOrder": {
       "type": "integer",
-      "default": 0,
-      "pluginOptions": {
-        "i18n": {
-          "localized": false
-        }
-      }
+      "default": 0
+    },
+    "isActive": {
+      "type": "boolean",
+      "required": true,
+      "default": true
     }
   }
 }
