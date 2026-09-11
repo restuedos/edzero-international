@@ -32,7 +32,7 @@ export function TestimonialCard({
         className={cn(
           "h-8 w-8",
           centered && "mx-auto",
-          isInverse ? "text-red-300/80" : "text-primary/70",
+          isInverse ? "text-primary-soft/80" : "text-primary/70",
         )}
       />
       {photoUrl ? (

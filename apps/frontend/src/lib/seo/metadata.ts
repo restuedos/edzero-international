@@ -20,7 +20,7 @@ export async function createPageMetadata({
     ? title
     : `${title} | ${settings.companyName}`;
   const metaDescription =
-    description || settings.companyDescription || "LPK IJEF CORP - Bridging Indonesia to Japan";
+    description || settings.companyDescription || "EDZero International - From Zero to Global Career";
 
   const imageUrl = image.startsWith("http") ? image : `${siteUrl}${image}`;
 
@@ -28,6 +28,7 @@ export async function createPageMetadata({
     title: fullTitle,
     description: metaDescription,
     metadataBase: new URL(siteUrl),
+    manifest: "/site.webmanifest",
     alternates: {
       canonical: `${siteUrl}${path}`,
     },

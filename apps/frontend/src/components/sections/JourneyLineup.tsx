@@ -61,7 +61,7 @@ export function JourneyLineup({ steps, description }: JourneyLineupProps) {
             className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl"
           >
             {journey.title}
-            <span className="block text-red-200">{journey.titleAccent}</span>
+            <span className="block text-primary-soft">{journey.titleAccent}</span>
           </CoverRevealTitle>
           <p className="mt-6 text-lg leading-8 text-white/75">
             {description?.trim() || t.services.description}
@@ -82,7 +82,7 @@ export function JourneyLineup({ steps, description }: JourneyLineupProps) {
                       onClick={() => setSelected(item)}
                       className="group flex min-h-[10.5rem] min-w-0 flex-1 flex-col items-center rounded-2xl border border-white/10 bg-white/5 px-3 py-5 transition-all hover:-translate-y-1 hover:border-primary/50 hover:bg-white/10 hover:shadow-lg hover:shadow-primary/10 sm:min-h-[11rem] sm:px-4 sm:py-6"
                     >
-                      <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/10 text-red-200 transition-colors group-hover:bg-primary group-hover:text-white">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/10 text-primary-soft transition-colors group-hover:bg-primary group-hover:text-white">
                         <Icon className="h-5 w-5" />
                       </span>
                       <span className="mt-3 text-[10px] font-bold uppercase tracking-widest text-white/45">
@@ -109,7 +109,7 @@ export function JourneyLineup({ steps, description }: JourneyLineupProps) {
           </div>
 
           <div className="mt-8 text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-red-300">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-soft">
               {journey.eyebrow}
             </p>
             <p className="mt-2 font-display text-xl font-bold text-white sm:text-2xl">

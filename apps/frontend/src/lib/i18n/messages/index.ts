@@ -91,7 +91,7 @@ export type Messages = {
       title: string;
       points: string[];
     };
-    whyIjef: {
+    whyEdzero: {
       eyebrow: string;
       title: string;
       description: string;
@@ -252,7 +252,7 @@ export const idMessages: Messages = {
     contact: "Kontak",
     tagline: "Tagline",
     taglineBody: "Bangun masa depan global, mulai dari hari ini.",
-    copyright: "LPK IJEF CORP",
+    copyright: "EDZero International",
     whatsapp: "WhatsApp",
   },
   common: {
@@ -262,7 +262,7 @@ export const idMessages: Messages = {
     close: "Tutup",
     search: "Cari",
     backToNews: "Kembali ke Berita",
-    editorial: "IJEF Editorial",
+    editorial: "Redaksi EDZero",
     visitWebsite: "Kunjungi Website",
     scroll: "Scroll",
     phone: "Telepon",
@@ -272,7 +272,7 @@ export const idMessages: Messages = {
     previous: "Sebelumnya",
     next: "Berikutnya",
     goToSlide: "Buka slide {index}",
-    defaultBannerLabel: "Banner IJEF",
+    defaultBannerLabel: "Banner EDZero",
   },
   preview: {
     modeLabel: "Mode pratinjau.",
@@ -292,8 +292,8 @@ export const idMessages: Messages = {
   },
   home: {
     hero: {
-      brand: "International Japan Eco-Future Corp",
-      defaultTitle: "Bridging Indonesia to Japan",
+      brand: "EDZero International",
+      defaultTitle: "Dari Nol ke Karier Global",
       defaultSubtitle:
         "Pelatihan bahasa & budaya Jepang, study abroad, dan penempatan kerja profesional.",
       defaultButton: "Lihat Program",
@@ -303,9 +303,9 @@ export const idMessages: Messages = {
       tags: ["Training", "Study", "Career"],
     },
     about: {
-      eyebrow: "About IJEF",
+      eyebrow: "Tentang EDZero",
       title: "Tentang",
-      titleAccent: "LPK IJEF CORP",
+      titleAccent: "EDZero International",
       vision: "Visi",
       mission: "Misi",
       visionText:
@@ -321,7 +321,7 @@ export const idMessages: Messages = {
       eyebrow: "Service Lineup",
       title: "Dukungan total dari pelatihan",
       titleAccent: "hingga sukses di Jepang",
-      clickHint: "Klik setiap langkah untuk melihat detail layanan IJEF.",
+      clickHint: "Klik setiap langkah untuk melihat detail layanan EDZero.",
       steps: [
         {
           step: "01",
@@ -330,7 +330,7 @@ export const idMessages: Messages = {
           description: "Bahasa & budaya Jepang dari nol hingga siap kerja.",
           detailTitle: "Pelatihan Bahasa & Budaya Jepang",
           detailBody:
-            "Program pelatihan bahasa Jepang dari level dasar hingga siap kerja dan kuliah. Materi budaya, etika kerja, dan simulasi kehidupan di Jepang disertakan dalam kurikulum IJEF.",
+            "Program pelatihan bahasa Jepang dari level dasar hingga siap kerja dan kuliah. Materi budaya, etika kerja, dan simulasi kehidupan di Jepang disertakan dalam kurikulum EDZero.",
         },
         {
           step: "02",
@@ -339,7 +339,7 @@ export const idMessages: Messages = {
           description: "Job matching dan wawancara dengan perusahaan mitra Jepang.",
           detailTitle: "Seleksi & Job Matching",
           detailBody:
-            "Tim IJEF mencocokkan kandidat dengan perusahaan mitra di Jepang melalui proses seleksi, wawancara, dan persiapan dokumen yang terstruktur.",
+            "Tim EDZero mencocokkan kandidat dengan perusahaan mitra di Jepang melalui proses seleksi, wawancara, dan persiapan dokumen yang terstruktur.",
         },
         {
           step: "03",
@@ -364,7 +364,7 @@ export const idMessages: Messages = {
           label: "Alumni",
           title: "Sukses",
           description: "Monitoring jangka panjang dan pengembangan karier alumni.",
-          detailTitle: "Program Alumni IJEF",
+          detailTitle: "Program Alumni EDZero",
           detailBody:
             "Monitoring jangka panjang dan pengembangan karier alumni di Jepang, termasuk konsultasi lanjutan dan peluang upskilling.",
         },
@@ -379,9 +379,9 @@ export const idMessages: Messages = {
         "Negara indah dengan jutaan budaya untuk dijelajahi",
       ],
     },
-    whyIjef: {
-      eyebrow: "Why IJEF",
-      title: "Mengapa Memilih IJEF?",
+    whyEdzero: {
+      eyebrow: "Why EDZero",
+      title: "Mengapa Memilih EDZero?",
       description:
         "Legalitas resmi, program unik, dan pendampingan menyeluruh dari seleksi hingga alumni di Jepang.",
       points: [
@@ -397,14 +397,14 @@ export const idMessages: Messages = {
     programs: {
       eyebrow: "Program",
       title: "Program Unggulan",
-      titleAccent: "IJEF CORP",
+      titleAccent: "EDZero International",
       description:
         "Program pelatihan dan penempatan yang disesuaikan dengan kebutuhan karier dan pendidikan di Jepang.",
       viewDetail: "Lihat Detail",
     },
     stats: {
       eyebrow: "Achievement",
-      title: "IJEF dalam Angka",
+      title: "EDZero dalam Angka",
       items: [
         { value: "10+", label: "Tahun Pengalaman" },
         { value: "500+", label: "Alumni di Jepang" },
@@ -445,7 +445,7 @@ export const idMessages: Messages = {
     cta: {
       eyebrow: "Contact",
       title: "Bangun masa depan global, mulai dari hari ini!",
-      description: "Konsultasikan rencana kerja, kuliah, atau magang di Jepang bersama tim IJEF.",
+      description: "Konsultasikan rencana kerja, kuliah, atau magang di Jepang bersama tim EDZero.",
       consult: "Konsultasi Gratis",
       explore: "Jelajahi Program",
     },
@@ -472,7 +472,7 @@ export const idMessages: Messages = {
   },
   services: {
     eyebrow: "Services",
-    title: "Layanan IJEF",
+    title: "Layanan EDZero",
     description: "Solusi terintegrasi dari pelatihan bahasa hingga penempatan kerja di Jepang.",
     items: [
       {
@@ -491,13 +491,13 @@ export const idMessages: Messages = {
   },
   partners: {
     eyebrow: "Partners",
-    title: "Mitra IJEF",
+    title: "Mitra EDZero",
     description: "Jaringan perusahaan, universitas, dan institusi pendidikan di Indonesia dan Jepang.",
   },
   news: {
     eyebrow: "News",
     title: "Berita & Artikel",
-    description: "Update program, kegiatan, dan informasi resmi dari LPK IJEF CORP.",
+    description: "Update program, kegiatan, dan informasi resmi dari EDZero International.",
     searchPlaceholder: "Cari berita...",
     categoryLabel: "Kategori",
     allCategories: "Semua",
@@ -514,7 +514,7 @@ export const idMessages: Messages = {
   contact: {
     eyebrow: "Contact",
     title: "Hubungi Kami",
-    description: "Konsultasikan program kerja, kuliah, atau magang di Jepang bersama tim IJEF.",
+    description: "Konsultasikan program kerja, kuliah, atau magang di Jepang bersama tim EDZero.",
     infoTitle: "Informasi Kontak",
     formTitle: "Formulir Kontak",
     mapsPlaceholder: "Google Maps embed dapat dikonfigurasi melalui Strapi CMS.",
@@ -539,21 +539,21 @@ export const idMessages: Messages = {
       messageMax: "Pesan terlalu panjang.",
       rateLimited: "Terlalu banyak percobaan. Silakan coba lagi dalam 1 menit.",
       submitFailed: "Gagal menyimpan pesan. Silakan coba lagi atau hubungi kami langsung.",
-      submitSuccess: "Terima kasih! Pesan Anda telah diterima. Tim IJEF akan menghubungi Anda segera.",
+      submitSuccess: "Terima kasih! Pesan Anda telah diterima. Tim EDZero akan menghubungi Anda segera.",
       botDetected: "Pengiriman formulir ditolak.",
       captchaRequired: "Verifikasi CAPTCHA diperlukan. Silakan coba lagi.",
     },
   },
   program: {
     consult: "Konsultasi Program",
-    noContent: "Hubungi tim IJEF untuk informasi lengkap mengenai program",
+    noContent: "Hubungi tim EDZero untuk informasi lengkap mengenai program",
     backToPrograms: "Kembali ke Program",
   },
   fallback: {
     companyDescription:
-      "Lembaga resmi pelatihan bahasa & budaya Jepang sekaligus pengiriman tenaga kerja, mahasiswa, dan profesional ke Jepang. Bridging Indonesia to Japan – Training • Study • Career.",
+      "LPK resmi untuk pelatihan bahasa & budaya Jepang serta penyaluran tenaga kerja, mahasiswa, dan profesional ke Jepang. Dari Nol ke Karier Global – Training • Study • Career.",
     banner: {
-      title: "Bridging Indonesia to Japan",
+      title: "Dari Nol ke Karier Global",
       subtitle:
         "Pelatihan bahasa & budaya Jepang, study abroad, dan penempatan kerja profesional.",
       buttonLabel: "Lihat Program",
@@ -586,7 +586,7 @@ export const idMessages: Messages = {
       {
         title: "Kerja + Kuliah D3 Sastra Jepang",
         slug: "kerja-kuliah-d3-sastra-jepang",
-        excerpt: "Program unggulan IJEF: bekerja di Jepang sambil menempuh D3 Sastra Jepang.",
+        excerpt: "Program unggulan EDZero: bekerja di Jepang sambil menempuh D3 Sastra Jepang.",
         category: "Kerja + Kuliah D3",
       },
     ],
@@ -598,7 +598,7 @@ export const idMessages: Messages = {
         category: "tips",
       },
       {
-        title: "Alur Program Tokutei Ginou IJEF",
+        title: "Alur Program Tokutei Ginou EDZero",
         slug: "alur-program-tokutei-ginou",
         excerpt: "Dari pendaftaran hingga keberangkatan ke Jepang.",
         category: "program",
@@ -621,13 +621,13 @@ export const idMessages: Messages = {
         name: "Mitra Perusahaan Jepang",
         company: "Partner TSK",
         content:
-          "Kami puas dengan kualitas peserta IJEF dari segi attitude, bahasa Jepang, dan skill kerja.",
+          "Kami puas dengan kualitas peserta EDZero dari segi attitude, bahasa Jepang, dan skill kerja.",
       },
       {
         name: "Supervisor Jepang",
         company: "Perusahaan Mitra",
         content:
-          "Peserta IJEF memiliki sikap yang baik dan cepat beradaptasi di lingkungan kerja Jepang.",
+          "Peserta EDZero memiliki sikap yang baik dan cepat beradaptasi di lingkungan kerja Jepang.",
       },
     ],
     teams: [
@@ -651,13 +651,13 @@ export const idMessages: Messages = {
       },
       {
         name: "Kodama Yuki",
-        position: "Brand Ambassador of IJEF CORP",
+        position: "Brand Ambassador of EDZero International",
         department: "Japan Team",
         country: "Japan",
       },
       {
         name: "Kokubo Yukako",
-        position: "IJEF CORP Japan Director",
+        position: "EDZero International Japan Director",
         department: "Japan Team",
         country: "Japan",
       },
@@ -681,7 +681,7 @@ export const enMessages: Messages = {
     contact: "Contact",
     tagline: "Tagline",
     taglineBody: "Build your global future, starting today.",
-    copyright: "LPK IJEF CORP",
+    copyright: "EDZero International",
     whatsapp: "WhatsApp",
   },
   common: {
@@ -691,7 +691,7 @@ export const enMessages: Messages = {
     close: "Close",
     search: "Search",
     backToNews: "Back to News",
-    editorial: "IJEF Editorial",
+    editorial: "EDZero Editorial",
     visitWebsite: "Visit Website",
     scroll: "Scroll",
     phone: "Phone",
@@ -701,7 +701,7 @@ export const enMessages: Messages = {
     previous: "Previous",
     next: "Next",
     goToSlide: "Go to slide {index}",
-    defaultBannerLabel: "IJEF banner",
+    defaultBannerLabel: "EDZero banner",
   },
   preview: {
     modeLabel: "Preview mode.",
@@ -721,8 +721,8 @@ export const enMessages: Messages = {
   },
   home: {
     hero: {
-      brand: "International Japan Eco-Future Corp",
-      defaultTitle: "Bridging Indonesia to Japan",
+      brand: "EDZero International",
+      defaultTitle: "From Zero to Global Career",
       defaultSubtitle:
         "Japanese language & culture training, study abroad, and professional job placement.",
       defaultButton: "View Programs",
@@ -732,9 +732,9 @@ export const enMessages: Messages = {
       tags: ["Training", "Study", "Career"],
     },
     about: {
-      eyebrow: "About IJEF",
+      eyebrow: "About EDZero",
       title: "About",
-      titleAccent: "LPK IJEF CORP",
+      titleAccent: "EDZero International",
       vision: "Vision",
       mission: "Mission",
       visionText:
@@ -750,7 +750,7 @@ export const enMessages: Messages = {
       eyebrow: "Service Lineup",
       title: "Total support from training",
       titleAccent: "to success in Japan",
-      clickHint: "Click each step to see IJEF service details.",
+      clickHint: "Click each step to see EDZero service details.",
       steps: [
         {
           step: "01",
@@ -793,9 +793,9 @@ export const enMessages: Messages = {
         "A beautiful country with rich culture to explore",
       ],
     },
-    whyIjef: {
-      eyebrow: "Why IJEF",
-      title: "Why Choose IJEF?",
+    whyEdzero: {
+      eyebrow: "Why EDZero",
+      title: "Why Choose EDZero?",
       description:
         "Official credentials, unique programs, and full support from selection to alumni in Japan.",
       points: [
@@ -811,14 +811,14 @@ export const enMessages: Messages = {
     programs: {
       eyebrow: "Programs",
       title: "Featured Programs",
-      titleAccent: "IJEF CORP",
+      titleAccent: "EDZero International",
       description:
         "Training and placement programs tailored to career and education needs in Japan.",
       viewDetail: "View Details",
     },
     stats: {
       eyebrow: "Achievement",
-      title: "IJEF in Numbers",
+      title: "EDZero in Numbers",
       items: [
         { value: "10+", label: "Years of Experience" },
         { value: "500+", label: "Alumni in Japan" },
@@ -858,7 +858,7 @@ export const enMessages: Messages = {
     cta: {
       eyebrow: "Contact",
       title: "Build your global future, starting today!",
-      description: "Consult your work, study, or internship plans in Japan with the IJEF team.",
+      description: "Consult your work, study, or internship plans in Japan with the EDZero team.",
       consult: "Free Consultation",
       explore: "Explore Programs",
     },
@@ -885,7 +885,7 @@ export const enMessages: Messages = {
   },
   services: {
     eyebrow: "Services",
-    title: "IJEF Services",
+    title: "EDZero Services",
     description: "Integrated solutions from language training to job placement in Japan.",
     items: [
       {
@@ -904,13 +904,13 @@ export const enMessages: Messages = {
   },
   partners: {
     eyebrow: "Partners",
-    title: "IJEF Partners",
+    title: "EDZero Partners",
     description: "Network of companies, universities, and institutions in Indonesia and Japan.",
   },
   news: {
     eyebrow: "News",
     title: "News & Articles",
-    description: "Program updates, activities, and official news from LPK IJEF CORP.",
+    description: "Program updates, activities, and official news from EDZero International.",
     searchPlaceholder: "Search news...",
     categoryLabel: "Category",
     allCategories: "All",
@@ -927,7 +927,7 @@ export const enMessages: Messages = {
   contact: {
     eyebrow: "Contact",
     title: "Contact Us",
-    description: "Consult work, study, or internship programs in Japan with the IJEF team.",
+    description: "Consult work, study, or internship programs in Japan with the EDZero team.",
     infoTitle: "Contact Information",
     formTitle: "Contact Form",
     mapsPlaceholder: "Google Maps embed can be configured via Strapi CMS.",
@@ -952,21 +952,21 @@ export const enMessages: Messages = {
       messageMax: "Message is too long.",
       rateLimited: "Too many attempts. Please try again in 1 minute.",
       submitFailed: "Failed to save your message. Please try again or contact us directly.",
-      submitSuccess: "Thank you! Your message has been received. The IJEF team will contact you soon.",
+      submitSuccess: "Thank you! Your message has been received. The EDZero team will contact you soon.",
       botDetected: "Form submission was rejected.",
       captchaRequired: "CAPTCHA verification is required. Please try again.",
     },
   },
   program: {
     consult: "Program Consultation",
-    noContent: "Contact the IJEF team for full information about the program",
+    noContent: "Contact the EDZero team for full information about the program",
     backToPrograms: "Back to Programs",
   },
   fallback: {
     companyDescription:
-      "Official Japanese language & culture training institution and placement of workers, students, and professionals to Japan. Bridging Indonesia to Japan – Training • Study • Career.",
+      "Official LPK for Japanese language & culture training and placement of workers, students, and professionals to Japan. From Zero to Global Career – Training • Study • Career.",
     banner: {
-      title: "Bridging Indonesia to Japan",
+      title: "From Zero to Global Career",
       subtitle:
         "Japanese language & culture training, study abroad, and professional job placement.",
       buttonLabel: "View Programs",
@@ -999,7 +999,7 @@ export const enMessages: Messages = {
       {
         title: "Work + D3 Japanese Literature",
         slug: "kerja-kuliah-d3-sastra-jepang",
-        excerpt: "IJEF flagship: work in Japan while pursuing D3 Japanese Literature.",
+        excerpt: "EDZero flagship: work in Japan while pursuing D3 Japanese Literature.",
         category: "Work + Study D3",
       },
     ],
@@ -1011,7 +1011,7 @@ export const enMessages: Messages = {
         category: "tips",
       },
       {
-        title: "IJEF Tokutei Ginou Program Flow",
+        title: "EDZero Tokutei Ginou Program Flow",
         slug: "alur-program-tokutei-ginou",
         excerpt: "From registration to departure to Japan.",
         category: "program",
@@ -1033,13 +1033,13 @@ export const enMessages: Messages = {
         name: "Japanese Company Partner",
         company: "TSK Partner",
         content:
-          "We are satisfied with IJEF participants' attitude, Japanese language, and work skills.",
+          "We are satisfied with EDZero participants' attitude, Japanese language, and work skills.",
       },
       {
         name: "Japanese Supervisor",
         company: "Partner Company",
         content:
-          "IJEF participants have good attitudes and adapt quickly to the Japanese workplace.",
+          "EDZero participants have good attitudes and adapt quickly to the Japanese workplace.",
       },
     ],
     teams: [
@@ -1063,13 +1063,13 @@ export const enMessages: Messages = {
       },
       {
         name: "Kodama Yuki",
-        position: "Brand Ambassador of IJEF CORP",
+        position: "Brand Ambassador of EDZero International",
         department: "Japan Team",
         country: "Japan",
       },
       {
         name: "Kokubo Yukako",
-        position: "IJEF CORP Japan Director",
+        position: "EDZero International Japan Director",
         department: "Japan Team",
         country: "Japan",
       },
@@ -1093,7 +1093,7 @@ export const jaMessages: Messages = {
     contact: "お問い合わせ",
     tagline: "タグライン",
     taglineBody: "グローバルな未来を、今日から築く。",
-    copyright: "LPK IJEF CORP",
+    copyright: "EDZero International",
     whatsapp: "WhatsApp",
   },
   common: {
@@ -1103,7 +1103,7 @@ export const jaMessages: Messages = {
     close: "閉じる",
     search: "検索",
     backToNews: "ニュースに戻る",
-    editorial: "IJEF Editorial",
+    editorial: "EDZero編集部",
     visitWebsite: "ウェブサイトを見る",
     scroll: "Scroll",
     phone: "電話",
@@ -1113,7 +1113,7 @@ export const jaMessages: Messages = {
     previous: "前へ",
     next: "次へ",
     goToSlide: "スライド {index} へ",
-    defaultBannerLabel: "IJEFバナー",
+    defaultBannerLabel: "EDZeroバナー",
   },
   preview: {
     modeLabel: "プレビューモード。",
@@ -1133,8 +1133,8 @@ export const jaMessages: Messages = {
   },
   home: {
     hero: {
-      brand: "International Japan Eco-Future Corp",
-      defaultTitle: "Bridging Indonesia to Japan",
+      brand: "EDZero International",
+      defaultTitle: "ゼロからグローバルキャリアへ",
       defaultSubtitle:
         "日本語・日本文化研修、留学、そしてプロフェッショナルな就職支援。",
       defaultButton: "プログラムを見る",
@@ -1144,9 +1144,9 @@ export const jaMessages: Messages = {
       tags: ["Training", "Study", "Career"],
     },
     about: {
-      eyebrow: "About IJEF",
+      eyebrow: "EDZeroについて",
       title: "会社概要",
-      titleAccent: "LPK IJEF CORP",
+      titleAccent: "EDZero International",
       vision: "ビジョン",
       mission: "ミッション",
       visionText:
@@ -1162,7 +1162,7 @@ export const jaMessages: Messages = {
       eyebrow: "Service Lineup",
       title: "研修から",
       titleAccent: "日本での成功までトータルサポート",
-      clickHint: "各ステップをクリックしてIJEFのサービス詳細をご覧ください。",
+      clickHint: "各ステップをクリックしてEDZeroのサービス詳細をご覧ください。",
       steps: [
         {
           step: "01",
@@ -1205,9 +1205,9 @@ export const jaMessages: Messages = {
         "豊かな文化を持つ美しい国",
       ],
     },
-    whyIjef: {
-      eyebrow: "Why IJEF",
-      title: "なぜIJEF？",
+    whyEdzero: {
+      eyebrow: "Why EDZero",
+      title: "なぜEDZero？",
       description:
         "正式な資格、独自プログラム、選考から日本でのフォローまでの完全サポート。",
       points: [
@@ -1223,13 +1223,13 @@ export const jaMessages: Messages = {
     programs: {
       eyebrow: "プログラム",
       title: "おすすめプログラム",
-      titleAccent: "IJEF CORP",
+      titleAccent: "EDZero International",
       description: "日本でのキャリアと教育ニーズに合わせた研修・就労プログラム。",
       viewDetail: "詳細を見る",
     },
     stats: {
       eyebrow: "Achievement",
-      title: "数字で見るIJEF",
+      title: "数字で見るEDZero",
       items: [
         { value: "10+", label: "年の実績" },
         { value: "500+", label: "日本の卒業生" },
@@ -1269,7 +1269,7 @@ export const jaMessages: Messages = {
     cta: {
       eyebrow: "Contact",
       title: "グローバルな未来を、今日から築く！",
-      description: "日本での就労・留学・インターンについてIJEFチームにご相談ください。",
+      description: "日本での就労・留学・インターンについてEDZeroチームにご相談ください。",
       consult: "無料相談",
       explore: "プログラムを見る",
     },
@@ -1296,7 +1296,7 @@ export const jaMessages: Messages = {
   },
   services: {
     eyebrow: "Services",
-    title: "IJEFのサービス",
+    title: "EDZeroのサービス",
     description: "語学研修から日本就労までの統合ソリューション。",
     items: [
       {
@@ -1315,13 +1315,13 @@ export const jaMessages: Messages = {
   },
   partners: {
     eyebrow: "Partners",
-    title: "IJEFのパートナー",
+    title: "EDZeroのパートナー",
     description: "インドネシアと日本の企業・大学・教育機関のネットワーク。",
   },
   news: {
     eyebrow: "News",
     title: "ニュース・記事",
-    description: "LPK IJEF CORPのプログラム更新、活動、公式情報。",
+    description: "EDZero Internationalのプログラム更新、活動、公式情報。",
     searchPlaceholder: "ニュースを検索...",
     categoryLabel: "カテゴリー",
     allCategories: "すべて",
@@ -1338,7 +1338,7 @@ export const jaMessages: Messages = {
   contact: {
     eyebrow: "Contact",
     title: "お問い合わせ",
-    description: "日本での就労・留学・インターンについてIJEFチームにご相談ください。",
+    description: "日本での就労・留学・インターンについてEDZeroチームにご相談ください。",
     infoTitle: "連絡先情報",
     formTitle: "お問い合わせフォーム",
     mapsPlaceholder: "Google MapsはStrapi CMSで設定できます。",
@@ -1363,21 +1363,21 @@ export const jaMessages: Messages = {
       messageMax: "メッセージが長すぎます。",
       rateLimited: "試行回数が多すぎます。1分後にもう一度お試しください。",
       submitFailed: "送信に失敗しました。再度お試しいただくか、直接お問い合わせください。",
-      submitSuccess: "ありがとうございます。メッセージを受け付けました。IJEFチームから折り返しご連絡します。",
+      submitSuccess: "ありがとうございます。メッセージを受け付けました。EDZeroチームから折り返しご連絡します。",
       botDetected: "フォームの送信は拒否されました。",
       captchaRequired: "CAPTCHA認証が必要です。もう一度お試しください。",
     },
   },
   program: {
     consult: "プログラム相談",
-    noContent: "プログラムの詳細はIJEFチームにお問い合わせください",
+    noContent: "プログラムの詳細はEDZeroチームにお問い合わせください",
     backToPrograms: "プログラムに戻る",
   },
   fallback: {
     companyDescription:
-      "日本語・日本文化の公式研修機関であり、労働者・学生・専門家の日本派遣を行う。Bridging Indonesia to Japan – Training • Study • Career.",
+      "日本語・日本文化の公式研修機関（LPK）であり、労働者・学生・専門家の日本派遣を行う。ゼロからグローバルキャリアへ – Training • Study • Career.",
     banner: {
-      title: "Bridging Indonesia to Japan",
+      title: "ゼロからグローバルキャリアへ",
       subtitle: "日本語・日本文化研修、留学、そしてプロフェッショナルな就職支援。",
       buttonLabel: "プログラムを見る",
     },
@@ -1442,12 +1442,12 @@ export const jaMessages: Messages = {
       {
         name: "日本企業パートナー",
         company: "TSKパートナー",
-        content: "IJEFの参加者の態度、日本語、スキルに満足しています。",
+        content: "EDZeroの参加者の態度、日本語、スキルに満足しています。",
       },
       {
         name: "日本の監督者",
         company: "パートナー企業",
-        content: "IJEFの参加者は適応が早く、良い態度を持っています。",
+        content: "EDZeroの参加者は適応が早く、良い態度を持っています。",
       },
     ],
     teams: [
@@ -1471,13 +1471,13 @@ export const jaMessages: Messages = {
       },
       {
         name: "Kodama Yuki",
-        position: "IJEF CORP ブランドアンバサダー",
+        position: "EDZero International ブランドアンバサダー",
         department: "Japan Team",
         country: "Japan",
       },
       {
         name: "Kokubo Yukako",
-        position: "IJEF CORP 日本ディレクター",
+        position: "EDZero International 日本ディレクター",
         department: "Japan Team",
         country: "Japan",
       },

@@ -4,7 +4,7 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 export async function generateMetadata() {
   return createPageMetadata({
     title: "Tentang Kami",
-    description: "Profil, visi, misi, founder, dan tim LPK IJEF CORP.",
+    description: "Profil, visi, misi, founder, dan tim EDZero International.",
     path: "/about",
   });
 }

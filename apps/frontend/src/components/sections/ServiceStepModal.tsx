@@ -59,7 +59,7 @@ export function ServiceStepModal({ step, onClose }: ServiceStepModalProps) {
 
           <div className="flex flex-col p-6 pr-14 pt-8 sm:p-8 sm:pr-16 sm:pt-10">
             <div className="inline-flex items-center gap-2 rounded-full bg-secondary px-4 py-2 text-sm font-semibold text-white">
-              <activeStep.icon className="h-4 w-4 text-red-300" />
+              <activeStep.icon className="h-4 w-4 text-primary-soft" />
               {activeStep.title}
             </div>
 

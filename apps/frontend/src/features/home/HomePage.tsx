@@ -8,7 +8,7 @@ import { NewsSection } from "@/components/sections/NewsSection";
 import { PartnersSection } from "@/components/sections/PartnersSection";
 import { StatsSection } from "@/components/sections/StatsSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
-import { WhyIjefSection } from "@/components/sections/WhyIjefSection";
+import { WhyEdzeroSection } from "@/components/sections/WhyEdzeroSection";
 import { WhyJapanSection } from "@/components/sections/WhyJapanSection";
 import { getArticles } from "@/lib/api/articles";
 import { getActiveBanners, getHeroBanner } from "@/lib/api/banners";
@@ -40,7 +40,7 @@ export async function HomePage() {
       <AboutIntroSection settings={settings} />
       <JourneySection />
       <WhyJapanSection />
-      <WhyIjefSection settings={settings} />
+      <WhyEdzeroSection settings={settings} />
       <ProgramsSection programs={programs} />
       <StatsSection />
       <PartnersSection partners={partners} />

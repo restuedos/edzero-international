@@ -40,7 +40,7 @@ export function CTASection({ settings }: CTASectionProps) {
 
   return (
     <section className="section-dark relative py-20 sm:py-24">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(220,38,38,0.25),transparent_50%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(224,0,0,0.28),transparent_50%)]" />
       <Container className="relative">
         <InViewSlideUp>
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
@@ -97,7 +97,7 @@ export function CTASection({ settings }: CTASectionProps) {
                         rel={item.href.startsWith("http") ? "noreferrer" : undefined}
                         className="border-l-2 border-primary/60 pl-4 transition-colors hover:border-primary"
                       >
-                        <Icon className="h-5 w-5 text-red-300" />
+                        <Icon className="h-5 w-5 text-primary-soft" />
                         <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-white/45">
                           {item.label}
                         </p>

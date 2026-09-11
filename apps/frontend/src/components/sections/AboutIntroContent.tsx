@@ -20,7 +20,7 @@ interface AboutIntroContentProps {
 
 const FALLBACK_GALLERY = [
   { src: STOCK_IMAGES.about.main, alt: "Pelatihan bahasa Jepang" },
-  { src: STOCK_IMAGES.about.team, alt: "Tim IJEF" },
+  { src: STOCK_IMAGES.about.team, alt: "Tim EDZero" },
   { src: STOCK_IMAGES.about.japan, alt: "Kehidupan di Jepang" },
   { src: STOCK_IMAGES.about.training, alt: "Persiapan karier" },
 ];
@@ -48,7 +48,7 @@ export function AboutIntroContent({ settings, galleries = [] }: AboutIntroConten
 
   return (
     <>
-      <section id="about-ijef" className="section-padding scroll-mt-24 overflow-x-hidden">
+      <section id="about-edzero" className="section-padding scroll-mt-24 overflow-x-hidden">
         <Container>
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <InViewSlideUp className="lg:col-span-5">
@@ -75,7 +75,7 @@ export function AboutIntroContent({ settings, galleries = [] }: AboutIntroConten
             <InViewSlideUp className="lg:col-span-7" delay={0.1}>
               <div className="grid gap-6 sm:grid-cols-2">
                 <div className="relative overflow-hidden rounded-[2rem] border border-border bg-secondary p-8 text-secondary-foreground sm:p-10">
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-red-300">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-soft">
                     {about.vision}
                   </p>
                   <p className="mt-4 text-lg font-medium leading-8">{visionText}</p>

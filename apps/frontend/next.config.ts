@@ -32,10 +32,10 @@ const imageHostnames = hostnamesFromEnv(
   process.env.STRAPI_API_URL,
   process.env.NEXT_PUBLIC_STRAPI_URL,
   mediaUrl,
-  "https://cms.ijefcorp.test",
-  "https://s3.ijefcorp.test",
-  "https://cms.ijefcorp.id",
-  "https://s3.ijefcorp.id",
+  "https://cms.edzero.test",
+  "https://s3.edzero.test",
+  "https://cms.edzero.co.id",
+  "https://s3.edzero.co.id",
 );
 
 const nextConfig: NextConfig = {

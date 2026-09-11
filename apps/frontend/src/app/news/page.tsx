@@ -4,7 +4,7 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 export async function generateMetadata() {
   return createPageMetadata({
     title: "Berita",
-    description: "Berita dan artikel resmi LPK IJEF CORP.",
+    description: "Berita dan artikel resmi EDZero International.",
     path: "/news",
   });
 }

@@ -97,7 +97,7 @@ export function Navbar({ previewMode = false }: NavbarProps) {
         {previewMode ? (
           <div className="flex shrink-0 items-center opacity-50">
             <Image
-              src={BRAND.logoOnly}
+              src={transparent ? BRAND.logoOnlyOnDark : BRAND.logoOnly}
               alt={BRAND.name}
               width={48}
               height={48}
@@ -105,7 +105,7 @@ export function Navbar({ previewMode = false }: NavbarProps) {
               priority
             />
             <Image
-              src={BRAND.logoFull}
+              src={transparent ? BRAND.logoFullOnDark : BRAND.logoFull}
               alt={BRAND.name}
               width={220}
               height={72}
@@ -116,25 +116,19 @@ export function Navbar({ previewMode = false }: NavbarProps) {
         ) : (
           <Link href="/" className="flex shrink-0 items-center">
             <Image
-              src={BRAND.logoOnly}
+              src={transparent ? BRAND.logoOnlyOnDark : BRAND.logoOnly}
               alt={BRAND.name}
               width={48}
               height={48}
-              className={cn(
-                "h-10 w-10 object-contain sm:hidden",
-                transparent && "brightness-0 invert",
-              )}
+              className="h-10 w-10 object-contain sm:hidden"
               priority
             />
             <Image
-              src={BRAND.logoFull}
+              src={transparent ? BRAND.logoFullOnDark : BRAND.logoFull}
               alt={BRAND.name}
               width={220}
               height={72}
-              className={cn(
-                "hidden h-14 w-auto object-contain sm:block",
-                transparent && "brightness-0 invert",
-              )}
+              className="hidden h-14 w-auto object-contain sm:block"
               priority
             />
           </Link>

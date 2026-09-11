@@ -102,7 +102,7 @@ export interface GlobalSettings {
   serviceLineupDescription?: string | null;
   visionText?: string | null;
   missionItems?: MissionItem[] | null;
-  whyIjefDescription?: string | null;
+  whyEdzeroDescription?: string | null;
   joinUsTitle?: string | null;
   joinUsSubtitle?: string | null;
   address?: string | null;
@@ -133,7 +133,7 @@ export interface ServiceStep {
 
 export interface HomeHighlight {
   key: string;
-  section: "Why Japan" | "Why IJEF" | "Services Page";
+  section: "Why Japan" | "Why EDZero" | "Services Page";
   title?: string | null;
   content: string;
   icon?: string | null;

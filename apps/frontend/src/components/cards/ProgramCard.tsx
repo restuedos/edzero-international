@@ -53,7 +53,7 @@ export function ProgramCard({ program, index, variant = "default", onSelect }: P
       <Badge
         className={cn(
           "mt-4",
-          isFeatured && "bg-primary/20 text-red-100 hover:bg-primary/30",
+          isFeatured && "bg-primary/20 text-primary-soft hover:bg-primary/30",
         )}
       >
         {program.category}
@@ -85,7 +85,7 @@ export function ProgramCard({ program, index, variant = "default", onSelect }: P
         className={cn(
           "mt-6 inline-flex items-center gap-2 text-sm font-semibold transition-colors",
           isFeatured
-            ? "text-red-200 hover:text-white"
+            ? "text-primary-soft hover:text-white"
             : "text-primary hover:text-primary/80",
         )}
       >

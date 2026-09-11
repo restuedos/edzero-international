@@ -6,6 +6,7 @@ import { I18nProvider } from "@/components/i18n/I18nProvider";
 import { PreviewHashScroll } from "@/components/preview/PreviewHashScroll";
 import { PreviewBanner } from "@/components/preview/PreviewBanner";
 import { StrapiLivePreview } from "@/components/preview/StrapiLivePreview";
+import { OrganizationJsonLd } from "@/components/seo/OrganizationJsonLd";
 import { getGlobalSettings } from "@/lib/api/settings";
 import { getRequestLocale } from "@/lib/i18n/get-locale";
 import { isPreviewSessionActive } from "@/lib/preview-context";
@@ -24,9 +25,9 @@ const plusJakarta = Plus_Jakarta_Sans({
 
 export async function generateMetadata(): Promise<Metadata> {
   return createPageMetadata({
-    title: "LPK IJEF CORP",
+    title: "EDZero International",
     description:
-      "Lembaga pelatihan bahasa & budaya Jepang serta pengiriman tenaga kerja, mahasiswa, dan profesional ke Jepang.",
+      "LPK pelatihan bahasa & budaya Jepang serta penyaluran tenaga kerja Indonesia ke Jepang. From Zero to Global Career.",
     path: "/",
   });
 }
@@ -43,6 +44,11 @@ export default async function RootLayout({
   return (
     <html lang={locale} className={`${inter.variable} ${plusJakarta.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-background text-foreground">
+        <OrganizationJsonLd
+          description={settings.companyDescription}
+          email={settings.email}
+          telephone={settings.phone}
+        />
         <I18nProvider locale={locale}>
           {isPreview ? <PreviewBanner /> : null}
           <Navbar previewMode={isPreview} />

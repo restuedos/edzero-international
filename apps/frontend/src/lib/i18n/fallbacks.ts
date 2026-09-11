@@ -13,18 +13,18 @@ import type {
 export function getFallbackSettings(locale: Locale) {
   const t = getMessages(locale);
   return {
-    companyName: "LPK IJEF CORP",
+    companyName: "EDZero International",
     companyDescription: t.fallback.companyDescription,
     serviceLineupDescription: t.services.description,
     visionText: t.home.about.visionText,
     missionItems: t.home.about.missionItems.map((text) => ({ text })),
-    whyIjefDescription: t.home.whyIjef.description,
+    whyEdzeroDescription: t.home.whyEdzero.description,
     joinUsTitle: t.home.joinUs.title,
     joinUsSubtitle: t.home.joinUs.subtitle,
     address:
       "Jl. Raya Padalarang Cisarua KM 2.5 No.5, Kampung Babakan Cinta RT.002 RW.004 Pasirhalang, Cisarua, Bandung Barat, Jawa Barat 40551",
     phone: "+62 821-2998-5660",
-    email: "info@ijefcorp.com",
+    email: "info@edzero.co.id",
     whatsapp: "+6282129985660",
     googleMapsEmbed: undefined as string | undefined,
     captchaEnabled: false,
@@ -72,7 +72,7 @@ export function getFallbackArticles(locale: Locale): ArticleItem[] {
     slug: article.slug,
     excerpt: article.excerpt,
     category: article.category,
-    author: "IJEF Editorial",
+    author: t.common.editorial,
     publishedAt: new Date().toISOString(),
     isFeatured: index === 0,
   }));

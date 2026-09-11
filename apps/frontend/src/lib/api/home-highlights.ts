@@ -33,7 +33,7 @@ function getFallbackHighlights(locale: string, section: HomeHighlightSection): H
     );
   }
 
-  const points = section === "Why Japan" ? t.home.whyJapan.points : t.home.whyIjef.points;
+  const points = section === "Why Japan" ? t.home.whyJapan.points : t.home.whyEdzero.points;
 
   return points.map((content, index) =>
     toHighlightItem(

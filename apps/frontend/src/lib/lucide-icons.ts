@@ -63,10 +63,10 @@ export function resolveLucideIcon(
 }
 
 export function getDefaultHighlightIcon(
-  section: "Why Japan" | "Why IJEF",
+  section: "Why Japan" | "Why EDZero",
   index: number,
 ): HomeHighlightIconName {
   const defaults =
-    section === "Why Japan" ? iconConfig.defaults.whyJapan : iconConfig.defaults.whyIjef;
+    section === "Why Japan" ? iconConfig.defaults.whyJapan : iconConfig.defaults.whyEdzero;
   return defaults[index % defaults.length] as HomeHighlightIconName;
 }

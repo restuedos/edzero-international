@@ -1,6 +1,6 @@
 import localeManifest from "../../../../shared/locales.json";
 
-export const LOCALE_COOKIE = "ijef_locale";
+export const LOCALE_COOKIE = "edzero_locale";
 
 export const LOCALES = localeManifest.locales.map((locale) => ({
   code: locale.code,

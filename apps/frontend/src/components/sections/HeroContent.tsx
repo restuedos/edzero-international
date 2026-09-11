@@ -127,7 +127,7 @@ export function HeroContent({ banner, backgroundUrl, programs }: HeroContentProp
             <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full border border-white/10" />
             <div className="rounded-[2rem] border border-white/15 bg-white/5 p-8 shadow-2xl backdrop-blur-md sm:p-10">
               <div className="flex items-end justify-between gap-4">
-                <p className="text-sm font-semibold uppercase tracking-[0.25em] text-red-200">
+                <p className="text-sm font-semibold uppercase tracking-[0.25em] text-primary-soft">
                   {hero.programLineup}
                 </p>
                 <span className="text-5xl font-bold text-white/10 font-display">{lineupCount}</span>
@@ -138,7 +138,7 @@ export function HeroContent({ banner, backgroundUrl, programs }: HeroContentProp
                     key={program.documentId}
                     className="group flex items-center gap-4 border-b border-white/10 py-4 transition-colors hover:bg-white/5"
                   >
-                    <span className="text-xs font-bold text-red-300/80">
+                    <span className="text-xs font-bold text-primary-soft/80">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="h-1.5 w-1.5 rounded-full bg-primary transition-transform group-hover:scale-125" />
@@ -148,7 +148,7 @@ export function HeroContent({ banner, backgroundUrl, programs }: HeroContentProp
               </ul>
               <Link
                 href="/#program"
-                className="mt-6 inline-flex text-sm font-semibold text-red-200 transition-colors hover:text-white"
+                className="mt-6 inline-flex text-sm font-semibold text-primary-soft transition-colors hover:text-white"
               >
                 {hero.viewAllPrograms}
               </Link>
@@ -160,11 +160,11 @@ export function HeroContent({ banner, backgroundUrl, programs }: HeroContentProp
       {!backgroundUrl ? (
         <>
           <div className="pointer-events-none absolute -right-16 top-10 h-72 w-72 rounded-full bg-primary/25 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-20 left-10 h-56 w-56 rounded-full bg-red-400/10 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-20 left-10 h-56 w-56 rounded-full bg-primary/10 blur-3xl" />
         </>
       ) : null}
 
-      <ScrollIndicator href="#about-ijef" />
+      <ScrollIndicator href="#about-edzero" />
     </section>
   );
 }

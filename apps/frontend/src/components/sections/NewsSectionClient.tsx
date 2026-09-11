@@ -113,7 +113,7 @@ export function NewsSectionClient({ articles }: NewsSectionClientProps) {
                       />
                     ) : (
                       <div className="flex h-full items-center justify-center bg-secondary text-white/40">
-                        IJEF
+                        EDZero
                       </div>
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-secondary via-secondary/50 to-transparent" />
@@ -162,7 +162,7 @@ export function NewsSectionClient({ articles }: NewsSectionClientProps) {
                             />
                           ) : (
                             <div className="flex h-full items-center justify-center text-xs text-muted-foreground">
-                              IJEF
+                              EDZero
                             </div>
                           )}
                         </div>

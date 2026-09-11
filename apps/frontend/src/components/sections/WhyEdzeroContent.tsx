@@ -9,12 +9,12 @@ import { Container } from "@/components/ui/container";
 import { getDefaultHighlightIcon, resolveLucideIcon } from "@/lib/lucide-icons";
 import type { HomeHighlightItem } from "@/types";
 
-interface WhyIjefContentProps {
+interface WhyEdzeroContentProps {
   highlights: HomeHighlightItem[];
   description?: string | null;
 }
 
-function WhyIjefCard({
+function WhyEdzeroCard({
   point,
   icon: Icon,
 }: {
@@ -29,23 +29,23 @@ function WhyIjefCard({
   );
 }
 
-export function WhyIjefContent({ highlights, description }: WhyIjefContentProps) {
+export function WhyEdzeroContent({ highlights, description }: WhyEdzeroContentProps) {
   const { t } = useI18n();
-  const whyIjef = t.home.whyIjef;
-  const sectionDescription = description?.trim() || whyIjef.description;
+  const whyEdzero = t.home.whyEdzero;
+  const sectionDescription = description?.trim() || whyEdzero.description;
 
   return (
-    <section id="why-ijef" className="relative overflow-hidden bg-muted/50 py-16 sm:py-20 scroll-mt-24">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(220,38,38,0.08),transparent_45%)]" />
+    <section id="why-edzero" className="relative overflow-hidden bg-muted/50 py-16 sm:py-20 scroll-mt-24">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(224,0,0,0.08),transparent_45%)]" />
 
       <Container className="relative">
         <InViewSlideUp className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow">{whyIjef.eyebrow}</p>
+          <p className="eyebrow">{whyEdzero.eyebrow}</p>
           <CoverRevealTitle
             as="h2"
             className="mt-4 font-display text-3xl font-bold tracking-tight sm:text-4xl"
           >
-            {whyIjef.title}
+            {whyEdzero.title}
           </CoverRevealTitle>
           <p className="mt-4 text-lg leading-8 text-muted-foreground">{sectionDescription}</p>
         </InViewSlideUp>
@@ -56,7 +56,7 @@ export function WhyIjefContent({ highlights, description }: WhyIjefContentProps)
           items={highlights.map((item, index) => {
             const Icon = resolveLucideIcon(
               item.icon,
-              resolveLucideIcon(getDefaultHighlightIcon("Why IJEF", index), CheckCircle2),
+              resolveLucideIcon(getDefaultHighlightIcon("Why EDZero", index), CheckCircle2),
             );
 
             return (
@@ -65,7 +65,7 @@ export function WhyIjefContent({ highlights, description }: WhyIjefContentProps)
                 delay={0.08 + index * 0.04}
                 className="h-full min-h-0"
               >
-                <WhyIjefCard point={item.content} icon={Icon} />
+                <WhyEdzeroCard point={item.content} icon={Icon} />
               </InViewSlideUp>
             );
           })}
