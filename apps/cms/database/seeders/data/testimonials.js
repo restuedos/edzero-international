@@ -7,17 +7,17 @@ module.exports = [
       id: {
         company: 'Partner TSK',
         content:
-          'Kami sudah bermitra dengan LPK IJEF CORP mulai 2024. Kami puas dengan kualitas peserta dari segi attitude, bahasa Jepang, dan skill kerja.',
+          'Kami sudah bermitra dengan EDZero International mulai 2024. Kami puas dengan kualitas peserta dari segi attitude, bahasa Jepang, dan skill kerja.',
       },
       en: {
         company: 'TSK Partner',
         content:
-          'We partnered with LPK IJEF CORP since 2024. We are satisfied with participants quality in attitude, Japanese language, and work skills.',
+          'We partnered with EDZero International since 2024. We are satisfied with participants quality in attitude, Japanese language, and work skills.',
       },
       ja: {
         company: 'TSKパートナー',
         content:
-          '2024年からLPK IJEF CORPと提携。態度、日本語、スキルの質に満足しています。',
+          '2024年からEDZero Internationalと提携。態度、日本語、スキルの質に満足しています。',
       },
     },
   },
@@ -27,17 +27,17 @@ module.exports = [
       id: {
         company: 'TSK Japan',
         content:
-          'Bahasa Jepangnya memang belum lancer, tetapi peserta IJEF memiliki sikap yang baik dan menikmati tantangan di lingkungan kerja Jepang.',
+          'Bahasa Jepangnya memang belum lancer, tetapi peserta EDZero memiliki sikap yang baik dan menikmati tantangan di lingkungan kerja Jepang.',
       },
       en: {
         company: 'TSK Japan',
         content:
-          'Japanese may not be fluent yet, but IJEF participants have good attitudes and embrace challenges in the Japanese workplace.',
+          'Japanese may not be fluent yet, but EDZero participants have good attitudes and embrace challenges in the Japanese workplace.',
       },
       ja: {
         company: 'TSK Japan',
         content:
-          '日本語はまだ流暢ではありませんが、IJEFの参加者は良い態度で日本の職場に適応しています。',
+          '日本語はまだ流暢ではありませんが、EDZeroの参加者は良い態度で日本の職場に適応しています。',
       },
     },
   },
@@ -47,17 +47,17 @@ module.exports = [
       id: {
         company: 'Human Life Care',
         content:
-          'IJEF CORP konsisten mengirimkan kandidat yang siap kerja dan mudah beradaptasi dengan budaya perusahaan Jepang.',
+          'EDZero International konsisten mengirimkan kandidat yang siap kerja dan mudah beradaptasi dengan budaya perusahaan Jepang.',
       },
       en: {
         company: 'Human Life Care',
         content:
-          'IJEF CORP consistently sends job-ready candidates who adapt well to Japanese company culture.',
+          'EDZero International consistently sends job-ready candidates who adapt well to Japanese company culture.',
       },
       ja: {
         company: 'Human Life Care',
         content:
-          'IJEF CORPは常に即戦力で日本企業文化に適応できる候補者を送ってくれます。',
+          'EDZero Internationalは常に即戦力で日本企業文化に適応できる候補者を送ってくれます。',
       },
     },
   },

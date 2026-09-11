@@ -5,7 +5,7 @@
     "singularName": "stat",
     "pluralName": "stats",
     "displayName": "Stat",
-    "description": "Statistik dan pencapaian IJEF"
+    "description": "Statistik dan pencapaian EDZero"
   },
   "options": {
     "draftAndPublish": true

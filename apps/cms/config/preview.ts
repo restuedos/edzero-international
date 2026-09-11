@@ -21,12 +21,12 @@ const CONTENT_TYPE_PREVIEW_TARGETS: Record<string, string> = {
   'api::stats.stat': '/#achievement',
   'api::testimonials.testimonial': '/#testimonials',
   'api::banners.banner': '/#hero',
-  'api::galleries.gallery': '/#about-ijef',
+  'api::galleries.gallery': '/#about-edzero',
 };
 
 const HOME_HIGHLIGHT_SECTION_TARGETS: Record<string, string> = {
   'Why Japan': '/#why-japan',
-  'Why IJEF': '/#why-ijef',
+  'Why EDZero': '/#why-edzero',
   'Services Page': '/services#service-highlights',
 };
 

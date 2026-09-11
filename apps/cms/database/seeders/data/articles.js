@@ -7,7 +7,7 @@ module.exports = [
     shared: {
       slug: 'tips-sukses-bekerja-di-jepang',
       category: 'tips',
-      author: 'IJEF Editorial',
+      author: 'EDZero Editorial',
       isFeatured: true,
       publishedAt: now,
     },
@@ -38,19 +38,19 @@ module.exports = [
     shared: {
       slug: 'alur-program-tokutei-ginou',
       category: 'program',
-      author: 'IJEF Editorial',
+      author: 'EDZero Editorial',
       isFeatured: false,
       publishedAt: now,
     },
     locales: {
       id: {
-        title: 'Alur Program Tokutei Ginou IJEF',
+        title: 'Alur Program Tokutei Ginou EDZero',
         excerpt: 'Dari pendaftaran berkas hingga keberangkatan ke Jepang.',
         content:
           '<p>Tahapan meliputi seleksi, pelatihan bahasa, ujian JFT & SSW, wawancara, pembuatan passport, MCU, kontrak, COE, e-KTLN, visa, dan keberangkatan.</p>',
       },
       en: {
-        title: 'IJEF Tokutei Ginou Program Flow',
+        title: 'EDZero Tokutei Ginou Program Flow',
         excerpt: 'From document submission to departure to Japan.',
         content:
           '<p>Stages include selection, language training, JFT & SSW exams, interviews, passport, medical check, contract, COE, e-KTLN, visa, and departure.</p>',
@@ -67,7 +67,7 @@ module.exports = [
     shared: {
       slug: 'kenapa-memilih-jepang',
       category: 'blog',
-      author: 'IJEF Editorial',
+      author: 'EDZero Editorial',
       isFeatured: true,
       publishedAt: now,
     },

@@ -76,21 +76,21 @@ module.exports = [
         excerpt:
           'Program magang 技能実習 dengan gaji 120.000¥–150.000¥ per bulan ditambah lembur, tunjangan, dan bonus perusahaan.',
         content:
-          '<p>Program pemagangan untuk memperoleh pengalaman kerja langsung di Jepang dengan pendampingan penuh dari tim IJEF.</p>',
+          '<p>Program pemagangan untuk memperoleh pengalaman kerja langsung di Jepang dengan pendampingan penuh dari tim EDZero.</p>',
       },
       en: {
         title: 'Technical Intern Training',
         excerpt:
           '技能実習 internship program with monthly wages plus overtime, allowances, and company bonuses.',
         content:
-          '<p>Gain direct work experience in Japan with full support from the IJEF team.</p>',
+          '<p>Gain direct work experience in Japan with full support from the EDZero team.</p>',
       },
       ja: {
         title: '技能実習',
         excerpt:
           '月給に加え残業・手当・ボーナスがある技能実習プログラム。',
         content:
-          '<p>IJEFチームの完全サポートで日本での実務経験を積むプログラム。</p>',
+          '<p>EDZeroチームの完全サポートで日本での実務経験を積むプログラム。</p>',
       },
     },
   },
@@ -136,21 +136,21 @@ module.exports = [
       id: {
         title: 'Kerja + Kuliah D3 Sastra Jepang',
         excerpt:
-          'Program unggulan IJEF: bekerja di Jepang sambil menempuh D3 Sastra Jepang — tidak tersedia di LPK lain.',
+          'Program unggulan EDZero: bekerja di Jepang sambil menempuh D3 Sastra Jepang — tidak tersedia di LPK lain.',
         content:
           '<p>Program kolaborasi dengan universitas mitra. Peserta bekerja di Jepang sambil kuliah dan kembali dengan ijazah D3 Sastra Jepang.</p>',
       },
       en: {
         title: 'Work + D3 Japanese Literature',
         excerpt:
-          'IJEF flagship: work in Japan while pursuing D3 Japanese Literature — unique among training institutions.',
+          'EDZero flagship: work in Japan while pursuing D3 Japanese Literature — unique among training institutions.',
         content:
           '<p>Collaboration with partner universities. Work in Japan while studying and graduate with a D3 degree.</p>',
       },
       ja: {
         title: '就労＋日本語学科D3',
         excerpt:
-          'IJEF独自：日本で働きながら日本語学科D3を取得できるプログラム。',
+          'EDZero独自：日本で働きながら日本語学科D3を取得できるプログラム。',
         content:
           '<p>提携大学との協働。日本で働きながら学び、D3学位を取得。</p>',
       },

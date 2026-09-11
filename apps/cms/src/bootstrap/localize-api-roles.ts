@@ -9,7 +9,7 @@ const API_ROLE_LABELS: Record<string, { name: string; description: string }> = {
   authenticated: {
     name: 'Terautentikasi',
     description:
-      'Izin API untuk pengguna terautentikasi via JWT. Tidak dipakai situs marketing IJEF saat ini.',
+      'Izin API untuk pengguna terautentikasi via JWT. Tidak dipakai situs marketing EDZero saat ini.',
   },
 };
 

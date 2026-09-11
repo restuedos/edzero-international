@@ -7,7 +7,7 @@ import { HardcodedAdminLocalePatch } from './HardcodedAdminLocalePatch';
 
 const DEFAULT_ADMIN_LOCALE = 'id';
 const ADMIN_LANGUAGE_STORAGE_KEY = 'strapi-admin-language';
-const PLUGIN_ID = 'ijef-locale';
+const PLUGIN_ID = 'edzero-locale';
 
 function normalizeAdminLocale(locale: string) {
   const normalized = locale.toLowerCase();
@@ -32,7 +32,7 @@ export function AdminLocaleInitializer({
 }: {
   setPlugin: (pluginId: string) => void;
 }) {
-  const user = useAuth('IJEF AdminLocaleInitializer', (state) => state.user);
+  const user = useAuth('EDZero AdminLocaleInitializer', (state) => state.user);
   const dispatch = useDispatch();
 
   useLayoutEffect(() => {

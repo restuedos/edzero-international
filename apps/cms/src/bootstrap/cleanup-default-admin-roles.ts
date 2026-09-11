@@ -3,7 +3,7 @@ import type { Core } from '@strapi/strapi';
 const UNUSED_DEFAULT_ADMIN_ROLE_CODES = ['strapi-author', 'strapi-editor'] as const;
 
 /**
- * Hapus peran admin bawaan Strapi (Author, Editor) yang tidak dipakai IJEF.
+ * Hapus peran admin bawaan Strapi (Author, Editor) yang tidak dipakai EDZero.
  * Dilewati jika masih ada pengguna yang ditugaskan ke peran tersebut.
  */
 export async function cleanupDefaultAdminRoles(strapi: Core.Strapi) {

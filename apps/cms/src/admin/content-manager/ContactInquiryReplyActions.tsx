@@ -77,7 +77,7 @@ export function ContactInquiryReplyActions({ slug: slugProp }: ContactInquiryRep
         disabled={!inquiry.whatsAppUrl}
       >
         {formatMessage({
-          id: 'ijef.contact-inquiry.send-message',
+          id: 'edzero.contact-inquiry.send-message',
           defaultMessage: 'Send message',
         })}
       </Button>
@@ -90,7 +90,7 @@ export function ContactInquiryReplyActions({ slug: slugProp }: ContactInquiryRep
         disabled={!inquiry.mailtoUrl}
       >
         {formatMessage({
-          id: 'ijef.contact-inquiry.send-email',
+          id: 'edzero.contact-inquiry.send-email',
           defaultMessage: 'Send email',
         })}
       </Button>

@@ -19,7 +19,7 @@ function getRevalidationUrl() {
 /**
  * Ensure Strapi sends cache invalidation requests to the Next.js frontend after
  * content changes. Uses the internal Docker URL by default because
- * https://ijefcorp.test resolves to 127.0.0.1 inside the CMS container.
+ * https://lpk.edzero.test resolves to 127.0.0.1 inside the CMS container.
  */
 export async function ensureFrontendRevalidationWebhook(strapi: Core.Strapi) {
   const secret = process.env.REVALIDATION_SECRET?.trim();

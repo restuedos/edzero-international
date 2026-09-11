@@ -7,7 +7,7 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Plugin =>
     return {};
   }
 
-  const bucket = env('AWS_BUCKET', 'ijefcorp');
+  const bucket = env('AWS_BUCKET', 'edzero-lpk');
   const publicBase = env('AWS_PUBLIC_URL', env('AWS_ENDPOINT', 'http://localhost:9000')).replace(
     /\/+$/,
     '',

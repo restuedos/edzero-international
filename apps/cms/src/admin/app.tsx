@@ -22,35 +22,37 @@ import { idCustomTranslations } from './translations/id-custom';
 import favicon from './extensions/favicon.png';
 import authLogo from './extensions/logo-auth.png';
 import menuLogo from './extensions/logo-menu.png';
+import { applyAdminDocumentBranding } from './applyAdminDocumentBranding';
 
 const ADMIN_LANGUAGE_STORAGE_KEY = 'strapi-admin-language';
 const DEFAULT_ADMIN_LOCALE = 'id';
 
-const ijefRedLight = {
-  primary100: '#fee2e2',
-  primary200: '#fecaca',
-  primary500: '#ef4444',
-  primary600: '#dc2626',
-  primary700: '#b91c1c',
-  buttonPrimary500: '#dc2626',
-  buttonPrimary600: '#b91c1c',
+/* Logo palette: primary #e00000, deep #c00000, ink #0a0a0a, silver neutrals */
+const edzeroRedLight = {
+  primary100: '#ffe5e5',
+  primary200: '#ffb3b3',
+  primary500: '#e00000',
+  primary600: '#c00000',
+  primary700: '#a00000',
+  buttonPrimary500: '#e00000',
+  buttonPrimary600: '#c00000',
   buttonNeutral0: '#ffffff',
   neutral0: '#ffffff',
-  neutral100: '#f8fafc',
-  neutral150: '#f1f5f9',
-  neutral200: '#e2e8f0',
-  neutral800: '#1e293b',
-  neutral900: '#0f172a',
+  neutral100: '#f5f5f5',
+  neutral150: '#ebebeb',
+  neutral200: '#e5e5e5',
+  neutral800: '#2a2a2a',
+  neutral900: '#0a0a0a',
 };
 
-const ijefRedDark = {
-  primary100: '#450a0a',
-  primary200: '#7f1d1d',
-  primary500: '#f87171',
-  primary600: '#ef4444',
-  primary700: '#fca5a5',
-  buttonPrimary500: '#ef4444',
-  buttonPrimary600: '#dc2626',
+const edzeroRedDark = {
+  primary100: '#3d0000',
+  primary200: '#6b0000',
+  primary500: '#ff8a8a',
+  primary600: '#e00000',
+  primary700: '#ffb3b3',
+  buttonPrimary500: '#e00000',
+  buttonPrimary600: '#c00000',
   buttonNeutral0: '#ffffff',
 };
 
@@ -68,10 +70,10 @@ export default {
     },
     theme: {
       light: {
-        colors: ijefRedLight,
+        colors: edzeroRedLight,
       },
       dark: {
-        colors: ijefRedDark,
+        colors: edzeroRedDark,
       },
     },
     translations: {
@@ -85,15 +87,18 @@ export default {
   },
   register(app: StrapiApp) {
     configureCKEditorPlugin();
+    applyAdminDocumentBranding(favicon);
 
     app.registerPlugin({
-      id: 'ijef-locale',
-      name: 'IJEF Locale',
+      id: 'edzero-locale',
+      name: 'EDZero Locale',
       isReady: false,
       initializer: AdminLocaleInitializer,
     });
   },
   bootstrap(app: StrapiApp) {
+    applyAdminDocumentBranding(favicon);
+
     app.addFields({
       type: 'enumeration',
       Component: MemoizedLocalizedEnumerationInput,

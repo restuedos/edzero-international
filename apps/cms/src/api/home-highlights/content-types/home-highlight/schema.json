@@ -5,7 +5,7 @@
     "singularName": "home-highlight",
     "pluralName": "home-highlights",
     "displayName": "Home Highlight",
-    "description": "Poin Why Japan dan Why IJEF di halaman utama"
+    "description": "Poin Why Japan dan Why EDZero di halaman utama"
   },
   "options": {
     "draftAndPublish": true
@@ -35,7 +35,7 @@
     },
     "section": {
       "type": "enumeration",
-      "enum": ["Why Japan", "Why IJEF", "Services Page"],
+      "enum": ["Why Japan", "Why EDZero", "Services Page"],
       "required": true,
       "pluginOptions": {
         "i18n": {

@@ -18,7 +18,7 @@
   "attributes": {
     "companyName": {
       "type": "string",
-      "default": "LPK IJEF CORP",
+      "default": "EDZero International",
       "pluginOptions": {
         "i18n": {
           "localized": true
@@ -131,7 +131,7 @@
         }
       }
     },
-    "whyIjefDescription": {
+    "whyEdzeroDescription": {
       "type": "text",
       "pluginOptions": {
         "i18n": {

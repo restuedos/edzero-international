@@ -52,7 +52,7 @@ export function ContactInquiryVisitorLocalePicker() {
     >
       <SingleSelectOption value={ALL_VISITOR_LOCALES}>
         {formatMessage({
-          id: 'ijef.contact-inquiry.all-locales',
+          id: 'edzero.contact-inquiry.all-locales',
           defaultMessage: 'All locales',
         })}
       </SingleSelectOption>

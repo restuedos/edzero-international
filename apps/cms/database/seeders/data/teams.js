@@ -76,33 +76,33 @@ module.exports = [
   {
     shared: { name: 'Kodama Yuki', department: 'Japan Team', country: 'Japan', displayOrder: 20 },
     locales: {
-      id: { position: 'Brand Ambassador of IJEF CORP' },
-      en: { position: 'Brand Ambassador of IJEF CORP' },
-      ja: { position: 'IJEF CORP ブランドアンバサダー' },
+      id: { position: 'Brand Ambassador of EDZero International' },
+      en: { position: 'Brand Ambassador of EDZero International' },
+      ja: { position: 'EDZero International ブランドアンバサダー' },
     },
   },
   {
     shared: { name: 'Kokubo Yukako', department: 'Japan Team', country: 'Japan', displayOrder: 21 },
     locales: {
-      id: { position: 'IJEF CORP Japan Director' },
-      en: { position: 'IJEF CORP Japan Director' },
-      ja: { position: 'IJEF CORP 日本統括ディレクター' },
+      id: { position: 'EDZero International Japan Director' },
+      en: { position: 'EDZero International Japan Director' },
+      ja: { position: 'EDZero International 日本統括ディレクター' },
     },
   },
   {
     shared: { name: 'Arisa Ota', department: 'Japan Team', country: 'Japan', displayOrder: 22 },
     locales: {
-      id: { position: 'IJEF CORP Japan Public Relation' },
-      en: { position: 'IJEF CORP Japan Public Relations' },
-      ja: { position: 'IJEF CORP 日本広報' },
+      id: { position: 'EDZero International Japan Public Relation' },
+      en: { position: 'EDZero International Japan Public Relations' },
+      ja: { position: 'EDZero International 日本広報' },
     },
   },
   {
     shared: { name: 'Terauchi Riku', department: 'Japan Team', country: 'Japan', displayOrder: 23 },
     locales: {
-      id: { position: 'IJEF CORP Japan Manager' },
-      en: { position: 'IJEF CORP Japan Manager' },
-      ja: { position: 'IJEF CORP 日本マネージャー' },
+      id: { position: 'EDZero International Japan Manager' },
+      en: { position: 'EDZero International Japan Manager' },
+      ja: { position: 'EDZero International 日本マネージャー' },
     },
   },
 ];

@@ -20,14 +20,14 @@ type InjectColumnHookArgs = {
 
 export function replaceIdColumnWithRowNumberHook({ displayedHeaders, layout }: InjectColumnHookArgs) {
   const withoutId = displayedHeaders.filter(
-    (header) => header.name !== 'id' && header.name !== 'ijefRowNumber',
+    (header) => header.name !== 'id' && header.name !== 'edzeroRowNumber',
   );
 
   const rowNumberColumn: ListViewHeader = {
     attribute: { type: 'integer' },
-    name: 'ijefRowNumber',
+    name: 'edzeroRowNumber',
     label: {
-      id: 'ijef.content-manager.list.row-number',
+      id: 'edzero.content-manager.list.row-number',
       defaultMessage: 'No',
     },
     searchable: false,

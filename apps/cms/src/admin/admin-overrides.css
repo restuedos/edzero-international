@@ -1,5 +1,5 @@
 /**
- * Sembunyikan menu pengaturan users-permissions yang tidak dipakai di situs marketing IJEF.
+ * Sembunyikan menu pengaturan users-permissions yang tidak dipakai di situs marketing EDZero.
  */
 a[href*='/settings/users-permissions/advanced-settings'],
 a[href*='/settings/users-permissions/providers'] {

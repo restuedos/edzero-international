@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Initial database setup for LPK IJEF CORP CMS.
+ * Initial database setup for EDZero International CMS.
  * Tracks schema baseline and optional PostgreSQL extensions.
  */
 module.exports = {
@@ -12,24 +12,24 @@ module.exports = {
       await knex.raw('CREATE EXTENSION IF NOT EXISTS "pg_trgm"');
     }
 
-    const hasMetaTable = await knex.schema.hasTable('ijef_schema_meta');
+    const hasMetaTable = await knex.schema.hasTable('edzero_schema_meta');
 
     if (!hasMetaTable) {
-      await knex.schema.createTable('ijef_schema_meta', (table) => {
+      await knex.schema.createTable('edzero_schema_meta', (table) => {
         table.increments('id').primary();
         table.string('version', 32).notNullable();
         table.text('description');
         table.timestamp('applied_at').defaultTo(knex.fn.now());
       });
 
-      await knex('ijef_schema_meta').insert({
+      await knex('edzero_schema_meta').insert({
         version: '2025.06.07',
-        description: 'Initial IJEF CORP CMS schema baseline',
+        description: 'Initial EDZero International CMS schema baseline',
       });
     }
   },
 
   async down(knex) {
-    await knex.schema.dropTableIfExists('ijef_schema_meta');
+    await knex.schema.dropTableIfExists('edzero_schema_meta');
   },
 };

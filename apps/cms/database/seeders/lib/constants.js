@@ -2,8 +2,8 @@
 
 const ROLE_CODES = {
   SUPER_ADMIN: 'strapi-super-admin',
-  CONTENT_ADMIN: 'ijef-content-admin',
-  DEVELOPER: 'ijef-developer',
+  CONTENT_ADMIN: 'edzero-content-admin',
+  DEVELOPER: 'edzero-developer',
 };
 
 const PUBLIC_CONTENT_TYPES = [
@@ -25,7 +25,7 @@ const CONTACT_INQUIRY_SUBJECT = 'api::contact-inquiries.contact-inquiry';
 
 const PUBLIC_CREATE_ONLY_TYPES = [];
 
-const IJEF_CONTENT_SUBJECTS = [...PUBLIC_CONTENT_TYPES, CONTACT_INQUIRY_SUBJECT];
+const EDZERO_CONTENT_SUBJECTS = [...PUBLIC_CONTENT_TYPES, CONTACT_INQUIRY_SUBJECT];
 
 const UPLOAD_PERMISSIONS = [
   { action: 'plugin::upload.read' },
@@ -37,7 +37,7 @@ const UPLOAD_PERMISSIONS = [
 ];
 
 /** Required for Content Manager with i18n (locale picker, localized entries). */
-const IJEF_ADMIN_EXTRA_PERMISSIONS = [{ action: 'plugin::i18n.locale.read' }];
+const EDZERO_ADMIN_EXTRA_PERMISSIONS = [{ action: 'plugin::i18n.locale.read' }];
 
 const CONTENT_TYPE_BUILDER_PERMISSIONS = [{ action: 'plugin::content-type-builder.read' }];
 
@@ -46,8 +46,8 @@ module.exports = {
   PUBLIC_CONTENT_TYPES,
   CONTACT_INQUIRY_SUBJECT,
   PUBLIC_CREATE_ONLY_TYPES,
-  IJEF_CONTENT_SUBJECTS,
-  IJEF_ADMIN_EXTRA_PERMISSIONS,
+  EDZERO_CONTENT_SUBJECTS,
+  EDZERO_ADMIN_EXTRA_PERMISSIONS,
   UPLOAD_PERMISSIONS,
   CONTENT_TYPE_BUILDER_PERMISSIONS,
 };

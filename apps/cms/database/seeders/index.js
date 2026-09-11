@@ -28,7 +28,7 @@ async function runSeeders(strapi) {
 }
 
 function logSeedSummary(summary) {
-  console.log('IJEF seed summary (locales: id, en, ja):');
+  console.log('EDZero seed summary (locales: id, en, ja):');
 
   const globalSettings = summary.globalSettings;
   console.log(`  Global settings: ${globalSettings ? 'created' : 'skipped'}`);

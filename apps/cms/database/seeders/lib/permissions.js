@@ -5,8 +5,8 @@ const {
   PUBLIC_CONTENT_TYPES,
   PUBLIC_CREATE_ONLY_TYPES,
   CONTACT_INQUIRY_SUBJECT,
-  IJEF_CONTENT_SUBJECTS,
-  IJEF_ADMIN_EXTRA_PERMISSIONS,
+  EDZERO_CONTENT_SUBJECTS,
+  EDZERO_ADMIN_EXTRA_PERMISSIONS,
   UPLOAD_PERMISSIONS,
   CONTENT_TYPE_BUILDER_PERMISSIONS,
 } = require('./constants');
@@ -18,7 +18,7 @@ const SUPPLEMENTAL_ACTIONS = [
   'plugin::content-manager.explorer.delete',
 ];
 
-function getIjefContentPermissions(strapi) {
+function getEdzeroContentPermissions(strapi) {
   const permissionService = strapi.admin.services.permission;
   const contentTypeService = strapi.admin.services['content-type'];
 
@@ -30,12 +30,12 @@ function getIjefContentPermissions(strapi) {
       restrictedSubjects: ['plugin::users-permissions.user'],
     })
     .filter((permission) =>
-      permission.subject ? IJEF_CONTENT_SUBJECTS.includes(permission.subject) : false,
+      permission.subject ? EDZERO_CONTENT_SUBJECTS.includes(permission.subject) : false,
     );
 
   const supplemental = [];
 
-  for (const subject of IJEF_CONTENT_SUBJECTS) {
+  for (const subject of EDZERO_CONTENT_SUBJECTS) {
     for (const action of SUPPLEMENTAL_ACTIONS) {
       const exists = nested.some((p) => p.action === action && p.subject === subject);
       if (!exists) {
@@ -53,7 +53,7 @@ function getIjefContentPermissions(strapi) {
 
 function withLocaleProperties(permissions) {
   return permissions.map((permission) => {
-    if (!permission.subject || !IJEF_CONTENT_SUBJECTS.includes(permission.subject)) {
+    if (!permission.subject || !EDZERO_CONTENT_SUBJECTS.includes(permission.subject)) {
       return permission;
     }
 
@@ -65,13 +65,13 @@ function withLocaleProperties(permissions) {
 }
 
 function getContentAdminPermissions(strapi) {
-  return [...getIjefContentPermissions(strapi), ...IJEF_ADMIN_EXTRA_PERMISSIONS, ...UPLOAD_PERMISSIONS];
+  return [...getEdzeroContentPermissions(strapi), ...EDZERO_ADMIN_EXTRA_PERMISSIONS, ...UPLOAD_PERMISSIONS];
 }
 
 function getDeveloperPermissions(strapi) {
   return [
-    ...getIjefContentPermissions(strapi),
-    ...IJEF_ADMIN_EXTRA_PERMISSIONS,
+    ...getEdzeroContentPermissions(strapi),
+    ...EDZERO_ADMIN_EXTRA_PERMISSIONS,
     ...UPLOAD_PERMISSIONS,
     ...CONTENT_TYPE_BUILDER_PERMISSIONS,
   ];
@@ -159,12 +159,12 @@ async function configurePublicPermissions(strapi) {
   return created;
 }
 
-async function ensureIjefAdminRoles(strapi) {
+async function ensureEdzeroAdminRoles(strapi) {
   const contentAdmin = await ensureRole(strapi, {
     name: 'Content Admin',
     code: ROLE_CODES.CONTENT_ADMIN,
     description:
-      'Mengelola konten IJEF (program, artikel, tim, mitra, testimoni, banner, gallery, pengaturan situs).',
+      'Mengelola konten EDZero (program, artikel, tim, mitra, testimoni, banner, gallery, pengaturan situs).',
     permissions: getContentAdminPermissions(strapi),
   });
 
@@ -172,7 +172,7 @@ async function ensureIjefAdminRoles(strapi) {
     name: 'Developer',
     code: ROLE_CODES.DEVELOPER,
     description:
-      'Mengelola konten IJEF dan Content-Type Builder untuk pengembangan skema konten.',
+      'Mengelola konten EDZero dan Content-Type Builder untuk pengembangan skema konten.',
     permissions: getDeveloperPermissions(strapi),
   });
 
@@ -184,5 +184,5 @@ async function ensureIjefAdminRoles(strapi) {
 
 module.exports = {
   configurePublicPermissions,
-  ensureIjefAdminRoles,
+  ensureEdzeroAdminRoles,
 };

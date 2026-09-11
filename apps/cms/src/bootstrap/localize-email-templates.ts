@@ -28,7 +28,7 @@ const ENGLISH_MARKERS = {
 
 const INDONESIAN_TEMPLATES: Record<keyof typeof ENGLISH_MARKERS, Partial<EmailTemplateOptions>> = {
   reset_password: {
-    from: { name: 'Panel Admin IJEF', email: 'no-reply@strapi.io' },
+    from: { name: 'Panel Admin EDZero', email: 'no-reply@strapi.io' },
     object: 'Atur ulang kata sandi',
     message: `<p>Kami mendengar Anda kehilangan kata sandi. Maaf atas ketidaknyamanannya!</p>
 
@@ -38,7 +38,7 @@ const INDONESIAN_TEMPLATES: Record<keyof typeof ENGLISH_MARKERS, Partial<EmailTe
 <p>Terima kasih.</p>`,
   },
   email_confirmation: {
-    from: { name: 'Panel Admin IJEF', email: 'no-reply@strapi.io' },
+    from: { name: 'Panel Admin EDZero', email: 'no-reply@strapi.io' },
     object: 'Konfirmasi akun',
     message: `<p>Terima kasih telah mendaftar!</p>
 

@@ -14,7 +14,7 @@ module.exports = [
         description: 'Bahasa & budaya Jepang dari nol hingga siap kerja.',
         detailTitle: 'Pelatihan Bahasa & Budaya Jepang',
         detailBody:
-          'Program pelatihan bahasa Jepang dari level dasar hingga siap kerja dan kuliah. Materi budaya, etika kerja, dan simulasi kehidupan di Jepang disertakan dalam kurikulum IJEF.',
+          'Program pelatihan bahasa Jepang dari level dasar hingga siap kerja dan kuliah. Materi budaya, etika kerja, dan simulasi kehidupan di Jepang disertakan dalam kurikulum EDZero.',
       },
       en: {
         label: 'Training',
@@ -47,7 +47,7 @@ module.exports = [
         description: 'Job matching dan wawancara dengan perusahaan mitra Jepang.',
         detailTitle: 'Seleksi & Job Matching',
         detailBody:
-          'Tim IJEF mencocokkan kandidat dengan perusahaan mitra di Jepang melalui proses seleksi, wawancara, dan persiapan dokumen yang terstruktur.',
+          'Tim EDZero mencocokkan kandidat dengan perusahaan mitra di Jepang melalui proses seleksi, wawancara, dan persiapan dokumen yang terstruktur.',
       },
       en: {
         label: 'Selection',
@@ -55,7 +55,7 @@ module.exports = [
         description: 'Job matching and interviews with partner companies in Japan.',
         detailTitle: 'Selection & Job Matching',
         detailBody:
-          'IJEF matches candidates with partner companies in Japan through structured selection, interviews, and document preparation.',
+          'EDZero matches candidates with partner companies in Japan through structured selection, interviews, and document preparation.',
       },
       ja: {
         label: '選考',
@@ -144,7 +144,7 @@ module.exports = [
         label: 'Alumni',
         title: 'Sukses',
         description: 'Monitoring jangka panjang dan pengembangan karier alumni.',
-        detailTitle: 'Program Alumni IJEF',
+        detailTitle: 'Program Alumni EDZero',
         detailBody:
           'Monitoring jangka panjang dan pengembangan karier alumni di Jepang, termasuk konsultasi lanjutan dan peluang upskilling.',
       },
@@ -152,7 +152,7 @@ module.exports = [
         label: 'Alumni',
         title: 'Succeed',
         description: 'Long-term monitoring and alumni career development.',
-        detailTitle: 'IJEF Alumni Program',
+        detailTitle: 'EDZero Alumni Program',
         detailBody:
           'Long-term monitoring and alumni career development in Japan, including follow-up consultation and upskilling opportunities.',
       },
@@ -160,7 +160,7 @@ module.exports = [
         label: '卒業生',
         title: '成功',
         description: '長期的なモニタリングと卒業生のキャリア開発。',
-        detailTitle: 'IJEF卒業生プログラム',
+        detailTitle: 'EDZero卒業生プログラム',
         detailBody:
           '日本での長期的モニタリングとキャリア開発、フォローアップ相談、アップスキル機会を含みます。',
       },

@@ -5,7 +5,7 @@
  *
  * Sumber edit manual (per bahasa):
  * - supplemental-id.json / supplemental-en.json — override teks admin
- * - content-type-ui-labels.json — label field & tipe konten IJEF
+ * - content-type-ui-labels.json — label field & tipe konten EDZero
  *
  * Output id-custom.ts / en-custom.ts adalah artefak build (jangan edit manual).
  *
@@ -128,7 +128,7 @@ function buildEnumerationLabels(uiLabels, localeKey) {
       if (!translations?.[localeKey]) {
         continue;
       }
-      labels[`ijef.enumeration.${enumeration.uid}.${enumeration.attribute}.${value}`] =
+      labels[`edzero.enumeration.${enumeration.uid}.${enumeration.attribute}.${value}`] =
         translations[localeKey];
     }
   }
@@ -374,26 +374,26 @@ const BRANDING_ID = {
   'global.select': 'Pilih',
   'search.placeholder': 'Cari',
   'Auth.form.welcome.title': 'Selamat datang!',
-  'Auth.form.welcome.subtitle': 'Masuk ke panel konten LPK IJEF CORP',
+  'Auth.form.welcome.subtitle': 'Masuk ke panel konten EDZero International',
   'Auth.form.button.login': 'Masuk',
   'HomePage.header.title': 'Halo, {name}',
-  'HomePage.header.subtitle': 'Selamat datang di IJEF CMS',
-  'app.components.LeftMenu.navbrand.title': 'IJEF CMS',
+  'HomePage.header.subtitle': 'Selamat datang di EDZero CMS',
+  'app.components.LeftMenu.navbrand.title': 'EDZero CMS',
   'app.components.LeftMenu.navbrand.workplace': 'Panel Konten',
-  'Settings.application.title': 'Pengaturan IJEF',
-  'Settings.application.description': 'Kelola identitas dan preferensi CMS LPK IJEF CORP',
+  'Settings.application.title': 'Pengaturan EDZero',
+  'Settings.application.description': 'Kelola identitas dan preferensi CMS EDZero International',
   'global.plugins.i18n': 'Internasionalisasi',
   'i18n.plugin.name': 'Internasionalisasi',
-  'ijef.content-manager.list.row-number': 'No',
+  'edzero.content-manager.list.row-number': 'No',
 };
 
 const BRANDING_EN = {
   'Auth.form.welcome.title': 'Welcome!',
-  'Auth.form.welcome.subtitle': 'Sign in to LPK IJEF CORP content panel',
-  'app.components.LeftMenu.navbrand.title': 'IJEF CMS',
+  'Auth.form.welcome.subtitle': 'Sign in to EDZero International content panel',
+  'app.components.LeftMenu.navbrand.title': 'EDZero CMS',
   'app.components.LeftMenu.navbrand.workplace': 'Content Panel',
-  'HomePage.header.subtitle': 'Welcome to IJEF CMS',
-  'ijef.content-manager.list.row-number': 'No',
+  'HomePage.header.subtitle': 'Welcome to EDZero CMS',
+  'edzero.content-manager.list.row-number': 'No',
 };
 
 const supplementalId = loadJson(path.join(TRANSLATIONS_DIR, 'supplemental-id.json'));

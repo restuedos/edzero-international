@@ -68,12 +68,12 @@ export function buildContactInquiryReplyContent(options: {
   const emailSubject = subject ? `Re: ${subject}` : isEnglish ? 'Re: Your inquiry' : 'Re: Pesan Anda';
 
   const emailBody = isEnglish
-    ? `Hello ${name},\n\nThank you for contacting IJEF Corp${subject ? ` regarding "${subject}"` : ''}.\n\n${message ? `Your message:\n${message}\n\n` : ''}`
-    : `Halo ${name},\n\nTerima kasih telah menghubungi IJEF Corp${subject ? ` mengenai "${subject}"` : ''}.\n\n${message ? `Pesan Anda:\n${message}\n\n` : ''}`;
+    ? `Hello ${name},\n\nThank you for contacting EDZero International${subject ? ` regarding "${subject}"` : ''}.\n\n${message ? `Your message:\n${message}\n\n` : ''}`
+    : `Halo ${name},\n\nTerima kasih telah menghubungi EDZero International${subject ? ` mengenai "${subject}"` : ''}.\n\n${message ? `Pesan Anda:\n${message}\n\n` : ''}`;
 
   const whatsAppText = isEnglish
-    ? `Hello ${name}, thank you for contacting IJEF Corp.`
-    : `Halo ${name}, terima kasih telah menghubungi IJEF Corp.`;
+    ? `Hello ${name}, thank you for contacting EDZero International.`
+    : `Halo ${name}, terima kasih telah menghubungi EDZero International.`;
 
   return {
     emailSubject,
