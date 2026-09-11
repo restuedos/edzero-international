@@ -1,7 +1,23 @@
+# Local stack for EDZero International (LPK).
+# Shares MinIO / S3 / pgAdmin / edge nginx with sibling "edzero 2.0" via network edzero_shared.
+#
+# Start order:
+#   1) cd ../"edzero 2.0" && docker compose --env-file .env.local -f docker-compose.local.yml up -d
+#   2) ./docker-helper.sh up --local
+#
+# /etc/hosts (LPK only needs these two beyond the 2.0 list):
+#   127.0.0.1 lpk.edzero.test cms.edzero.test
+#
+# URLs:
+#   https://lpk.edzero.test       → lpk-frontend (via 2.0 nginx)
+#   https://cms.edzero.test       → lpk-cms
+#   https://s3.edzero.test        → shared MinIO
+#   https://pgadmin.edzero.test   → shared pgAdmin (includes lpk-postgres)
+
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: ijef-postgres
+    container_name: lpk-postgres
     restart: unless-stopped
     env_file:
       - .env.local
@@ -10,93 +26,25 @@ services:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
-      - "${FORWARD_POSTGRES_PORT:-5432}:5432"
+      # Avoid clashing with edzero 2.0 host :5432
+      - "${FORWARD_POSTGRES_PORT:-5434}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
-      - app_net
+      edzero_shared:
+        aliases:
+          - lpk-postgres
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 10s
       timeout: 5s
       retries: 5
 
-  minio:
-    image: minio/minio:latest
-    container_name: ijef-minio
-    restart: unless-stopped
-    env_file:
-      - .env.local
-    ports:
-      - "${FORWARD_MINIO_PORT:-9000}:9000"
-      - "${FORWARD_MINIO_CONSOLE_PORT:-9001}:9001"
-    environment:
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
-      AWS_BUCKET: ${AWS_BUCKET}
-    volumes:
-      - minio_data:/data
-      - ./docker/minio/entrypoint.sh:/entrypoint.sh:ro
-    entrypoint: ["/entrypoint.sh"]
-    networks:
-      - app_net
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
-      interval: 5s
-      timeout: 5s
-      retries: 5
-      start_period: 15s
-
-  pgadmin:
-    image: dpage/pgadmin4:latest
-    container_name: ijef-pgadmin
-    restart: unless-stopped
-    env_file:
-      - .env.local
-    environment:
-      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
-      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
-      PGADMIN_CONFIG_SERVER_MODE: "True"
-      PGADMIN_CONFIG_PROXY_X_FOR_COUNT: 1
-      PGADMIN_CONFIG_PROXY_X_PROTO_COUNT: 1
-      PGADMIN_CONFIG_PROXY_X_HOST_COUNT: 1
-      # Allow @*.test emails (e.g. pgadmin@ijefcorp.test) — .test is a reserved TLD in email-validator
-      PGADMIN_CONFIG_ALLOW_SPECIAL_EMAIL_DOMAINS: '"test"'
-      # Behind nginx reverse proxy; cookie IP binding breaks session/login in Docker
-      PGADMIN_CONFIG_ENHANCED_COOKIE_PROTECTION: "False"
-      # Auto-import PostgreSQL server from servers.json on every container start
-      PGADMIN_REPLACE_SERVERS_ON_STARTUP: "True"
-      # Local dev: connect to DB servers without master password prompt
-      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
-      PGADMIN_POSTGRES_HOST: postgres
-      PGADMIN_POSTGRES_PORT: "5432"
-      PGADMIN_SERVER_NAME: IJEF PostgreSQL
-      PGADMIN_SERVER_JSON_FILE: /var/lib/pgadmin/servers.json
-    ports:
-      - "${FORWARD_PGADMIN_PORT:-5050}:80"
-    expose:
-      - "80"
-    entrypoint: ["sh", "/custom-entrypoint.sh"]
-    volumes:
-      - ./docker/pgadmin/entrypoint.sh:/custom-entrypoint.sh:ro
-      - pgadmin_data:/var/lib/pgadmin
-    depends_on:
-      postgres:
-        condition: service_healthy
-    networks:
-      - app_net
-    healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:80/login"]
-      interval: 10s
-      timeout: 5s
-      retries: 12
-      start_period: 90s
-
   cms:
     build:
       context: ..
       dockerfile: apps/cms/Dockerfile
-    container_name: ijef-cms
+    container_name: lpk-cms
     restart: unless-stopped
     env_file:
       - .env.local
@@ -104,8 +52,6 @@ services:
       - "1337"
     depends_on:
       postgres:
-        condition: service_healthy
-      minio:
         condition: service_healthy
     environment:
       HOST: 0.0.0.0
@@ -117,8 +63,8 @@ services:
       JWT_SECRET: ${JWT_SECRET}
       ENCRYPTION_KEY: ${ENCRYPTION_KEY}
       DATABASE_CLIENT: ${DATABASE_CLIENT}
-      DATABASE_HOST: ${DATABASE_HOST}
-      DATABASE_PORT: ${DATABASE_PORT}
+      DATABASE_HOST: ${DATABASE_HOST:-postgres}
+      DATABASE_PORT: ${DATABASE_PORT:-5432}
       DATABASE_NAME: ${DATABASE_NAME}
       DATABASE_USERNAME: ${DATABASE_USERNAME}
       DATABASE_PASSWORD: ${DATABASE_PASSWORD}
@@ -126,11 +72,18 @@ services:
       DATABASE_RUN_MIGRATIONS: ${DATABASE_RUN_MIGRATIONS}
       DATABASE_FORCE_MIGRATION: ${DATABASE_FORCE_MIGRATION}
       SEED_DATA: ${SEED_DATA}
+      SEED_ADMIN_USERS: ${SEED_ADMIN_USERS}
+      SEED_SUPER_ADMIN_EMAIL: ${SEED_SUPER_ADMIN_EMAIL}
+      SEED_SUPER_ADMIN_PASSWORD: ${SEED_SUPER_ADMIN_PASSWORD}
+      SEED_DEVELOPER_EMAIL: ${SEED_DEVELOPER_EMAIL}
+      SEED_DEVELOPER_PASSWORD: ${SEED_DEVELOPER_PASSWORD}
+      SEED_CONTENT_ADMIN_EMAIL: ${SEED_CONTENT_ADMIN_EMAIL}
+      SEED_CONTENT_ADMIN_PASSWORD: ${SEED_CONTENT_ADMIN_PASSWORD}
       FRONTEND_URL: ${FRONTEND_URL}
       CLIENT_URL: ${FRONTEND_URL}
       PREVIEW_SECRET: ${PREVIEW_SECRET}
       REVALIDATION_SECRET: ${REVALIDATION_SECRET}
-      FRONTEND_REVALIDATION_URL: ${FRONTEND_REVALIDATION_URL:-http://frontend:3000/api/revalidate}
+      FRONTEND_REVALIDATION_URL: ${FRONTEND_REVALIDATION_URL:-http://lpk-frontend:3000/api/revalidate}
       AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
       AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
       AWS_REGION: ${AWS_REGION}
@@ -143,7 +96,10 @@ services:
     volumes:
       - cms_uploads:/app/apps/cms/public/uploads
     networks:
-      - app_net
+      edzero_shared:
+        aliases:
+          - lpk-cms
+          - cms
 
   frontend:
     build:
@@ -155,7 +111,7 @@ services:
         NEXT_PUBLIC_MEDIA_URL: ${AWS_PUBLIC_URL}
         STRAPI_ADMIN_URL: ${STRAPI_PUBLIC_URL}
         NEXT_IMAGE_UNOPTIMIZED: "true"
-    container_name: ijef-frontend
+    container_name: lpk-frontend
     restart: unless-stopped
     env_file:
       - .env.local
@@ -168,44 +124,22 @@ services:
       NEXT_PUBLIC_STRAPI_URL: ${STRAPI_PUBLIC_URL}
       NEXT_PUBLIC_MEDIA_URL: ${AWS_PUBLIC_URL}
       STRAPI_ADMIN_URL: ${STRAPI_PUBLIC_URL}
-      STRAPI_API_URL: ${STRAPI_INTERNAL_URL}
+      STRAPI_API_URL: ${STRAPI_INTERNAL_URL:-http://lpk-cms:1337}
       STRAPI_API_TOKEN: ${STRAPI_API_TOKEN}
       STRAPI_DEFAULT_LOCALE: ${STRAPI_DEFAULT_LOCALE:-id}
       PREVIEW_SECRET: ${PREVIEW_SECRET}
       REVALIDATION_SECRET: ${REVALIDATION_SECRET}
     networks:
-      - app_net
-
-  nginx:
-    image: nginx:stable-alpine
-    container_name: ijef-nginx
-    restart: unless-stopped
-    ports:
-      - "${APP_PORT:-80}:80"
-      - "${APP_TLS_PORT:-443}:443"
-    depends_on:
-      frontend:
-        condition: service_started
-      cms:
-        condition: service_started
-      minio:
-        condition: service_healthy
-      pgadmin:
-        condition: service_healthy
-    volumes:
-      - ./docker/nginx.local.conf:/etc/nginx/nginx.conf:ro
-      - ./docker/certs:/etc/ssl:ro
-    networks:
-      app_net:
+      edzero_shared:
         aliases:
-          - s3.ijefcorp.test
+          - lpk-frontend
+          - frontend
 
 volumes:
   postgres_data:
-  minio_data:
   cms_uploads:
-  pgadmin_data:
 
 networks:
-  app_net:
-    driver: bridge
+  edzero_shared:
+    external: true
+    name: edzero_shared

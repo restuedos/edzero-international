@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 
-: "${AWS_BUCKET:=ijefcorp}"
+: "${AWS_BUCKET:=edzero-lpk}"
 
 minio server /data --console-address ":9001" &
 

@@ -16,7 +16,7 @@ port = os.environ.get("PGADMIN_POSTGRES_PORT", "5432")
 user = os.environ["POSTGRES_USER"]
 password = escape_pgpass(os.environ["POSTGRES_PASSWORD"])
 db = os.environ["POSTGRES_DB"]
-server_name = os.environ.get("PGADMIN_SERVER_NAME", "IJEF PostgreSQL")
+server_name = os.environ.get("PGADMIN_SERVER_NAME", "EDZero PostgreSQL")
 
 pgpass_path = "/var/lib/pgadmin/.pgpass"
 with open(pgpass_path, "w", encoding="utf-8") as fh:
@@ -27,7 +27,7 @@ servers = {
     "Servers": {
         "1": {
             "Name": server_name,
-            "Group": "IJEF",
+            "Group": "EDZero",
             "Host": host,
             "Port": int(port),
             "MaintenanceDB": db,

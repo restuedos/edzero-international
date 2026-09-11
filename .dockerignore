@@ -10,5 +10,4 @@
 **/.env.*
 !**/.env.example
 **/coverage
-LPK IJEF CORP
-docs
+docs/legacy-ijef

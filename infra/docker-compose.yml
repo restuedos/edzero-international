@@ -1,7 +1,7 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: ijef-postgres
+    container_name: edzero-postgres
     restart: unless-stopped
     env_file:
       - .env.prod
@@ -21,7 +21,7 @@ services:
 
   minio:
     image: minio/minio:latest
-    container_name: ijef-minio
+    container_name: edzero-minio
     restart: unless-stopped
     env_file:
       - .env.prod
@@ -46,7 +46,7 @@ services:
     build:
       context: ..
       dockerfile: apps/cms/Dockerfile
-    container_name: ijef-cms
+    container_name: edzero-cms
     restart: unless-stopped
     env_file:
       - .env.prod
@@ -104,7 +104,7 @@ services:
         NEXT_PUBLIC_MEDIA_URL: ${AWS_PUBLIC_URL}
         STRAPI_ADMIN_URL: ${STRAPI_PUBLIC_URL}
         NEXT_IMAGE_UNOPTIMIZED: "false"
-    container_name: ijef-frontend
+    container_name: edzero-frontend
     restart: unless-stopped
     env_file:
       - .env.prod
@@ -127,7 +127,7 @@ services:
 
   nginx:
     image: nginx:stable-alpine
-    container_name: ijef-nginx
+    container_name: edzero-nginx
     restart: unless-stopped
     ports:
       - "${APP_PORT:-80}:80"
@@ -143,11 +143,11 @@ services:
     networks:
       app_net:
         aliases:
-          - s3.ijefcorp.id
+          - s3.edzero.co.id
 
   certbot:
     image: certbot/certbot
-    container_name: ijef-certbot
+    container_name: edzero-certbot
     volumes:
       - ./certbot/www:/var/www/certbot
       - ./certbot/conf:/etc/letsencrypt
