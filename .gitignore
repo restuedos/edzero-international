@@ -22,5 +22,6 @@ infra/docker/certs/*.pem
 coverage
 .strapi
 public/uploads
-LPK IJEF CORP/
-docs/
+
+# Legacy IJEF archive (not needed in EDZero repo)
+docs/legacy-ijef/

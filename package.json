@@ -1,5 +1,5 @@
 {
-  "name": "ijefcorp",
+  "name": "edzero-international",
   "version": "0.1.0",
   "private": true,
   "workspaces": [
@@ -14,16 +14,20 @@
     "build": "npm run build --workspace=frontend && npm run build --workspace=cms",
     "seed": "npm run seed --workspace=cms",
     "start": "npm run start --workspace=frontend",
-    "docker:init": "./docker-helper.sh init --local",
-    "docker:up": "./docker-helper.sh up --local",
-    "docker:down": "./docker-helper.sh down --local",
-    "docker:build": "./docker-helper.sh up --local --build",
-    "docker:logs": "./docker-helper.sh logs --local -f",
-    "docker:dev": "./docker-helper.sh dev",
-    "docker:dev:logs": "IJEF_DOCKER_STACK=local docker compose --env-file infra/.env.local -f infra/docker-compose.local.yml -f infra/docker-compose.local.override.yml logs -f cms",
-    "docker:prod:up": "./docker-helper.sh up --prod --build",
-    "docker:prod:down": "./docker-helper.sh down --prod",
-    "docker:certs": "./docker-helper.sh certs"
+    "docker:init": "../dockhelp init",
+    "docker:tools": "../dockhelp up tools",
+    "docker:up": "../dockhelp up international",
+    "docker:build": "../dockhelp up international --build",
+    "docker:down": "../dockhelp down",
+    "docker:all": "../dockhelp up all",
+    "docker:site": "../dockhelp up site",
+    "docker:status": "../dockhelp status",
+    "docker:logs": "./docker-helper.sh logs -f",
+    "docker:dev": "../dockhelp up international --dev --build",
+    "docker:dev:logs": "docker compose --env-file infra/.env.local -f infra/docker-compose.local.yml -f infra/docker-compose.local.override.yml logs -f cms",
+    "docker:prod:up": "./docker-helper.sh compose-up --prod --build",
+    "docker:prod:down": "./docker-helper.sh compose-down --prod",
+    "docker:certs": "../dockhelp init"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"
