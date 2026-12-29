@@ -3,10 +3,10 @@
 module.exports = {
   shared: {
     address:
-      'Jl. Raya Padalarang Cisarua KM 2.5 No.5, Kampung Babakan Cinta RT.002 RW.004 Pasirhalang, Cisarua, Bandung Barat, Jawa Barat 40551',
-    phone: '+62 821-2998-5660',
+      'Jl. Cakrawala Fiktif No. 88, Kelurahan Sukarekaan, Kecamatan Antah Berantah, Bandung Barat, Jawa Barat 40999',
+    phone: '+62895341028697',
     email: 'info@edzero.co.id',
-    whatsapp: '+6282129985660',
+    whatsapp: '+62895341028697',
     googleMapsEmbed: '',
     facebook: '',
     instagram: '',
