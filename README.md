@@ -33,15 +33,13 @@ Options: `--build`, `--dev` (Strapi CMS develop override).
 
 ### CMS seed users
 
-Configured in `infra/.env.local` / `.env.local.example` (`SEED_*`). Defaults:
+All local EDZero apps share one admin login. `../dockhelp init` copies it from `edzero 2.0/.env.local` into `infra/.env.local`.
 
-| Role | Email | Password |
-|------|-------|----------|
-| Super Admin | `superadmin@edzero.co.id` | `change-me` |
-| Content Admin | `admin@edzero.co.id` | `change-me` |
-| Developer | `developer@edzero.co.id` | `change-me` |
-
-Change passwords before any shared/staging use.
+| Role | Email |
+|------|-------|
+| Super Admin | `admin@edzero.test` |
+| Content Admin | `content@edzero.test` |
+| Developer | `developer@edzero.test` |
 
 ## Project-local compose
 

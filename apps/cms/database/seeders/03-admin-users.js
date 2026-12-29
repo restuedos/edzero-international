@@ -50,6 +50,7 @@ module.exports = {
 
       await userService.create({
         email,
+        username: seed.username,
         password,
         firstname: seed.firstname,
         lastname: seed.lastname,
