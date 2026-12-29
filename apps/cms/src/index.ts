@@ -1,4 +1,5 @@
 import type { Core } from '@strapi/strapi';
+import { ensureFrontendApiToken } from './bootstrap/frontend-api-token';
 import { ensureSeededAdminUsers } from './bootstrap/admin-users';
 import { cleanupDefaultAdminRoles } from './bootstrap/cleanup-default-admin-roles';
 import { ensureFrontendRevalidationWebhook } from './bootstrap/frontend-revalidation-webhook';
@@ -39,6 +40,13 @@ export default {
     } catch (error) {
       strapi.log.error('Admin user seed failed — CMS cannot start without an admin when SEED_ADMIN_USERS=true.');
       throw error;
+    }
+
+    try {
+      await ensureFrontendApiToken(strapi);
+    } catch (error) {
+      strapi.log.warn('[api-token] Could not configure the frontend API token.');
+      strapi.log.warn(error);
     }
 
     try {

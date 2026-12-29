@@ -1,10 +1,13 @@
+import { getRequestLocale } from "@/lib/i18n/get-locale";
+import { getMessages } from "@/lib/i18n/messages";
 import { NewsPage } from "@/features/news/NewsPage";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata() {
+  const t = getMessages(await getRequestLocale());
   return createPageMetadata({
-    title: "Berita",
-    description: "Berita dan artikel resmi EDZero International.",
+    title: t.news.title,
+    description: t.news.description,
     path: "/news",
   });
 }

@@ -6,7 +6,7 @@ import {
   fetchPreviewEntryOverlay,
   shouldMergePreviewDraft,
   strapiFetch,
-  useCmsFallbacks,
+  shouldUseCmsFallbacks,
 } from "./strapi-fetch";
 import type { StrapiResponse } from "@/types";
 import { normalizeStrapiList } from "./client";
@@ -29,7 +29,7 @@ export async function getActiveBanners() {
 
   const items = normalizeStrapiList<Banner>(response?.data);
   if (items.length) return items;
-  if (await useCmsFallbacks(PREVIEW_CONTENT_TYPES.banner)) return getFallbackBanners(locale);
+  if (await shouldUseCmsFallbacks(PREVIEW_CONTENT_TYPES.banner)) return getFallbackBanners(locale);
   return items;
 }
 
@@ -57,7 +57,7 @@ export async function getHeroBanner(previewEntry: PreviewEntryContext | null) {
     return banners[0];
   }
 
-  if (await useCmsFallbacks(PREVIEW_CONTENT_TYPES.banner)) {
+  if (await shouldUseCmsFallbacks(PREVIEW_CONTENT_TYPES.banner)) {
     return getFallbackBanners(locale)[0] ?? null;
   }
 

@@ -133,7 +133,8 @@ export function GalleryStrip({ items, className }: GalleryStripProps) {
 
   return (
     <div className={className}>
-      <GalleryCarousel items={items} visibleCount={visibleCount} />
+      {/* The key restarts the carousel when the number of visible slides changes */}
+      <GalleryCarousel key={visibleCount} items={items} visibleCount={visibleCount} />
     </div>
   );
 }
@@ -170,12 +171,6 @@ function GalleryCarousel({
     setItemWidth(width);
     setItemStep(width + gap);
   }, [visibleCount]);
-
-  useEffect(() => {
-    setStartIndex(0);
-    setAnimate(false);
-    measureTrack();
-  }, [visibleCount, measureTrack]);
 
   useEffect(() => {
     measureTrack();

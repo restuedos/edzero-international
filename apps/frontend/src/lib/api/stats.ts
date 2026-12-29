@@ -2,7 +2,7 @@ import { PREVIEW_CONTENT_TYPES } from "@/lib/preview-context";
 import { getRequestLocale } from "@/lib/i18n/get-locale";
 import { getMessages } from "@/lib/i18n/messages";
 import type { StatItem, StatItemRecord } from "@/types";
-import { strapiFetchListWithPreview, useCmsFallbacks } from "./strapi-fetch";
+import { strapiFetchListWithPreview, shouldUseCmsFallbacks } from "./strapi-fetch";
 
 function toStatItem(item: StatItem, index: number): StatItemRecord {
   return {
@@ -39,6 +39,6 @@ export async function getStats() {
     contentTypeUid: PREVIEW_CONTENT_TYPES.stat,
   });
   if (items.length) return items;
-  if (await useCmsFallbacks(PREVIEW_CONTENT_TYPES.stat)) return getFallbackStats(locale);
+  if (await shouldUseCmsFallbacks(PREVIEW_CONTENT_TYPES.stat)) return getFallbackStats(locale);
   return items;
 }

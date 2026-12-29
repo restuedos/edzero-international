@@ -16,6 +16,7 @@ export function PageHero({ eyebrow, title, description }: PageHeroProps) {
           title={title}
           description={description}
           variant="inverse"
+          as="h1"
         />
       </Container>
     </section>

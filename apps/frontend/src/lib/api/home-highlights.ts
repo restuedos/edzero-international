@@ -3,7 +3,7 @@ import { getRequestLocale } from "@/lib/i18n/get-locale";
 import { getMessages } from "@/lib/i18n/messages";
 import { getDefaultHighlightIcon } from "@/lib/lucide-icons";
 import type { HomeHighlight, HomeHighlightItem } from "@/types";
-import { strapiFetchListWithPreview, useCmsFallbacks } from "./strapi-fetch";
+import { strapiFetchListWithPreview, shouldUseCmsFallbacks } from "./strapi-fetch";
 
 type HomeHighlightSection = HomeHighlight["section"];
 
@@ -62,7 +62,7 @@ export async function getHomeHighlights(section: HomeHighlightSection) {
   });
 
   if (items.length) return items;
-  if (await useCmsFallbacks(PREVIEW_CONTENT_TYPES.homeHighlight)) {
+  if (await shouldUseCmsFallbacks(PREVIEW_CONTENT_TYPES.homeHighlight)) {
     return getFallbackHighlights(locale, section);
   }
   return items;

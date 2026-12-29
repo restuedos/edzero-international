@@ -66,7 +66,8 @@ export async function verifyContactCaptcha(
   const secret = process.env.CAPTCHA_SECRET_KEY?.trim();
 
   if (!siteKey || !secret) {
-    return true;
+    console.error("[captcha] enabled but the site key or CAPTCHA_SECRET_KEY is missing; rejecting submission.");
+    return false;
   }
 
   if (!token?.trim()) {

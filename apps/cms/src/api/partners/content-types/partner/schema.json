@@ -45,6 +45,7 @@
     },
     "website": {
       "type": "string",
+      "regex": "^https?://.+",
       "pluginOptions": {
         "i18n": {
           "localized": false

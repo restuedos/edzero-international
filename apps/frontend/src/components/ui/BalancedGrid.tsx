@@ -29,13 +29,12 @@ function BalancedGridRows({
   variant: BalancedGridVariant;
 }) {
   const maxCols = Math.max(...rowSizes);
-  let offset = 0;
 
   return (
     <div className={cn(getBalancedStackClass(variant), className)}>
       {rowSizes.map((rowSize, rowIndex) => {
+        const offset = rowSizes.slice(0, rowIndex).reduce((sum, size) => sum + size, 0);
         const rowChildren = items.slice(offset, offset + rowSize);
-        offset += rowSize;
         const isPartialRow = rowSize < maxCols;
 
         if (isPartialRow) {

@@ -28,7 +28,7 @@ export async function isDraftPreviewActive(): Promise<boolean> {
 }
 
 /** Static i18n fallbacks mask CMS draft content during Strapi preview. */
-export async function useCmsFallbacks(contentTypeUid?: string): Promise<boolean> {
+export async function shouldUseCmsFallbacks(contentTypeUid?: string): Promise<boolean> {
   const previewEntry = await getPreviewEntryContext();
 
   if (previewEntry) {

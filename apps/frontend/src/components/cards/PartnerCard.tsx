@@ -62,7 +62,7 @@ export function PartnerCard({ partner }: PartnerCardProps) {
               {partner.description}
             </Dialog.Description>
           ) : null}
-          {partner.website ? (
+          {partner.website && /^https?:\/\//i.test(partner.website) ? (
             <a
               href={partner.website}
               target="_blank"

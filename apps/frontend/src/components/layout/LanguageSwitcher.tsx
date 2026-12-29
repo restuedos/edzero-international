@@ -1,17 +1,11 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState, useTransition } from "react";
+import { useOptimistic, useTransition } from "react";
 import { setLocale } from "@/actions/locale";
 import { useI18n } from "@/components/i18n/I18nProvider";
-import { LOCALES, LOCALE_COOKIE, type Locale, resolveLocale } from "@/lib/i18n/config";
+import { LOCALES, type Locale } from "@/lib/i18n/config";
 import { cn } from "@/lib/utils/cn";
-
-function readLocaleCookie(): Locale {
-  if (typeof document === "undefined") return "id";
-  const match = document.cookie.match(new RegExp(`(?:^|; )${LOCALE_COOKIE}=([^;]*)`));
-  return resolveLocale(match?.[1]);
-}
 
 interface LanguageSwitcherProps {
   className?: string;
@@ -26,13 +20,10 @@ export function LanguageSwitcher({
 }: LanguageSwitcherProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const { t } = useI18n();
+  const { t, locale: activeLocale } = useI18n();
   const [pending, startTransition] = useTransition();
-  const [currentLocale, setCurrentLocale] = useState<Locale>("id");
-
-  useEffect(() => {
-    setCurrentLocale(readLocaleCookie());
-  }, []);
+  // Shows the choice immediately while the page refreshes in the new language
+  const [currentLocale, setCurrentLocale] = useOptimistic<Locale>(activeLocale);
 
   const handleSelect = (locale: Locale) => {
     if (disabled || pending || locale === currentLocale) return;

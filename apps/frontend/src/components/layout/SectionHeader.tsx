@@ -7,6 +7,8 @@ interface SectionHeaderProps {
   align?: "left" | "center";
   variant?: "default" | "inverse";
   className?: string;
+  /** Use "h1" for the page title. */
+  as?: "h1" | "h2";
 }
 
 export function SectionHeader({
@@ -16,6 +18,7 @@ export function SectionHeader({
   align = "left",
   variant = "default",
   className,
+  as: Heading = "h2",
 }: SectionHeaderProps) {
   const isInverse = variant === "inverse";
 
@@ -30,14 +33,14 @@ export function SectionHeader({
       {eyebrow ? (
         <p className={cn("mb-3", isInverse ? "eyebrow-inverse" : "eyebrow")}>{eyebrow}</p>
       ) : null}
-      <h2
+      <Heading
         className={cn(
           "text-3xl font-bold tracking-tight sm:text-4xl",
           isInverse ? "text-secondary-foreground" : "text-foreground",
         )}
       >
         {title}
-      </h2>
+      </Heading>
       {description ? (
         <p
           className={cn(

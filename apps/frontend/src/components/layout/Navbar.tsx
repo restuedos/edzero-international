@@ -34,10 +34,7 @@ export function Navbar({ previewMode = false }: NavbarProps) {
   }, [pathname]);
 
   useEffect(() => {
-    if (!isHome) {
-      setHeroMode(false);
-      return;
-    }
+    if (!isHome) return;
 
     const onScroll = () => {
       setHeroMode(window.scrollY < window.innerHeight * 0.85);

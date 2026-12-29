@@ -31,6 +31,5 @@ export function readSecretFromRequest(request: Request): string | null {
     return authHeader.slice("Bearer ".length);
   }
 
-  const { searchParams } = new URL(request.url);
-  return searchParams.get("secret");
+  return null;
 }

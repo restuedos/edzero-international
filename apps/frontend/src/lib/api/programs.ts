@@ -8,7 +8,7 @@ import {
   shouldMergePreviewDraft,
   strapiFetch,
   strapiFetchListWithPreview,
-  useCmsFallbacks,
+  shouldUseCmsFallbacks,
 } from "./strapi-fetch";
 
 export async function getPrograms(filters?: { category?: string; featured?: boolean }) {
@@ -34,7 +34,7 @@ export async function getPrograms(filters?: { category?: string; featured?: bool
   });
   const fallbacks = getFallbackPrograms(locale);
   if (items.length) return items;
-  if (await useCmsFallbacks(PREVIEW_CONTENT_TYPES.program)) return fallbacks;
+  if (await shouldUseCmsFallbacks(PREVIEW_CONTENT_TYPES.program)) return fallbacks;
   return items;
 }
 
@@ -67,7 +67,7 @@ export async function getProgramBySlug(slug: string) {
   const item = normalizeStrapiItem<Program>(response?.data?.[0]);
   if (item) return item;
 
-  if (await useCmsFallbacks(PREVIEW_CONTENT_TYPES.program)) {
+  if (await shouldUseCmsFallbacks(PREVIEW_CONTENT_TYPES.program)) {
     const fallbacks = getFallbackPrograms(locale);
     return fallbacks.find((program) => program.slug === slug) ?? null;
   }

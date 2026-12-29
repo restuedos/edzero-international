@@ -2,7 +2,7 @@ import { PREVIEW_CONTENT_TYPES } from "@/lib/preview-context";
 import { getRequestLocale } from "@/lib/i18n/get-locale";
 import { getMessages } from "@/lib/i18n/messages";
 import type { ServiceStep, ServiceStepItem } from "@/types";
-import { strapiFetchListWithPreview, useCmsFallbacks } from "./strapi-fetch";
+import { strapiFetchListWithPreview, shouldUseCmsFallbacks } from "./strapi-fetch";
 
 function toServiceStepItem(step: ServiceStep, index: number): ServiceStepItem {
   return {
@@ -44,6 +44,6 @@ export async function getServiceSteps() {
     contentTypeUid: PREVIEW_CONTENT_TYPES.serviceStep,
   });
   if (items.length) return items;
-  if (await useCmsFallbacks(PREVIEW_CONTENT_TYPES.serviceStep)) return getFallbackServiceSteps(locale);
+  if (await shouldUseCmsFallbacks(PREVIEW_CONTENT_TYPES.serviceStep)) return getFallbackServiceSteps(locale);
   return items;
 }

@@ -2,7 +2,7 @@ import { PREVIEW_CONTENT_TYPES } from "@/lib/preview-context";
 import { getFallbackTeams } from "@/lib/i18n/fallbacks";
 import { getRequestLocale } from "@/lib/i18n/get-locale";
 import type { TeamMember } from "@/types";
-import { strapiFetchListWithPreview, useCmsFallbacks } from "./strapi-fetch";
+import { strapiFetchListWithPreview, shouldUseCmsFallbacks } from "./strapi-fetch";
 
 export async function getTeams(filters?: { department?: string; country?: string }) {
   const locale = await getRequestLocale();
@@ -27,6 +27,6 @@ export async function getTeams(filters?: { department?: string; country?: string
   });
 
   if (items.length) return items;
-  if (await useCmsFallbacks(PREVIEW_CONTENT_TYPES.team)) return getFallbackTeams(locale);
+  if (await shouldUseCmsFallbacks(PREVIEW_CONTENT_TYPES.team)) return getFallbackTeams(locale);
   return items;
 }

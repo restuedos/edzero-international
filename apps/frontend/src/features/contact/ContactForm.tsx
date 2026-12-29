@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { CaptchaWidget } from "@/features/contact/CaptchaWidget";
 import { useI18n } from "@/components/i18n/I18nProvider";
 import { submitContactForm, type ContactFormState } from "@/features/contact/actions";
 import { Button } from "@/components/ui/button";
@@ -37,14 +38,8 @@ export function ContactForm({
         className="hidden"
         aria-hidden="true"
       />
-      <input type="hidden" name="captchaToken" value="" />
       {captchaEnabled && captchaSiteKey ? (
-        <div
-          className="hidden"
-          data-captcha-provider={captchaProvider}
-          data-captcha-site-key={captchaSiteKey}
-          aria-hidden="true"
-        />
+        <CaptchaWidget provider={captchaProvider} siteKey={captchaSiteKey} resetKey={state} />
       ) : null}
       <div className="grid gap-4 md:grid-cols-2">
         <Input name="name" placeholder={form.name} required />

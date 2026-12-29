@@ -1,6 +1,7 @@
 import { cookies, draftMode } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { PREVIEW_ENTRY_COOKIE } from '@/lib/preview-context';
+import { safeRedirectPath } from '@/lib/safe-redirect';
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -17,5 +18,5 @@ export async function GET(request: Request) {
     return new Response(null, { status: 204 });
   }
 
-  redirect(redirectPath.startsWith('/') ? redirectPath : '/');
+  redirect(safeRedirectPath(redirectPath));
 }
