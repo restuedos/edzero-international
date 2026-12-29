@@ -1,45 +1,13 @@
 # Local stack for EDZero International (LPK).
-# Shares MinIO / S3 / pgAdmin / edge nginx with sibling "edzero 2.0" via network edzero_shared.
+# Shares Postgres (edzero 2.0), MinIO / S3 / pgAdmin / edge nginx on edzero_shared.
 #
 # Start order:
-#   1) cd ../"edzero 2.0" && docker compose --env-file .env.local -f docker-compose.local.yml up -d
-#   2) ./docker-helper.sh up --local
+#   1) ../dockhelp up tools   (shared Postgres)
+#   2) ../dockhelp up international
 #
-# /etc/hosts (LPK only needs these two beyond the 2.0 list):
-#   127.0.0.1 lpk.edzero.test cms.edzero.test
-#
-# URLs:
-#   https://lpk.edzero.test       → lpk-frontend (via 2.0 nginx)
-#   https://cms.edzero.test       → lpk-cms
-#   https://s3.edzero.test        → shared MinIO
-#   https://pgadmin.edzero.test   → shared pgAdmin (includes lpk-postgres)
+# Database: host edzero-postgres, database edzero_international (user lpk)
 
 services:
-  postgres:
-    image: postgres:16-alpine
-    container_name: lpk-postgres
-    restart: unless-stopped
-    env_file:
-      - .env.local
-    environment:
-      POSTGRES_DB: ${POSTGRES_DB}
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-    ports:
-      # Avoid clashing with edzero 2.0 host :5432
-      - "${FORWARD_POSTGRES_PORT:-5434}:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    networks:
-      edzero_shared:
-        aliases:
-          - lpk-postgres
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
   cms:
     build:
       context: ..
@@ -50,9 +18,6 @@ services:
       - .env.local
     expose:
       - "1337"
-    depends_on:
-      postgres:
-        condition: service_healthy
     environment:
       HOST: 0.0.0.0
       PORT: 1337
@@ -63,7 +28,7 @@ services:
       JWT_SECRET: ${JWT_SECRET}
       ENCRYPTION_KEY: ${ENCRYPTION_KEY}
       DATABASE_CLIENT: ${DATABASE_CLIENT}
-      DATABASE_HOST: ${DATABASE_HOST:-postgres}
+      DATABASE_HOST: ${DATABASE_HOST:-edzero-postgres}
       DATABASE_PORT: ${DATABASE_PORT:-5432}
       DATABASE_NAME: ${DATABASE_NAME}
       DATABASE_USERNAME: ${DATABASE_USERNAME}
@@ -136,7 +101,6 @@ services:
           - frontend
 
 volumes:
-  postgres_data:
   cms_uploads:
 
 networks:

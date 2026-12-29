@@ -10,7 +10,7 @@ This repo lives under the umbrella `~/Projects/edzero/` beside `edzero 2.0` (com
 |------|-----|--------|
 | LPK site | `https://lpk.edzero.test` | this repo → proxied by 2.0 nginx |
 | LPK CMS | `https://cms.edzero.test` | this repo → proxied by 2.0 nginx |
-| Postgres | host port **5434** | Container `lpk-postgres` |
+| Postgres | shared **edzero 2.0** | DB `edzero_international`, user `lpk`, host `edzero-postgres` |
 | S3 / MinIO / pgAdmin / Mailpit | `*.edzero.test` | **edzero 2.0** (bucket `edzero-lpk`) |
 
 `/etc/hosts` (in addition to the edzero 2.0 list):
